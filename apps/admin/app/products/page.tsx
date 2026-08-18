@@ -184,8 +184,11 @@ export default function InventoryPage() {
       {missingWeights > 0 && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <strong>{missingWeights} variant{missingWeights === 1 ? '' : 's'} have no shipping weight.</strong>{' '}
-          Those fall back to a default estimate, so shipping quotes may be off — most
-          for heavy things like coffee bags. Set a weight to fix it.
+          Those fall back to a default estimate of 8&nbsp;oz, so shipping is
+          under-quoted and CCH absorbs the difference — worst for heavy items like
+          coffee bags. Enter the <strong>packed</strong> weight: the product plus its
+          bag, label and packaging. A 12&nbsp;oz bag of beans ships at roughly
+          15&ndash;16&nbsp;oz.
         </div>
       )}
 
@@ -249,7 +252,7 @@ export default function InventoryPage() {
                     <th className="th">SKU</th>
                     <th className="th w-32">Price</th>
                     <th className="th w-32">In stock</th>
-                    <th className="th w-32">Weight (oz)</th>
+                    <th className="th w-36">Ship weight (oz)</th>
                     <th className="th w-20"></th>
                   </tr>
                 </thead>

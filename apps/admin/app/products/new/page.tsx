@@ -203,7 +203,7 @@ export default function NewProductPage() {
               />
             </div>
             <div>
-              <label htmlFor="weight" className="label">Weight (oz)</label>
+              <label htmlFor="weight" className="label">Ship weight (oz)</label>
               <input
                 id="weight" type="number" step="0.1" min="0" className="field"
                 value={weight} onChange={(e) => setWeight(e.target.value)}
@@ -213,9 +213,11 @@ export default function NewProductPage() {
           </div>
 
           <p className="text-xs text-slate-500">
-            Weight drives shipping quotes. Leave blank and it falls back to the
-            default estimate — fine for a sticker, badly wrong for a 2&nbsp;lb bag
-            of beans.
+            Enter the <strong>packed</strong> weight in ounces — the product plus its
+            bag, label and packaging, not the product size. A 12&nbsp;oz bag of beans
+            ships at roughly 15&ndash;16&nbsp;oz. This is what shipping is priced on,
+            for both the website and the app. Leave it blank and it falls back to
+            8&nbsp;oz, which under-charges you on anything heavier.
           </p>
 
           <div>
