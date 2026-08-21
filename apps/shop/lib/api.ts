@@ -9,7 +9,14 @@
  * The anon key below is public by design — it is what RLS is written against.
  */
 
-import type { ProductWithDetails, ProductLine, ProductLineId, Quote, ShippingAddress } from '@cch/shared';
+import type {
+  ProductWithDetails,
+  ProductLine,
+  ProductLineId,
+  Quote,
+  ShippingAddress,
+  ShippingTier,
+} from '@cch/shared';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -117,6 +124,7 @@ export interface QuoteRequest {
   address?: Partial<ShippingAddress> | null;
   discount_code?: string | null;
   rate_id?: string | null;
+  tier?: ShippingTier | null;
 }
 
 export function getQuote(req: QuoteRequest): Promise<Quote> {
@@ -134,7 +142,8 @@ export interface CreateIntentResponse {
 export function createPaymentIntent(req: {
   items: Array<{ variantId: string; qty: number }>;
   shipping_address: ShippingAddress;
-  rate_id: string;
+  /** Authoritative. rate_id is stale by the time the server re-prices. */
+  tier: ShippingTier;
   discount_code?: string | null;
 }): Promise<CreateIntentResponse> {
   return call<CreateIntentResponse>('shop_create_payment_intent', req);

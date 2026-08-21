@@ -18,7 +18,7 @@ import Link from 'next/link';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import { formatPrice } from '@cch/shared';
-import type { Quote, ShippingAddress } from '@cch/shared';
+import type { Quote, ShippingAddress, ShippingTier } from '@cch/shared';
 import { useCart } from '@/lib/cart';
 import { getQuote, createPaymentIntent, ApiError } from '@/lib/api';
 import { PaymentStep } from '@/components/PaymentStep';
@@ -32,7 +32,10 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState<ShippingAddress>(EMPTY_ADDRESS);
   const [discountInput, setDiscountInput] = useState('');
   const [appliedDiscount, setAppliedDiscount] = useState<string | null>(null);
-  const [rateId, setRateId] = useState<string | null>(null);
+  // Tracked as a tier, not a rate id. Shippo issues new rate ids on every
+  // quote, so an id-based selection silently reverts to the cheapest option
+  // the moment anything triggers a refresh.
+  const [tier, setTier] = useState<ShippingTier | null>(null);
 
   const [quote, setQuote] = useState<Quote | null>(null);
   const [quoting, setQuoting] = useState(false);
@@ -42,6 +45,8 @@ export default function CheckoutPage() {
     clientSecret: string;
     orderNumber: number;
     guestToken: string;
+    /** The server's figure, not the quote's — see startPayment. */
+    totalCents: number;
   } | null>(null);
   const [starting, setStarting] = useState(false);
 
@@ -61,12 +66,13 @@ export default function CheckoutPage() {
         items: cartLines,
         address: addressReady ? address : null,
         discount_code: appliedDiscount,
-        rate_id: rateId,
+        tier,
       });
       if (seq !== requestSeq.current) return;
       setQuote(q);
-      // Adopt the server's choice when we had none, or when ours vanished.
-      if (q.selected_rate && q.selected_rate.object_id !== rateId) setRateId(q.selected_rate.object_id);
+      // Adopt the server's pick when we had no preference, or when the tier we
+      // wanted is not offered to this address.
+      if (q.selected_rate && q.selected_rate.tier !== tier) setTier(q.selected_rate.tier);
     } catch (e) {
       if (seq !== requestSeq.current) return;
       setError(e instanceof ApiError ? e.message : 'Could not calculate your total');
@@ -75,7 +81,7 @@ export default function CheckoutPage() {
       if (seq === requestSeq.current) setQuoting(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(cartLines), addressReady, address, appliedDiscount, rateId]);
+  }, [JSON.stringify(cartLines), addressReady, address, appliedDiscount, tier]);
 
   useEffect(() => {
     if (!ready) return;
@@ -85,20 +91,27 @@ export default function CheckoutPage() {
   }, [ready, refreshQuote]);
 
   async function startPayment() {
-    if (!quote || !rateId || !addressReady) return;
+    const chosen = quote?.selected_rate;
+    if (!quote || !chosen || !addressReady) return;
     setStarting(true);
     setError(null);
     try {
       const res = await createPaymentIntent({
         items: cartLines,
         shipping_address: address,
-        rate_id: rateId,
+        // The customer's latest choice wins. `quote` may still describe the
+        // previous tier if they hit Continue during the refresh that follows
+        // changing it; the server re-prices from this tier regardless.
+        tier: tier ?? chosen.tier,
         discount_code: appliedDiscount,
       });
       setIntent({
         clientSecret: res.client_secret,
         orderNumber: res.order_number,
         guestToken: res.guest_token,
+        // Show what the PaymentIntent was actually created for, so the Pay
+        // button can never display a figure the customer is not charged.
+        totalCents: res.total_cents,
       });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Could not start payment');
@@ -150,7 +163,7 @@ export default function CheckoutPage() {
               <PaymentStep
                 orderNumber={intent.orderNumber}
                 guestToken={intent.guestToken}
-                totalCents={quote?.total_cents ?? 0}
+                totalCents={intent.totalCents}
                 email={address.email}
                 onBack={() => setIntent(null)}
               />
@@ -171,11 +184,11 @@ export default function CheckoutPage() {
                   <p className="mt-3 text-sm text-ink-soft">Finding shipping rates…</p>
                 ) : quote?.rates.length ? (
                   <ul className="mt-3 space-y-2">
-                    {quote.rates.slice(0, 6).map((rate) => (
-                      <li key={rate.object_id}>
+                    {quote.rates.map((rate) => (
+                      <li key={rate.tier}>
                         <label
                           className={`flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-3.5 transition ${
-                            rateId === rate.object_id
+                            tier === rate.tier
                               ? 'border-cch-blue ring-1 ring-cch-blue'
                               : 'border-line hover:border-cch-blue/50'
                           }`}
@@ -183,21 +196,17 @@ export default function CheckoutPage() {
                           <input
                             type="radio"
                             name="rate"
-                            value={rate.object_id}
-                            checked={rateId === rate.object_id}
-                            onChange={() => setRateId(rate.object_id)}
+                            value={rate.tier}
+                            checked={tier === rate.tier}
+                            onChange={() => setTier(rate.tier)}
                             className="accent-cch-blue"
                           />
                           <span className="flex-1 text-sm">
-                            <span className="font-medium text-ink">
-                              {rate.provider} {rate.servicelevel.name}
+                            <span className="font-medium text-ink">{rate.label}</span>
+                            <span className="block text-ink-soft">
+                              {rate.eta}
+                              <span className="text-ink-faint"> · {rate.provider}</span>
                             </span>
-                            {rate.estimated_days != null && (
-                              <span className="block text-ink-soft">
-                                {rate.estimated_days} business day
-                                {rate.estimated_days === 1 ? '' : 's'}
-                              </span>
-                            )}
                           </span>
                           <span className="text-sm tabular-nums text-ink">
                             {quote.free_shipping_applied ? (
@@ -226,7 +235,7 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={startPayment}
-                disabled={!quote || !rateId || !addressReady || quoting || starting}
+                disabled={!quote?.selected_rate || !addressReady || starting}
                 className="btn-primary mt-8 w-full"
               >
                 {starting ? 'Starting…' : 'Continue to payment'}

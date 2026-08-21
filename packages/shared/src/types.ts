@@ -140,8 +140,20 @@ export interface ShippingAddress {
   country: string;
 }
 
+/** The three speeds a customer chooses between. */
+export type ShippingTier = 'economy' | 'standard' | 'expedited';
+
 export interface ShippingRate {
   object_id: string;
+  /**
+   * Selection is keyed on this, not object_id: every quote creates a fresh
+   * Shippo shipment with new ids, so a stored id stops matching on refresh.
+   */
+  tier: ShippingTier;
+  /** Customer-facing name: Economy / Standard / Expedited. */
+  label: string;
+  /** Customer-facing delivery estimate, e.g. "2 business days". */
+  eta: string;
   amount: string;
   amount_cents: number;
   currency: string;
