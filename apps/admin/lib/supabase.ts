@@ -20,6 +20,19 @@ export function supabase(): SupabaseClient {
   if (!client) {
     client = createClient(URL, ANON, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      global: {
+        // Marks requests as coming from the admin console.
+        //
+        // Admin RLS policies require BOTH is_admin(auth.uid()) AND this header.
+        // Without the second condition, an admin's ordinary customer session in
+        // the mobile app — which queries orders with no user filter and trusts
+        // RLS to scope them — would return every customer's order, including
+        // their names and addresses.
+        //
+        // This is a context switch, not a security boundary: the header alone
+        // grants nothing to a non-admin.
+        headers: { 'x-cch-admin': 'true' },
+      },
     });
   }
   return client;
