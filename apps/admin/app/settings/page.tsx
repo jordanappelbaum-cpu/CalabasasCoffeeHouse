@@ -33,6 +33,7 @@ export default function SettingsPage() {
         .from('shop_settings')
         .update({
           free_shipping_threshold_cents: settings.free_shipping_threshold_cents,
+          free_shipping_enabled: settings.free_shipping_enabled,
           store_accepting_orders: settings.store_accepting_orders,
           announcement_banner: settings.announcement_banner || null,
           default_item_weight_oz: settings.default_item_weight_oz,
@@ -70,7 +71,24 @@ export default function SettingsPage() {
         <h2 className="font-medium">Storefront</h2>
 
         <div className="mt-4 space-y-4">
-          <div>
+          <label className="flex items-start gap-2.5 text-sm">
+            <input
+              type="checkbox"
+              checked={settings.free_shipping_enabled}
+              onChange={(e) => set('free_shipping_enabled', e.target.checked)}
+              className="mt-0.5 accent-cch-blue"
+            />
+            <span>
+              <span className="font-medium">Offer free shipping over a threshold</span>
+              <span className="block text-slate-500">
+                When off, every order pays live carrier rates and no free-shipping
+                message appears anywhere on the site or in the app. The amount below
+                is kept, so switching this back on restores the same rule.
+              </span>
+            </span>
+          </label>
+
+          <div className={settings.free_shipping_enabled ? '' : 'opacity-50'}>
             <label htmlFor="threshold" className="label">
               Free shipping over ({formatPrice(settings.free_shipping_threshold_cents)})
             </label>
@@ -80,14 +98,16 @@ export default function SettingsPage() {
               step="1"
               min="0"
               className="field"
+              disabled={!settings.free_shipping_enabled}
               value={(settings.free_shipping_threshold_cents / 100).toFixed(0)}
               onChange={(e) =>
                 set('free_shipping_threshold_cents', Math.round(Number(e.target.value) * 100))
               }
             />
             <p className="mt-1 text-xs text-slate-500">
-              Measured on the subtotal after any discount. Set very high to
-              effectively turn free shipping off.
+              Measured on the subtotal after any discount. Use the switch above to
+              turn free shipping off rather than setting a huge number here &mdash;
+              that would leave the shop advertising an unreachable threshold.
             </p>
           </div>
 

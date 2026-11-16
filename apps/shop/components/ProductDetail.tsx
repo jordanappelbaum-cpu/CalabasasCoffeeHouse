@@ -211,7 +211,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
                 </div>
                 <div className="flex gap-2">
                   <dt className="font-medium text-ink">Shipping</dt>
-                  <dd>Calculated at checkout, free over $75</dd>
+                  <dd>Calculated at checkout</dd>
                 </div>
                 {variant && (
                   <div className="flex gap-2">

@@ -15,6 +15,7 @@ export function LineHeader({
   freeShippingCents,
 }: {
   line: ProductLine;
+  /** Omitted entirely when free shipping is switched off. */
   freeShippingCents?: number;
 }) {
   return (

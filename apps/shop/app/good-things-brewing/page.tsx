@@ -25,7 +25,9 @@ export default async function GoodThingsBrewingPage() {
 
   return (
     <>
-      <LineHeader line={line} freeShippingCents={settings?.free_shipping_threshold_cents} />
+      <LineHeader line={line} freeShippingCents={
+          settings?.free_shipping_enabled ? settings.free_shipping_threshold_cents : undefined
+        } />
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-8">
         {products.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-20 text-center">

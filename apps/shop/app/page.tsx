@@ -62,7 +62,7 @@ export default async function ShopHome() {
           ))}
         </div>
 
-        {settings && (
+        {settings?.free_shipping_enabled && (
           <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-cch-blue/20 bg-white px-4 py-2 text-sm text-cch-blue">
             <span aria-hidden>✦</span>
             Free shipping on orders over{' '}

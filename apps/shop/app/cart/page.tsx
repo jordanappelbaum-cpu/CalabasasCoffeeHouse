@@ -24,7 +24,7 @@ export default function CartPage() {
     getQuote({ items: items.map((i) => ({ variantId: i.variantId, qty: i.qty })) })
       .then((q) => {
         if (cancelled) return;
-        setThreshold(q.free_shipping_threshold_cents);
+        setThreshold(q.free_shipping_enabled ? q.free_shipping_threshold_cents : null);
         setIssue(null);
       })
       .catch((e: unknown) => {

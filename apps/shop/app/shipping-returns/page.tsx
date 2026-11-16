@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
+import { getCatalog } from '@/lib/api';
+import { formatPrice } from '@cch/shared';
 
 export const metadata: Metadata = {
   title: 'Shipping & Returns',
   description: 'How Calabasas Coffee House ships orders and handles returns.',
 };
 
-export default function ShippingReturnsPage() {
+// Keeps the shipping promise in step with the actual setting, so this page
+// cannot go on advertising a rule that has been switched off.
+export const revalidate = 60;
+
+export default async function ShippingReturnsPage() {
+  const { settings } = await getCatalog();
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
       <h1 className="font-display text-3xl font-semibold text-cch-blue">Shipping &amp; returns</h1>
@@ -15,8 +22,11 @@ export default function ShippingReturnsPage() {
           <h2 className="font-medium text-ink">Shipping</h2>
           <p className="mt-2">
             Everything ships from our shop at 23500 Park Sorrento in Calabasas, California.
-            Orders over $75 ship free. Below that, you&apos;ll see live carrier rates at
-            checkout and can pick the speed you want.
+            {settings?.free_shipping_enabled
+              ? ` Orders over ${formatPrice(settings.free_shipping_threshold_cents)} ship free. Below that, you'll see`
+              : " You'll see"}{' '}
+            live carrier rates at checkout and can pick the speed you want &mdash;
+            Economy, Standard or Expedited.
           </p>
           <p className="mt-2">
             We pack orders by hand, usually within one to two business days. You&apos;ll get

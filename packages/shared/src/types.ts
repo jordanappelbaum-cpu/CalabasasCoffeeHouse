@@ -205,6 +205,8 @@ export interface Quote {
   /** Cents still needed to unlock free shipping; 0 once unlocked. */
   free_shipping_remaining_cents: number;
   free_shipping_threshold_cents: number;
+  /** False hides every free-shipping mention. The threshold is kept so the rule can be restored. */
+  free_shipping_enabled: boolean;
   rates: ShippingRate[];
   /** The rate the server priced this quote against. Null without an address. */
   selected_rate: ShippingRate | null;
@@ -343,6 +345,7 @@ export interface ParcelDimensions {
 
 export interface ShopSettings {
   free_shipping_threshold_cents: number;
+  free_shipping_enabled: boolean;
   default_item_weight_oz: number;
   default_box_length_in: number;
   default_box_width_in: number;

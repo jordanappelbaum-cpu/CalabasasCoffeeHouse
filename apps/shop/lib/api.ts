@@ -96,6 +96,7 @@ export interface CatalogResponse {
   lines: ProductLine[];
   settings: {
     free_shipping_threshold_cents: number;
+    free_shipping_enabled: boolean;
     store_accepting_orders: boolean;
     announcement_banner: string | null;
   } | null;
