@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { useCart } from '@/lib/cart';
+import { Wordmark } from '@cch/design';
 
 /**
  * The store lives on shop.calabasascoffeehouse.com while the cafe site stays
- * on Toast at the apex domain, so the nav links back out to it. Those are
- * absolute URLs on purpose — they leave this app.
+ * at the apex domain, so the nav links back out to it. Those are absolute
+ * URLs on purpose: they leave this app.
  */
 const CAFE = 'https://calabasascoffeehouse.com';
 
@@ -14,52 +15,50 @@ export function SiteHeader() {
   const { itemCount, ready } = useCart();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-cch-cream/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="font-display text-lg leading-none font-semibold tracking-tight text-cch-blue">
-            Calabasas Coffee House
-          </span>
-          <span className="hidden text-[11px] uppercase tracking-[0.18em] text-ink-faint sm:inline">
-            Shop
+    <header className="sticky top-0 z-40 border-b border-line bg-cch-cream/92 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <Link href="/" className="text-cch-night" data-cursor="Shop">
+          <span className="sm:hidden font-display text-[1.6rem] leading-none">CCH</span>
+          <span className="hidden sm:inline">
+            <Wordmark sub="Shop" />
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 text-sm sm:gap-3">
-          {/* The two product lines lead the nav — they are what people came for. */}
-          <Link
-            href="/merch"
-            className="rounded-full px-3 py-2 font-medium text-ink hover:text-cch-blue"
-          >
+        <nav className="flex items-center gap-1 text-[0.98rem] sm:gap-2">
+          {/* The two product lines lead the nav: they are what people came for. */}
+          <Link href="/merch" className="px-2.5 py-2 text-ink hover:text-cch-blue sm:px-3">
             Merch
           </Link>
           <Link
             href="/good-things-brewing"
-            className="rounded-full px-3 py-2 font-medium text-ink hover:text-cch-blue"
+            className="px-2.5 py-2 text-ink hover:text-cch-blue sm:px-3"
           >
-            Coffee &amp; Matcha
+            <span className="sm:hidden">Coffee</span>
+            <span className="hidden sm:inline">Coffee &amp; Matcha</span>
           </Link>
           <a
             href={`${CAFE}/order`}
-            className="hidden rounded-full px-3 py-2 text-ink-soft hover:text-cch-blue lg:block"
+            className="hidden px-3 py-2 text-ink-soft hover:text-cch-blue lg:block"
+            data-cursor="Order"
           >
             Order coffee
           </a>
           <Link
             href="/track"
-            className="hidden rounded-full px-3 py-2 text-ink-soft hover:text-cch-blue sm:block"
+            className="hidden px-3 py-2 text-ink-soft hover:text-cch-blue md:block"
           >
             Track order
           </Link>
           <Link
             href="/cart"
-            className="relative rounded-full bg-cch-blue px-4 py-2 font-medium text-white hover:bg-cch-blue-dark"
+            className="ml-1 inline-flex min-h-10 items-center gap-2 bg-cch-night px-4 py-2 font-semibold text-paper hover:bg-cch-blue"
             aria-label={`Cart${ready && itemCount ? `, ${itemCount} item${itemCount === 1 ? '' : 's'}` : ', empty'}`}
+            data-cursor="Bag"
           >
             Cart
             {/* Rendered only after localStorage is read, so SSR and client agree. */}
             {ready && itemCount > 0 && (
-              <span className="ml-1.5 rounded-full bg-white/25 px-1.5 py-0.5 text-xs tabular-nums">
+              <span className="min-w-5 border-l border-paper/30 pl-2 text-sm tabular-nums">
                 {itemCount}
               </span>
             )}

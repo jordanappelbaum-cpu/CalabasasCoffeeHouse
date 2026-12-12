@@ -34,8 +34,8 @@ export default function TrackPage() {
   if (data) return <OrderView data={data} />;
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <h1 className="font-display text-3xl font-semibold text-cch-blue">Track your order</h1>
+    <div className="mx-auto max-w-md px-5 sm:px-8 py-16">
+      <h1 className="font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">Track your order</h1>
       <p className="mt-2 text-sm text-ink-soft">
         Enter your order number and the email you used at checkout.
       </p>
@@ -65,7 +65,7 @@ export default function TrackPage() {
         </div>
 
         {error && (
-          <p role="alert" className="rounded-lg bg-white p-3 text-sm text-ink ring-1 ring-red-300">
+          <p role="alert" className="bg-paper p-3 text-sm text-ink border border-red-700/50">
             {error}
           </p>
         )}

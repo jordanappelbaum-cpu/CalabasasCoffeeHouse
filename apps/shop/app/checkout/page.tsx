@@ -3,9 +3,9 @@
 /**
  * Guest checkout, two steps:
  *
- *   1. Details — address, shipping method, discount code. Totals are quoted by
+ *   1. Details: address, shipping method, discount code. Totals are quoted by
  *      the server on every meaningful change.
- *   2. Payment — Stripe Payment Element against a PaymentIntent whose amount
+ *   2. Payment: Stripe Payment Element against a PaymentIntent whose amount
  *      was computed server-side from the database, not from anything here.
  *
  * Nothing on this page determines what the customer is charged. The amount is
@@ -23,6 +23,7 @@ import { useCart } from '@/lib/cart';
 import { getQuote, createPaymentIntent, ApiError } from '@/lib/api';
 import { PaymentStep } from '@/components/PaymentStep';
 import { AddressForm, EMPTY_ADDRESS, isAddressComplete } from '@/components/AddressForm';
+import { Magnetic } from '@cch/design';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -45,7 +46,7 @@ export default function CheckoutPage() {
     clientSecret: string;
     orderNumber: number;
     guestToken: string;
-    /** The server's figure, not the quote's — see startPayment. */
+    /** The server's figure, not the quote's; see startPayment. */
     totalCents: number;
   } | null>(null);
   const [starting, setStarting] = useState(false);
@@ -121,13 +122,25 @@ export default function CheckoutPage() {
   }
 
   if (!ready) {
-    return <div className="mx-auto max-w-3xl px-4 py-20 text-center text-ink-soft">Loading…</div>;
+    return (
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8" role="status" aria-label="Loading checkout">
+        <div className="skeleton h-14 w-56" />
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_24rem]">
+          <div className="space-y-4">
+            <div className="skeleton h-12 w-full" />
+            <div className="skeleton h-12 w-full" />
+            <div className="skeleton h-12 w-2/3" />
+          </div>
+          <div className="skeleton h-72 w-full" />
+        </div>
+      </div>
+    );
   }
 
   if (items.length === 0 && !intent) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <h1 className="font-display text-3xl font-semibold text-cch-blue">Your cart is empty</h1>
+      <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8">
+        <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-night">Your cart is empty</h1>
         <Link href="/" className="btn-primary mt-8">
           Browse the shop
         </Link>
@@ -136,13 +149,13 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="font-display text-3xl font-semibold text-cch-blue">Checkout</h1>
-      <p className="mt-2 text-sm text-ink-soft">
+    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+      <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-night">Checkout</h1>
+      <p className="mt-4 text-[1.05rem] text-ink-soft">
         No account needed. We&apos;ll email your receipt and tracking.
       </p>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_24rem]">
         <div>
           {intent ? (
             <Elements
@@ -152,10 +165,10 @@ export default function CheckoutPage() {
                 appearance: {
                   theme: 'flat',
                   variables: {
-                    colorPrimary: '#455766',
-                    colorBackground: '#ffffff',
-                    borderRadius: '8px',
-                    fontFamily: 'system-ui, sans-serif',
+                    colorPrimary: '#1f2933',
+                    colorBackground: '#faf6ef',
+                    borderRadius: '2px',
+                    fontFamily: 'Georgia, serif',
                   },
                 },
               }}
@@ -173,24 +186,27 @@ export default function CheckoutPage() {
               <AddressForm value={address} onChange={setAddress} />
 
               {/* Shipping method */}
-              <section className="mt-10">
-                <h2 className="font-display text-xl font-semibold text-cch-blue">Shipping</h2>
+              <section className="mt-12">
+                <h2 className="font-display text-[1.8rem] leading-none text-cch-night">Shipping</h2>
 
                 {!addressReady ? (
-                  <p className="mt-3 text-sm text-ink-soft">
+                  <p className="mt-4 text-ink-soft">
                     Enter your address above to see shipping options.
                   </p>
                 ) : quoting && !quote?.rates.length ? (
-                  <p className="mt-3 text-sm text-ink-soft">Finding shipping rates…</p>
+                  <div className="mt-4 space-y-2" role="status" aria-label="Finding shipping rates">
+                    <div className="skeleton h-16 w-full" />
+                    <div className="skeleton h-16 w-full" />
+                  </div>
                 ) : quote?.rates.length ? (
-                  <ul className="mt-3 space-y-2">
+                  <ul className="mt-4 space-y-2">
                     {quote.rates.map((rate) => (
                       <li key={rate.tier}>
                         <label
-                          className={`flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-3.5 transition ${
+                          className={`flex cursor-pointer items-center gap-3 border bg-paper p-4 transition-colors ${
                             tier === rate.tier
-                              ? 'border-cch-blue ring-1 ring-cch-blue'
-                              : 'border-line hover:border-cch-blue/50'
+                              ? 'border-cch-night outline outline-1 outline-cch-night'
+                              : 'border-line hover:border-cch-night/60'
                           }`}
                         >
                           <input
@@ -199,18 +215,18 @@ export default function CheckoutPage() {
                             value={rate.tier}
                             checked={tier === rate.tier}
                             onChange={() => setTier(rate.tier)}
-                            className="accent-cch-blue"
+                            className="accent-cch-night"
                           />
-                          <span className="flex-1 text-sm">
-                            <span className="font-medium text-ink">{rate.label}</span>
-                            <span className="block text-ink-soft">
+                          <span className="flex-1">
+                            <span className="font-semibold text-ink">{rate.label}</span>
+                            <span className="block text-[0.95rem] text-ink-soft">
                               {rate.eta}
                               <span className="text-ink-faint"> · {rate.provider}</span>
                             </span>
                           </span>
-                          <span className="text-sm tabular-nums text-ink">
+                          <span className="tabular-nums text-ink">
                             {quote.free_shipping_applied ? (
-                              <span className="font-medium text-cch-blue">Free</span>
+                              <span className="font-semibold text-cch-blue">Free</span>
                             ) : (
                               formatPrice(rate.amount_cents)
                             )}
@@ -220,36 +236,39 @@ export default function CheckoutPage() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-3 text-sm text-ink-soft">
+                  <p className="mt-4 text-ink-soft">
                     {error ?? 'No shipping options for that address yet.'}
                   </p>
                 )}
               </section>
 
               {error && (
-                <p role="alert" className="mt-6 rounded-lg bg-white p-4 text-sm text-ink ring-1 ring-red-300">
+                <p role="alert" className="mt-6 border border-red-700/50 bg-paper p-4 text-ink">
                   {error}
                 </p>
               )}
 
-              <button
-                type="button"
-                onClick={startPayment}
-                disabled={!quote?.selected_rate || !addressReady || starting}
-                className="btn-primary mt-8 w-full"
-              >
-                {starting ? 'Starting…' : 'Continue to payment'}
-              </button>
+              <Magnetic className="mt-10 w-full">
+                <button
+                  type="button"
+                  onClick={startPayment}
+                  disabled={!quote?.selected_rate || !addressReady || starting}
+                  className="btn-primary w-full"
+                  data-cursor="Pay"
+                >
+                  <span data-magnetic-label>{starting ? 'Starting…' : 'Continue to payment'}</span>
+                </button>
+              </Magnetic>
             </>
           )}
         </div>
 
         {/* Summary */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-xl border border-line/70 bg-white p-5">
-            <h2 className="font-medium text-ink">Order summary</h2>
+          <div className="border border-line bg-paper p-6">
+            <h2 className="font-display text-[1.5rem] leading-none text-cch-night">Order summary</h2>
 
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-5 space-y-3 text-[0.98rem]">
               {items.map((i) => (
                 <li key={i.variantId} className="flex justify-between gap-3">
                   <span className="text-ink-soft">
@@ -266,7 +285,7 @@ export default function CheckoutPage() {
 
             {/* Discount */}
             {!intent && (
-              <div className="mt-5 border-t border-line/70 pt-4">
+              <div className="mt-5 border-t border-line pt-4">
                 <label htmlFor="discount" className="label">
                   Discount code
                 </label>
@@ -282,23 +301,23 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setAppliedDiscount(discountInput.trim() || null)}
-                    className="btn-secondary shrink-0 px-4 py-2.5"
+                    className="btn-secondary min-h-0 shrink-0 px-4 py-2.5"
                   >
                     Apply
                   </button>
                 </div>
                 {quote?.discount_error && (
-                  <p className="mt-2 text-sm text-red-600">{quote.discount_error}</p>
+                  <p className="mt-2 text-[0.95rem] text-red-700">{quote.discount_error}</p>
                 )}
                 {quote?.discount_code && (
-                  <p className="mt-2 text-sm text-cch-blue">
+                  <p className="mt-2 text-[0.95rem] text-cch-blue">
                     {quote.discount_code} applied
                   </p>
                 )}
               </div>
             )}
 
-            <dl className="mt-5 space-y-2 border-t border-line/70 pt-4 text-sm">
+            <dl className="mt-5 space-y-2 border-t border-line pt-4 text-[0.98rem]">
               <div className="flex justify-between">
                 <dt className="text-ink-soft">Subtotal</dt>
                 <dd className="tabular-nums">
@@ -315,7 +334,7 @@ export default function CheckoutPage() {
                 <dt className="text-ink-soft">Shipping</dt>
                 <dd className="tabular-nums">
                   {!addressReady
-                    ? '—'
+                    ? 'Add address'
                     : quote?.free_shipping_applied
                       ? 'Free'
                       : formatPrice(quote?.shipping_cents ?? 0)}
@@ -324,10 +343,10 @@ export default function CheckoutPage() {
               <div className="flex justify-between">
                 <dt className="text-ink-soft">Tax</dt>
                 <dd className="tabular-nums">
-                  {addressReady ? formatPrice(quote?.tax_cents ?? 0) : '—'}
+                  {addressReady ? formatPrice(quote?.tax_cents ?? 0) : 'Add address'}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-line/70 pt-3 text-base font-semibold">
+              <div className="flex items-baseline justify-between border-t border-line pt-3 font-display text-[1.45rem]">
                 <dt>Total</dt>
                 <dd className="tabular-nums">
                   {formatPrice(quote?.total_cents ?? subtotalCents)}
@@ -335,7 +354,7 @@ export default function CheckoutPage() {
               </div>
             </dl>
 
-            {quoting && <p className="mt-3 text-xs text-ink-faint">Updating…</p>}
+            {quoting && <p className="mt-3 text-sm text-ink-faint" role="status">Updating…</p>}
           </div>
         </aside>
       </div>

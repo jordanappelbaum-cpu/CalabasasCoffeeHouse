@@ -1,0 +1,61 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Magnetic, Reveal } from '@cch/design';
+import { WINTER_MENU } from '@/lib/menu';
+
+/** The current seasonal menu, as the shop announced it on Instagram. */
+export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; withLink?: boolean }) {
+  return (
+    <section className="bg-cch-blue text-paper">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:py-32">
+        <Reveal>
+          <p className="kicker text-paper/70" data-reveal>
+            Winter menu
+          </p>
+          <ul className="mt-8 border-t border-paper/25">
+            {WINTER_MENU.drinks.map((d) => (
+              <li
+                key={d}
+                data-reveal
+                className="border-b border-paper/25 py-4 font-display text-[clamp(2.1rem,5vw,4.2rem)] leading-[1] tracking-[-0.02em]"
+              >
+                {d}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[1.15rem] text-paper/85" data-reveal>
+            {WINTER_MENU.note}
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+            <Magnetic>
+              <a href={orderUrl} className="btn-light" data-cursor="Order">
+                <span data-magnetic-label>Order the winter menu</span>
+              </a>
+            </Magnetic>
+            {withLink && (
+              <Link href="/menu" className="px-2 py-2 text-paper underline decoration-paper/40 decoration-2 underline-offset-[6px] hover:decoration-paper">
+                The full menu
+              </Link>
+            )}
+          </div>
+          <p className="mt-8 text-sm text-paper/60" data-reveal>
+            As announced on{' '}
+            <a href={WINTER_MENU.source} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+              our Instagram
+            </a>
+            , {WINTER_MENU.posted}.
+          </p>
+        </Reveal>
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden lg:max-w-none">
+          <Image
+            src="/photos/iced-matcha.jpg"
+            alt="An iced matcha in a CCH cup, with the line You had me at matcha"
+            fill
+            sizes="(max-width: 1024px) 90vw, 40vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

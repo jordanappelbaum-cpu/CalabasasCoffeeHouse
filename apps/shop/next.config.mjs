@@ -7,7 +7,7 @@ const nextConfig = {
   // package-lock.json in the home directory, which breaks Netlify's file tracing.
   outputFileTracingRoot: path.join(import.meta.dirname, '../../'),
   // The shared package is TypeScript source, not a build artifact.
-  transpilePackages: ['@cch/shared'],
+  transpilePackages: ['@cch/shared', '@cch/design'],
   async headers() {
     return [
       {
@@ -37,8 +37,12 @@ const nextConfig = {
   images: {
     // Netlify's IPX optimiser has a broken sharp/libvips on this build image,
     // so route through Netlify Image CDN via a custom loader instead.
-    loader: 'custom',
-    loaderFile: './lib/imageLoader.ts',
+    // A preview built off Netlify (a Vercel preview of a redesign branch)
+    // sets NEXT_PUBLIC_IMAGE_LOADER=default and gets the host's own
+    // optimiser. Production on Netlify leaves it unset and is unchanged.
+    ...(process.env.NEXT_PUBLIC_IMAGE_LOADER === 'default'
+      ? {}
+      : { loader: 'custom', loaderFile: './lib/imageLoader.ts' }),
     remotePatterns: [
       {
         protocol: 'https',

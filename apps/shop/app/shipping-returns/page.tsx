@@ -14,12 +14,12 @@ export const revalidate = 60;
 export default async function ShippingReturnsPage() {
   const { settings } = await getCatalog();
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16">
-      <h1 className="font-display text-3xl font-semibold text-cch-blue">Shipping &amp; returns</h1>
+    <div className="mx-auto max-w-2xl px-5 sm:px-8 py-16">
+      <h1 className="font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">Shipping &amp; returns</h1>
 
-      <div className="mt-8 space-y-8 text-[15px] leading-relaxed text-ink-soft">
+      <div className="mt-8 space-y-8 text-[1.08rem] leading-relaxed text-ink-soft">
         <section>
-          <h2 className="font-medium text-ink">Shipping</h2>
+          <h2 className="font-display text-[1.35rem] leading-none text-ink">Shipping</h2>
           <p className="mt-2">
             Everything ships from our shop at 23500 Park Sorrento in Calabasas, California.
             {settings?.free_shipping_enabled
@@ -35,7 +35,7 @@ export default async function ShippingReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-medium text-ink">Returns</h2>
+          <h2 className="font-display text-[1.35rem] leading-none text-ink">Returns</h2>
           <p className="mt-2">
             If something isn&apos;t right, email{' '}
             <a href="mailto:info@calabasascoffeehouse.com" className="underline hover:text-cch-blue">
@@ -47,7 +47,7 @@ export default async function ShippingReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-medium text-ink">Where we ship</h2>
+          <h2 className="font-display text-[1.35rem] leading-none text-ink">Where we ship</h2>
           <p className="mt-2">United States only for now.</p>
         </section>
       </div>

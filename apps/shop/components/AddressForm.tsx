@@ -17,7 +17,7 @@ export const EMPTY_ADDRESS: ShippingAddress = {
 /**
  * Whether the address is complete enough to quote shipping.
  *
- * Kept intentionally loose — the server validates properly, and Shippo will
+ * Kept intentionally loose: the server validates properly, and Shippo will
  * reject a genuinely bad address. Being strict here just means the customer
  * sees "no rates" without knowing why.
  */
@@ -43,7 +43,7 @@ export function AddressForm({ value, onChange }: Props) {
 
   return (
     <section>
-      <h2 className="font-display text-xl font-semibold text-cch-blue">Where should we send it?</h2>
+      <h2 className="font-display text-[1.8rem] leading-none text-cch-night">Where should we send it?</h2>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
@@ -70,7 +70,7 @@ export function AddressForm({ value, onChange }: Props) {
             required
             aria-describedby="email-hint"
           />
-          <p id="email-hint" className="mt-1 text-xs text-ink-faint">
+          <p id="email-hint" className="mt-1 text-sm text-ink-faint">
             Receipt and tracking go here.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function AddressForm({ value, onChange }: Props) {
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-ink-faint">
+      <p className="mt-4 text-sm text-ink-faint">
         We ship within the United States only.
       </p>
     </section>

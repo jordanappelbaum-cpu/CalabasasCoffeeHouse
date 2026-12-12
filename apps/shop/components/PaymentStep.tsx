@@ -35,7 +35,7 @@ export function PaymentStep({ orderNumber, guestToken, totalCents, email, onBack
     try {
       localStorage.setItem('cch_last_order', guestToken);
     } catch {
-      // Private mode — the return URL still carries it.
+      // Private mode: the return URL still carries it.
     }
 
     const { error: stripeError } = await stripe.confirmPayment({
@@ -43,7 +43,7 @@ export function PaymentStep({ orderNumber, guestToken, totalCents, email, onBack
       confirmParams: { return_url: returnUrl, receipt_email: email },
     });
 
-    // Reaching here always means failure — on success the browser has already
+    // Reaching here always means failure: on success the browser has already
     // been redirected to return_url.
     if (stripeError) {
       setError(
@@ -63,7 +63,7 @@ export function PaymentStep({ orderNumber, guestToken, totalCents, email, onBack
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-xl font-semibold text-cch-blue">Payment</h2>
+        <h2 className="font-display text-[1.8rem] leading-none text-cch-night">Payment</h2>
         <button
           type="button"
           onClick={onBack}
@@ -82,7 +82,7 @@ export function PaymentStep({ orderNumber, guestToken, totalCents, email, onBack
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-white p-4 text-sm text-ink ring-1 ring-red-300">
+        <p role="alert" className="mt-4 bg-paper p-4 text-sm text-ink border border-red-700/50">
           {error}
         </p>
       )}
@@ -91,7 +91,7 @@ export function PaymentStep({ orderNumber, guestToken, totalCents, email, onBack
         {submitting ? 'Processing…' : `Pay ${formatPrice(totalCents)}`}
       </button>
 
-      <p className="mt-3 text-center text-xs text-ink-faint">
+      <p className="mt-3 text-center text-sm text-ink-faint">
         Payments are processed by Stripe. We never see your card details.
       </p>
     </form>

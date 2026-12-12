@@ -1,15 +1,17 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { getCatalog } from '@/lib/api';
 import { LineTeaser, LINE_PATH } from '@/components/LineSection';
 import { formatPrice } from '@cch/shared';
 import type { ProductLine, ProductLineId } from '@cch/shared';
+import { Magnetic, Parallax } from '@cch/design';
 
 export const revalidate = 60;
 
 /**
  * Landing page for the shop.
  *
- * Presents the two lines — CCH Merch and Good Things Brewing — as distinct
+ * Presents the two lines, CCH Merch and Good Things Brewing, as distinct
  * destinations while keeping a single cart underneath, so a customer can buy a
  * hoodie and a bag of beans in one order and pay one shipping charge.
  */
@@ -36,46 +38,92 @@ export default async function ShopHome() {
   return (
     <>
       {settings?.announcement_banner && (
-        <div className="bg-cch-blue px-4 py-2.5 text-center text-sm text-white">
+        <div className="bg-cch-night px-4 py-2.5 text-center text-[0.95rem] text-paper">
           {settings.announcement_banner}
         </div>
       )}
 
-      <section className="mx-auto max-w-6xl px-4 pb-2 pt-14 sm:pt-20">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-cch-blue sm:text-5xl">
-          Good things, boxed up
-        </h1>
-        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-          Everything we make, shipped from the shop on Park Sorrento in
-          Calabasas. Wear it or brew it.
-        </p>
+      <Parallax className="relative overflow-hidden">
+        <section className="mx-auto grid max-w-7xl items-end gap-10 px-5 pb-14 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+          <div className="relative z-10 lg:pb-10">
+            <p className="kicker">Shipped from Park Sorrento, Calabasas</p>
+            <h1 className="mt-5 font-display text-[clamp(3.1rem,8.4vw,7.4rem)] leading-[0.92] tracking-[-0.025em] text-cch-night">
+              Good things, boxed up
+            </h1>
+            <p className="mt-6 max-w-md text-[1.15rem] leading-relaxed text-ink-soft">
+              Everything we make, shipped from the shop on Park Sorrento in
+              Calabasas. Wear it or brew it.
+            </p>
 
-        <div className="mt-7 flex flex-wrap gap-3">
-          {effectiveLines.map((line) => (
-            <Link
-              key={line.id}
-              href={LINE_PATH[line.id as ProductLineId] ?? '/merch'}
-              className="btn-secondary"
+            <div className="mt-9 flex flex-wrap gap-3">
+              {effectiveLines.map((line, i) =>
+                i === 0 ? (
+                  <Magnetic key={line.id}>
+                    <Link
+                      href={LINE_PATH[line.id as ProductLineId] ?? '/merch'}
+                      className="btn-primary"
+                      data-cursor="Shop"
+                    >
+                      <span data-magnetic-label>{line.name}</span>
+                    </Link>
+                  </Magnetic>
+                ) : (
+                  <Link
+                    key={line.id}
+                    href={LINE_PATH[line.id as ProductLineId] ?? '/merch'}
+                    className="btn-secondary"
+                    data-cursor="Shop"
+                  >
+                    {line.name}
+                  </Link>
+                )
+              )}
+            </div>
+
+            {settings?.free_shipping_enabled && (
+              <p className="mt-7 inline-flex items-center gap-2 border border-cch-blue/30 bg-paper px-4 py-2 text-[0.95rem] text-cch-blue">
+                Free shipping on orders over{' '}
+                {formatPrice(settings.free_shipping_threshold_cents)}, mix and match
+                across both
+              </p>
+            )}
+          </div>
+
+          {/* Two real photographs at two depths: the shop shelf behind, the
+              merch in front, drifting at different rates as the page scrolls. */}
+          <div className="relative h-[min(68vh,620px)] min-h-[380px]">
+            <div className="absolute inset-y-0 right-0 w-[78%] overflow-hidden" data-depth="0.08">
+              <Image
+                src="/photos/shop-shelf.jpg"
+                alt="Inside Calabasas Coffee House: CCH mugs and coffee bags on the shop shelf"
+                fill
+                priority
+                sizes="(max-width: 1024px) 80vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <div
+              className="absolute bottom-[-6%] left-0 w-[46%] overflow-hidden border-[6px] border-cch-cream"
+              style={{ aspectRatio: '1 / 1' }}
+              data-depth="-0.18"
             >
-              {line.name}
-            </Link>
-          ))}
-        </div>
+              <Image
+                src="/photos/merch-hoodie.jpg"
+                alt="CCH hoodie and beanie, worn with an iced coffee"
+                fill
+                sizes="(max-width: 1024px) 45vw, 22vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </section>
+      </Parallax>
 
-        {settings?.free_shipping_enabled && (
-          <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-cch-blue/20 bg-white px-4 py-2 text-sm text-cch-blue">
-            <span aria-hidden>✦</span>
-            Free shipping on orders over{' '}
-            {formatPrice(settings.free_shipping_threshold_cents)} — mix and match
-            across both
-          </p>
-        )}
-      </section>
-
-      {effectiveLines.map((line) => (
+      {effectiveLines.map((line, i) => (
         <LineTeaser
           key={line.id}
           line={line}
+          index={i}
           products={products.filter(
             (p) => (p.product_line ?? 'merch') === line.id
           )}
@@ -85,7 +133,7 @@ export default async function ShopHome() {
       {!settings?.store_accepting_orders && (
         <div
           role="status"
-          className="mx-auto mb-16 max-w-6xl px-4 text-center text-sm text-ink-soft"
+          className="mx-auto mb-16 max-w-7xl px-5 text-center text-ink-soft sm:px-8"
         >
           The shop is temporarily closed for new orders. Everything above is
           still here when we reopen.

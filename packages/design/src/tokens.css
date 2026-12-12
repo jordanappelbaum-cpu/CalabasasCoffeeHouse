@@ -1,0 +1,323 @@
+/*
+ * CCH design system, shared by apps/shop and apps/site.
+ *
+ * Colour comes from the Calabasas Coffee House brand guidelines (CCH blue
+ * #455766 on cream) and from the brand's own packaging: the navy bags, the
+ * cream hoodies, the matcha green on the "You had me at matcha" line.
+ * Nothing here is pure white; the raised surface is paper, a warm off-white.
+ *
+ * Type roles. Display: Gloock, a soft high-contrast serif close to the
+ * "Good things brewing" lettering on the merch. Text: Newsreader, an upright
+ * reading serif. Both are loaded by next/font in each app's layout and handed
+ * in as --font-gloock and --font-newsreader. No italics anywhere.
+ *
+ * Each app imports this after `@import 'tailwindcss'` and adds an @source for
+ * packages/design/src so the shared components' classes are generated.
+ */
+
+@theme {
+  --color-cch-blue: #455766;
+  --color-cch-blue-light: #5a6b7a;
+  --color-cch-blue-dark: #2f3c48;
+  --color-cch-night: #1f2933;
+  --color-cch-cream: #f4ede3;
+  --color-paper: #faf6ef;
+  --color-oat: #ebe2d4;
+  --color-matcha: #7e9433;
+  --color-matcha-soft: #c9d79a;
+
+  --color-ink: #1d2630;
+  --color-ink-soft: #4f5a65;
+  --color-ink-faint: #69717a;
+
+  --color-line: #d8ccbb;
+
+  --font-display: var(--font-gloock), 'Gloock', Georgia, serif;
+  --font-sans: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
+
+  /* One radius system: square, with a 2px soften on controls. */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-cch-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  i,
+  em,
+  cite,
+  address {
+    font-style: normal;
+  }
+
+  ::selection {
+    background: var(--color-cch-blue);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cch-blue);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition:
+      background-color 180ms var(--ease-out-soft),
+      color 180ms var(--ease-out-soft),
+      border-color 180ms var(--ease-out-soft);
+  }
+  .btn-primary:disabled,
+  .btn-secondary:disabled,
+  .btn-light:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--color-cch-night);
+    color: var(--color-paper);
+  }
+  .btn-primary:not(:disabled):hover {
+    background: var(--color-cch-blue);
+  }
+  .btn-secondary {
+    border: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-secondary:not(:disabled):hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-cch-night);
+  }
+  .btn-light:not(:disabled):hover {
+    background: var(--color-matcha-soft);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: var(--color-paper);
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 150ms;
+  }
+  .field::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .field:focus {
+    border-color: var(--color-cch-night);
+    outline: none;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+  }
+
+  /* Small set-in-type label. Upright, never mono, used sparingly. */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* A slot for a real asset or fact we do not have yet. Visible on purpose. */
+  .slot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 1px dashed var(--color-cch-blue);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 10px,
+      rgb(69 87 102 / 0.05) 10px 11px
+    );
+    padding: 1.25rem;
+    color: var(--color-cch-blue);
+    font-size: 0.9rem;
+  }
+  .slot strong {
+    font-weight: 700;
+  }
+
+  /* Skeleton loader: a quiet oat block that breathes. */
+  .skeleton {
+    background: var(--color-oat);
+    animation: cch-breathe 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes cch-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---- Interaction kit ---------------------------------------------------- */
+
+/* Context cursor. Only mounted for fine pointers. */
+.cch-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 999px;
+  background: var(--color-cch-night);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition:
+    width 220ms var(--ease-out-soft),
+    height 220ms var(--ease-out-soft),
+    margin 220ms var(--ease-out-soft),
+    opacity 160ms,
+    background-color 220ms;
+  opacity: 0;
+}
+.cch-cursor[data-visible='true'] {
+  opacity: 1;
+}
+.cch-cursor[data-label]:not([data-label='']) {
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  background: var(--color-cch-blue);
+}
+.cch-cursor[data-hidden='true'] {
+  opacity: 0;
+}
+.cch-cursor span {
+  opacity: 0;
+  transition: opacity 160ms 60ms;
+}
+.cch-cursor[data-label]:not([data-label='']) span {
+  opacity: 1;
+}
+
+/* Page hand-off: a navy curtain lifts off each new page. */
+.cch-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: var(--color-cch-night);
+  transform-origin: top;
+  animation: cch-curtain 720ms var(--ease-out-soft) forwards;
+}
+@keyframes cch-curtain {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+.cch-page-in {
+  animation: cch-page-in 700ms var(--ease-out-soft) both;
+}
+@keyframes cch-page-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Easter egg toast. */
+.cch-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 95;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--color-matcha-soft);
+  color: var(--color-cch-night);
+  border: 1px solid var(--color-matcha);
+  font-size: 1rem;
+  animation: cch-page-in 420ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cch-curtain {
+    display: none;
+  }
+}

@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { formatPrice } from '@cch/shared';
 import type { CatalogProduct } from '@/lib/api';
 import { useCart } from '@/lib/cart';
+import { Magnetic } from '@cch/design';
 
 export function ProductDetail({ product }: { product: CatalogProduct }) {
   const router = useRouter();
@@ -49,8 +50,8 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-soft">
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+      <nav aria-label="Breadcrumb" className="mb-8 text-[0.95rem] text-ink-soft">
         <Link href="/" className="hover:text-cch-blue">
           Shop
         </Link>
@@ -60,18 +61,19 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
         <span className="text-ink">{product.title}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         {/* Gallery */}
         <div>
-          <div className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-line/60">
+          <div className="relative aspect-[4/5] overflow-hidden bg-oat">
             {image ? (
               <Image
+                key={image.id}
                 src={image.image_url}
                 alt={image.alt_text ?? product.title}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="cch-page-in object-cover"
               />
             ) : (
               <div className="flex h-full items-center justify-center text-ink-faint">
@@ -89,10 +91,11 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
                     onClick={() => setImageIndex(i)}
                     aria-label={`View image ${i + 1} of ${product.images.length}`}
                     aria-current={i === imageIndex}
-                    className={`relative h-16 w-16 overflow-hidden rounded-lg ring-1 transition ${
+                    data-cursor="View"
+                    className={`relative h-20 w-16 overflow-hidden bg-oat transition-opacity ${
                       i === imageIndex
-                        ? 'ring-2 ring-cch-blue'
-                        : 'ring-line/60 hover:ring-cch-blue/50'
+                        ? 'outline outline-2 outline-offset-2 outline-cch-night'
+                        : 'opacity-60 hover:opacity-100'
                     }`}
                   >
                     <Image
@@ -110,13 +113,13 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
         </div>
 
         {/* Buy box */}
-        <div className="lg:pt-4">
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-cch-blue sm:text-4xl">
+        <div className="lg:sticky lg:top-24 lg:self-start lg:pt-6">
+          <h1 className="font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-[0.98] tracking-[-0.02em] text-cch-night">
             {product.title}
           </h1>
 
           {variant && (
-            <p className="mt-3 flex items-baseline gap-3 text-2xl tabular-nums text-ink">
+            <p className="mt-5 flex items-baseline gap-3 text-[1.6rem] tabular-nums text-ink">
               {formatPrice(variant.price_cents)}
               {variant.compare_at_price_cents && (
                 <span className="text-base text-ink-faint line-through">
@@ -127,15 +130,15 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
           )}
 
           {product.description && (
-            <p className="mt-5 whitespace-pre-line text-[15px] leading-relaxed text-ink-soft">
+            <p className="mt-6 whitespace-pre-line border-t border-line pt-6 text-[1.08rem] leading-relaxed text-ink-soft">
               {product.description}
             </p>
           )}
 
           {product.coming_soon ? (
-            <div className="mt-8 rounded-xl border border-cch-blue/20 bg-white p-5">
-              <p className="font-medium text-cch-blue">Coming soon</p>
-              <p className="mt-1 text-sm text-ink-soft">
+            <div className="mt-8 border border-cch-blue/30 bg-paper p-5">
+              <p className="font-display text-xl text-cch-night">Coming soon</p>
+              <p className="mt-1 text-ink-soft">
                 This one isn&apos;t ready to ship yet. Follow us on{' '}
                 <a
                   href="https://www.instagram.com/calabasascoffeehouse/"
@@ -163,12 +166,12 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
                           disabled={gone}
                           onClick={() => setVariantId(v.id)}
                           aria-pressed={v.id === variantId}
-                          className={`min-w-[3.5rem] rounded-lg border px-4 py-2.5 text-sm font-medium transition ${
+                          className={`min-h-11 min-w-[3.5rem] border px-4 py-2.5 text-[0.98rem] font-semibold transition-colors ${
                             v.id === variantId
-                              ? 'border-cch-blue bg-cch-blue text-white'
+                              ? 'border-cch-night bg-cch-night text-paper'
                               : gone
                                 ? 'cursor-not-allowed border-line bg-transparent text-ink-faint line-through'
-                                : 'border-line bg-white text-ink hover:border-cch-blue'
+                                : 'border-line bg-paper text-ink hover:border-cch-night'
                           }`}
                         >
                           {v.title}
@@ -180,7 +183,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
               )}
 
               {lowStock && (
-                <p className="mt-4 text-sm font-medium text-cch-blue" role="status">
+                <p className="mt-4 font-semibold text-cch-blue" role="status">
                   Only {variant!.inventory_qty} left
                 </p>
               )}
@@ -191,31 +194,35 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
                   onClick={() => addToCart(false)}
                   disabled={outOfStock}
                   className="btn-secondary flex-1"
+                  data-cursor="Add"
                 >
-                  {outOfStock ? 'Sold out' : added ? 'Added ✓' : 'Add to cart'}
+                  {outOfStock ? 'Sold out' : added ? 'Added to cart' : 'Add to cart'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => addToCart(true)}
-                  disabled={outOfStock}
-                  className="btn-primary flex-1"
-                >
-                  Buy now
-                </button>
+                <Magnetic className="flex-1">
+                  <button
+                    type="button"
+                    onClick={() => addToCart(true)}
+                    disabled={outOfStock}
+                    className="btn-primary w-full"
+                    data-cursor="Buy"
+                  >
+                    <span data-magnetic-label>Buy now</span>
+                  </button>
+                </Magnetic>
               </div>
 
-              <dl className="mt-8 space-y-2 border-t border-line/70 pt-6 text-sm text-ink-soft">
+              <dl className="mt-8 space-y-2 border-t border-line pt-6 text-[0.98rem] text-ink-soft">
                 <div className="flex gap-2">
-                  <dt className="font-medium text-ink">Ships from</dt>
+                  <dt className="font-semibold text-ink">Ships from</dt>
                   <dd>Calabasas, California</dd>
                 </div>
                 <div className="flex gap-2">
-                  <dt className="font-medium text-ink">Shipping</dt>
+                  <dt className="font-semibold text-ink">Shipping</dt>
                   <dd>Calculated at checkout</dd>
                 </div>
                 {variant && (
                   <div className="flex gap-2">
-                    <dt className="font-medium text-ink">SKU</dt>
+                    <dt className="font-semibold text-ink">SKU</dt>
                     <dd className="tabular-nums">{variant.sku}</dd>
                   </div>
                 )}

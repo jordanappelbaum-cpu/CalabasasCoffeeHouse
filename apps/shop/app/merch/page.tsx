@@ -27,7 +27,7 @@ export default async function MerchPage() {
       <LineHeader line={line} freeShippingCents={
           settings?.free_shipping_enabled ? settings.free_shipping_threshold_cents : undefined
         } />
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-8">
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8">
         <ProductGrid products={products} />
       </section>
     </>

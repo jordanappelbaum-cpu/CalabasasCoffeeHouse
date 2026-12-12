@@ -6,7 +6,7 @@ import type { LookupResponse } from '@/lib/api';
  * order tracking page.
  *
  * Statuses shown here come from the server's `status_label`, which smooths over
- * internal states — a customer should never see "label_failed", only that their
+ * internal states: a customer should never see "label_failed", only that their
  * order is being prepared.
  */
 export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlaced?: boolean }) {
@@ -14,10 +14,10 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
   const shipped = Boolean(order.tracking_number);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12">
+    <div className="mx-auto max-w-2xl px-5 sm:px-8 py-12">
       {justPlaced && (
-        <div className="mb-8 rounded-xl border border-cch-blue/20 bg-white p-6 text-center">
-          <p className="font-display text-2xl font-semibold text-cch-blue">Thank you!</p>
+        <div className="mb-8 border border-line bg-paper p-6 text-center">
+          <p className="font-display text-[2rem] leading-none text-cch-night">Thank you!</p>
           <p className="mt-2 text-sm text-ink-soft">
             Your order is confirmed. We&apos;ve emailed a receipt and we&apos;ll send
             tracking as soon as it ships.
@@ -26,10 +26,10 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
       )}
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-display text-2xl font-semibold text-cch-blue">
+        <h1 className="font-display text-[2rem] leading-none text-cch-night">
           Order CCH-{order.order_number}
         </h1>
-        <span className="rounded-full bg-cch-blue/10 px-3 py-1 text-sm font-medium text-cch-blue">
+        <span className="border border-cch-blue/40 px-3 py-1 text-sm font-medium text-cch-blue">
           {order.status_label}
         </span>
       </div>
@@ -44,9 +44,9 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
       </p>
 
       {shipped && (
-        <div className="mt-6 rounded-xl border border-line/70 bg-white p-5">
-          <h2 className="font-medium text-ink">Tracking</h2>
-          <p className="mt-1 font-mono text-sm text-ink-soft">{order.tracking_number}</p>
+        <div className="mt-6 border border-line bg-paper p-5">
+          <h2 className="font-display text-[1.35rem] leading-none text-ink">Tracking</h2>
+          <p className="mt-1 text-sm text-ink-soft">{order.tracking_number}</p>
           {order.tracking_url_provider && (
             <a
               href={order.tracking_url_provider}
@@ -60,9 +60,9 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
         </div>
       )}
 
-      <div className="mt-8 rounded-xl border border-line/70 bg-white p-5">
-        <h2 className="font-medium text-ink">Items</h2>
-        <ul className="mt-4 divide-y divide-line/70 text-sm">
+      <div className="mt-8 border border-line bg-paper p-5">
+        <h2 className="font-display text-[1.35rem] leading-none text-ink">Items</h2>
+        <ul className="mt-4 divide-y divide-line text-sm">
           {items.map((item, i) => (
             <li key={i} className="flex justify-between gap-4 py-3 first:pt-0">
               <span className="text-ink">
@@ -77,7 +77,7 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
           ))}
         </ul>
 
-        <dl className="mt-4 space-y-2 border-t border-line/70 pt-4 text-sm">
+        <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
           <div className="flex justify-between">
             <dt className="text-ink-soft">Subtotal</dt>
             <dd className="tabular-nums">{formatPrice(order.subtotal_cents)}</dd>
@@ -100,15 +100,15 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
               <dd className="tabular-nums">{formatPrice(order.tax_cents)}</dd>
             </div>
           )}
-          <div className="flex justify-between border-t border-line/70 pt-2 font-semibold">
+          <div className="flex justify-between border-t border-line pt-2 font-semibold">
             <dt>Total</dt>
             <dd className="tabular-nums">{formatPrice(order.total_cents)}</dd>
           </div>
         </dl>
       </div>
 
-      <div className="mt-6 rounded-xl border border-line/70 bg-white p-5 text-sm">
-        <h2 className="font-medium text-ink">Shipping to</h2>
+      <div className="mt-6 border border-line bg-paper p-5 text-sm">
+        <h2 className="font-display text-[1.35rem] leading-none text-ink">Shipping to</h2>
         <address className="mt-2 not-italic leading-relaxed text-ink-soft">
           {order.shipping_name}
           <br />

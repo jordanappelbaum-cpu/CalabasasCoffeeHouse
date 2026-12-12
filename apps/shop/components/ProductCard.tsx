@@ -5,45 +5,60 @@ import type { CatalogProduct } from '@/lib/api';
 
 export function ProductCard({ product }: { product: CatalogProduct }) {
   const image = product.images[0];
+  // The second photo is already the product's own; hovering (or focusing)
+  // swaps to it, which shows more of the real thing rather than moving a card.
+  const alt = product.images[1];
   const soldOut = !product.coming_soon && !product.in_stock;
 
   return (
     <Link
       href={`/products/${product.slug}`}
       className="group block focus:outline-none"
+      data-cursor="View"
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-white ring-1 ring-line/60 transition group-hover:ring-cch-blue/40 group-focus-visible:ring-2 group-focus-visible:ring-cch-blue">
+      <div className="relative aspect-[4/5] overflow-hidden bg-oat group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-cch-night">
         {image ? (
-          <Image
-            src={image.image_url}
-            alt={image.alt_text ?? product.title}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
-          />
+          <>
+            <Image
+              src={image.image_url}
+              alt={image.alt_text ?? product.title}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover"
+            />
+            {alt && (
+              <Image
+                src={alt.image_url}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+              />
+            )}
+          </>
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-ink-faint">
+          <div className="flex h-full items-center justify-center text-ink-faint">
             No photo yet
           </div>
         )}
 
         {product.coming_soon && (
-          <span className="absolute left-3 top-3 rounded-full bg-cch-blue px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+          <span className="absolute left-0 top-0 bg-cch-blue px-3 py-1.5 text-[0.8rem] font-semibold text-paper">
             Coming soon
           </span>
         )}
         {soldOut && (
-          <span className="absolute left-3 top-3 rounded-full bg-ink/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+          <span className="absolute left-0 top-0 bg-cch-night px-3 py-1.5 text-[0.8rem] font-semibold text-paper">
             Sold out
           </span>
         )}
       </div>
 
-      <div className="mt-3">
-        <h3 className="text-[15px] font-medium leading-snug text-ink group-hover:text-cch-blue">
+      <div className="mt-3 flex flex-col gap-1 border-t border-line pt-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+        <h3 className="text-[1.02rem] leading-snug text-ink group-hover:text-cch-blue">
           {product.title}
         </h3>
-        <p className="mt-0.5 text-sm text-ink-soft tabular-nums">
+        <p className="shrink-0 text-[0.98rem] text-ink-soft tabular-nums">
           {product.coming_soon
             ? 'Coming soon'
             : product.from_price_cents !== null

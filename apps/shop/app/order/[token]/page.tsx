@@ -9,7 +9,7 @@ import { useCart } from '@/lib/cart';
 /**
  * Post-checkout confirmation, reached via Stripe's return_url.
  *
- * The token in the URL is the order's guest_token — unguessable, and the only
+ * The token in the URL is the order's guest_token: unguessable, and the only
  * credential a guest has for their own order.
  */
 export default function OrderPage({ params }: { params: Promise<{ token: string }> }) {
@@ -48,8 +48,8 @@ export default function OrderPage({ params }: { params: Promise<{ token: string 
 
   if (error) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="font-display text-2xl font-semibold text-cch-blue">Order not found</h1>
+      <div className="mx-auto max-w-2xl px-5 sm:px-8 py-24 text-center">
+        <h1 className="font-display text-[2rem] leading-none text-cch-night">Order not found</h1>
         <p className="mt-3 text-ink-soft">{error}</p>
         <Link href="/track" className="btn-primary mt-8">Look up an order</Link>
       </div>
@@ -57,7 +57,7 @@ export default function OrderPage({ params }: { params: Promise<{ token: string 
   }
 
   if (!data) {
-    return <div className="mx-auto max-w-2xl px-4 py-24 text-center text-ink-soft">Loading your order…</div>;
+    return <div className="mx-auto max-w-2xl px-5 sm:px-8 py-24 text-center text-ink-soft">Loading your order…</div>;
   }
 
   return <OrderView data={data} justPlaced />;

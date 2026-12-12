@@ -2,59 +2,62 @@ const CAFE = 'https://calabasascoffeehouse.com';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line/70">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
-        <div>
-          <h2 className="font-display text-base font-semibold text-cch-blue">
-            Calabasas Coffee House
-          </h2>
-          <address className="mt-2 text-sm not-italic leading-relaxed text-ink-soft">
-            23500 Park Sorrento, A3
-            <br />
-            Calabasas, CA 91302
-            <br />
-            <a href="tel:+17472637008" className="hover:text-cch-blue">
-              (747) 263-7008
-            </a>
-          </address>
+    <footer className="mt-24 bg-cch-night text-paper">
+      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+        <p className="font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em] text-paper">
+          Calabasas Coffee House
+        </p>
+
+        <div className="mt-12 grid gap-10 border-t border-paper/15 pt-10 sm:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
+            <address className="text-[1.02rem] leading-relaxed text-paper/80">
+              23500 Park Sorrento, A3
+              <br />
+              Calabasas, CA 91302
+              <br />
+              <a href="tel:+17472637008" className="text-paper hover:text-matcha-soft" data-cursor="Call">
+                (747) 263-7008
+              </a>
+            </address>
+          </div>
+
+          <nav aria-label="Shop">
+            <h2 className="kicker text-paper/60">Shop</h2>
+            <ul className="mt-4 space-y-2 text-paper/85">
+              <li><a href="/merch" className="hover:text-matcha-soft">CCH Merch</a></li>
+              <li><a href="/good-things-brewing" className="hover:text-matcha-soft">Good Things Brewing</a></li>
+              <li><a href="/track" className="hover:text-matcha-soft">Track your order</a></li>
+              <li><a href="/shipping-returns" className="hover:text-matcha-soft">Shipping &amp; returns</a></li>
+              <li>
+                <a href="mailto:info@calabasascoffeehouse.com" className="hover:text-matcha-soft" data-cursor="Email">
+                  info@calabasascoffeehouse.com
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Cafe">
+            <h2 className="kicker text-paper/60">Cafe</h2>
+            <ul className="mt-4 space-y-2 text-paper/85">
+              <li><a href={CAFE} className="hover:text-matcha-soft">Home</a></li>
+              <li><a href={`${CAFE}/order`} className="hover:text-matcha-soft" data-cursor="Order">Order online</a></li>
+              <li><a href={`${CAFE}/coffee-cart`} className="hover:text-matcha-soft">Coffee cart events</a></li>
+              <li>
+                <a
+                  href="https://www.instagram.com/calabasascoffeehouse/"
+                  className="hover:text-matcha-soft"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Instagram
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
-
-        <nav aria-label="Shop" className="text-sm">
-          <h2 className="mb-2 font-semibold text-ink">Shop</h2>
-          <ul className="space-y-1.5 text-ink-soft">
-            <li><a href="/merch" className="hover:text-cch-blue">CCH Merch</a></li>
-            <li><a href="/good-things-brewing" className="hover:text-cch-blue">Good Things Brewing</a></li>
-            <li><a href="/track" className="hover:text-cch-blue">Track your order</a></li>
-            <li><a href="/shipping-returns" className="hover:text-cch-blue">Shipping &amp; returns</a></li>
-            <li>
-              <a href="mailto:info@calabasascoffeehouse.com" className="hover:text-cch-blue">
-                info@calabasascoffeehouse.com
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Cafe" className="text-sm">
-          <h2 className="mb-2 font-semibold text-ink">Cafe</h2>
-          <ul className="space-y-1.5 text-ink-soft">
-            <li><a href={CAFE} className="hover:text-cch-blue">Home</a></li>
-            <li><a href={`${CAFE}/order`} className="hover:text-cch-blue">Order online</a></li>
-            <li><a href={`${CAFE}/coffee-cart`} className="hover:text-cch-blue">Coffee cart events</a></li>
-            <li>
-              <a
-                href="https://www.instagram.com/calabasascoffeehouse/"
-                className="hover:text-cch-blue"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Instagram
-              </a>
-            </li>
-          </ul>
-        </nav>
       </div>
 
-      <div className="border-t border-line/70 py-6 text-center text-xs text-ink-faint">
+      <div className="mx-auto mt-14 max-w-7xl border-t border-paper/15 px-5 py-6 text-sm text-paper/60 sm:px-8">
         © {new Date().getFullYear()} Calabasas Coffee House. All rights reserved.
       </div>
     </footer>

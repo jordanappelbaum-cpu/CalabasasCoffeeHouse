@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@cch/design/tokens.css';
+
+/* Shared CCH system lives in packages/design; scan it for classes. */
+@source '../../../packages/design/src';

@@ -132,21 +132,32 @@ function MetaCheckout() {
 
   if (failed) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <h1 className="font-display text-3xl font-semibold text-cch-blue">
+      <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8">
+        <p className="kicker">From Instagram</p>
+        <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">
           We couldn&apos;t load that item
         </h1>
-        <p className="mt-3 text-ink-soft">It may have sold out. Everything else is in the shop.</p>
-        <Link href="/" className="btn-primary mt-8">
+        <p className="mt-4 text-[1.1rem] text-ink-soft">It may have sold out. Everything else is in the shop.</p>
+        <Link href="/" className="btn-primary mt-10" data-cursor="Shop">
           Browse the shop
         </Link>
       </div>
     );
   }
 
+  return <HandoffState label="Getting your order ready…" />;
+}
+
+/** The wait between Instagram and checkout: one line and a quiet skeleton. */
+function HandoffState({ label }: { label: string }) {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-20 text-center text-ink-soft">
-      Getting your order ready…
+    <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8" role="status">
+      <p className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight text-cch-night">{label}</p>
+      <div className="mx-auto mt-10 max-w-md space-y-3" aria-hidden>
+        <div className="skeleton h-14 w-full" />
+        <div className="skeleton h-14 w-full" />
+        <div className="skeleton mx-auto h-12 w-2/3" />
+      </div>
     </div>
   );
 }
@@ -156,7 +167,7 @@ export default function MetaCheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-3xl px-4 py-20 text-center text-ink-soft">Loading…</div>
+        <HandoffState label="Loading…" />
       }
     >
       <MetaCheckout />
