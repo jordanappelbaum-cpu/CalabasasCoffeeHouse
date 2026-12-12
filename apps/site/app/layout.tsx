@@ -6,6 +6,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { getSettings } from '@/lib/data';
 import { cafeGraph, SITE_URL } from '@/lib/schema';
+import { CafeClock } from '@/components/CafeClock';
 
 const gloock = Gloock({ subsets: ['latin'], weight: '400', variable: '--font-gloock', display: 'swap' });
 const newsreader = Newsreader({
@@ -46,15 +47,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Skip to content
         </a>
-        <Header orderUrl={settings.toast_order_base_url} />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer
-          hours={settings.store_hours}
-          orderUrl={settings.toast_order_base_url}
-          giftCardsUrl={settings.gift_cards_url}
-        />
+        <CafeClock hours={settings.store_hours}>
+          <Header orderUrl={settings.toast_order_base_url} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer
+            hours={settings.store_hours}
+            orderUrl={settings.toast_order_base_url}
+            giftCardsUrl={settings.gift_cards_url}
+          />
+        </CafeClock>
         <ContextCursor />
         <MatchaEgg href={`${CCH.shop}/products/cch-matcha-tins`} />
         <script

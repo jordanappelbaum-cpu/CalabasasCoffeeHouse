@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CCH, Magnetic, Parallax, Reveal } from '@cch/design';
+import { CCH, Parallax, Reveal } from '@cch/design';
 import { formatPrice } from '@cch/shared';
 import { OpenSign } from '@/components/OpenSign';
 import { HoursScrub } from '@/components/HoursScrub';
 import { WinterMenu } from '@/components/WinterMenu';
+import { OrderButton } from '@/components/OrderButton';
+import { HeroCup } from '@/components/HeroCup';
+import { GroundToCup } from '@/components/GroundToCup';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { SITE_URL } from '@/lib/schema';
 
@@ -35,11 +38,7 @@ export default async function Home() {
           </h1>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
-            <Magnetic>
-              <a href={order} className="btn-primary min-h-13 px-7 text-[1.02rem]" data-cursor="Order">
-                <span data-magnetic-label>Order ahead</span>
-              </a>
-            </Magnetic>
+            <OrderButton href={order} className="btn-primary min-h-13 px-7 text-[1.02rem]" />
             <a href={CCH.maps} className="btn-secondary min-h-13" data-cursor="Map">
               Directions
             </a>
@@ -61,6 +60,7 @@ export default async function Home() {
               sizes="(max-width: 640px) 60vw, 42vw"
               className="object-cover object-[50%_30%]"
             />
+            <div className="cafe-wash" aria-hidden />
           </div>
           <div className="relative col-span-5 mt-[18%] overflow-hidden sm:col-span-3" data-depth="-0.14">
             <Image
@@ -70,6 +70,7 @@ export default async function Home() {
               sizes="(max-width: 640px) 40vw, 25vw"
               className="object-cover"
             />
+            <div className="cafe-wash" aria-hidden />
           </div>
           <div className="relative hidden overflow-hidden sm:col-span-4 sm:block" data-depth="0.12">
             <Image
@@ -79,7 +80,12 @@ export default async function Home() {
               sizes="33vw"
               className="object-cover object-[50%_35%]"
             />
+            <div className="cafe-wash" aria-hidden />
           </div>
+
+          {/* The cup: their own CCH diner mug, cut from its product photo,
+              standing in front of the band with a live wisp of steam. */}
+          <HeroCup />
         </div>
       </Parallax>
 
@@ -124,6 +130,10 @@ export default async function Home() {
 
       {/* 4. What is pouring now. */}
       <WinterMenu orderUrl={order} />
+
+      {/* 5. Ground to cup: one pinned 3D scene, seedling to grounds in the
+             CCH mug, handing off to the coffee they sell. */}
+      <GroundToCup />
 
       {/* 5. Take it home: live from the shop catalog. */}
       <section className="bg-oat/70 py-24 lg:py-32">

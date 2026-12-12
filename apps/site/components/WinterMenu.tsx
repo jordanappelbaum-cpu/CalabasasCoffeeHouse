@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Magnetic, Reveal } from '@cch/design';
+import { Reveal } from '@cch/design';
+import { OrderButton } from './OrderButton';
 import { WINTER_MENU } from '@/lib/menu';
 
 /** The current seasonal menu, as the shop announced it on Instagram. */
@@ -27,11 +28,7 @@ export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; wi
             {WINTER_MENU.note}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal>
-            <Magnetic>
-              <a href={orderUrl} className="btn-light" data-cursor="Order">
-                <span data-magnetic-label>Order the winter menu</span>
-              </a>
-            </Magnetic>
+            <OrderButton href={orderUrl} className="btn-light" label="Order the winter menu" />
             {withLink && (
               <Link href="/menu" className="px-2 py-2 text-paper underline decoration-paper/40 decoration-2 underline-offset-[6px] hover:decoration-paper">
                 The full menu

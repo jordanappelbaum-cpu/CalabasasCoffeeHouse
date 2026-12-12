@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CCH, Magnetic, Wordmark } from '@cch/design';
+import { CCH, Wordmark } from '@cch/design';
+import { OrderButton } from './OrderButton';
 
 const LINKS = [
   { href: '/menu', label: 'Menu' },
@@ -27,17 +28,13 @@ export function Header({ orderUrl }: { orderUrl: string }) {
           <a href={CCH.shop} className="inline-flex min-h-11 items-center px-3 text-ink hover:text-cch-blue" data-cursor="Shop">
             Shop
           </a>
-          <Magnetic className="ml-2">
-            <a href={orderUrl} className="btn-primary min-h-11 py-2.5" data-cursor="Order">
-              <span data-magnetic-label>Order ahead</span>
-            </a>
-          </Magnetic>
+          <span className="ml-2">
+            <OrderButton href={orderUrl} className="btn-primary min-h-11 py-2.5" />
+          </span>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <a href={orderUrl} className="btn-primary min-h-11 px-4 py-2" data-cursor="Order">
-            Order
-          </a>
+          <OrderButton href={orderUrl} label="Order" className="btn-primary min-h-11 px-4 py-2" magnetic={false} compact />
           <details className="group relative">
             <summary className="flex min-h-11 cursor-pointer list-none items-center border border-ink px-4 text-[0.98rem] font-semibold [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">Menu</span>

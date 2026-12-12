@@ -3,3 +3,37 @@
 
 /* Shared CCH system lives in packages/design; scan it for classes. */
 @source '../../../packages/design/src';
+
+/*
+ * Site-only: ink-faint one step darker so small meta text passes AA on every
+ * ground the live cafe light produces, sleep included (ACCEPTANCE line 31).
+ * The shop keeps the shared value.
+ */
+:root {
+  --color-ink-faint: #525961;
+}
+
+/* Live cafe light: CafeClock writes --cafe-* on <html>; these map them onto
+   the shared ground tokens and ease between hours. */
+html[data-cafe-light] {
+  --color-cch-cream: var(--cafe-ground);
+  --color-paper: var(--cafe-paper);
+  --color-oat: var(--cafe-oat);
+}
+html[data-cafe-light] body {
+  transition: background-color 1.2s ease;
+}
+
+/* The hero light: a wash laid over the hero photographs (an overlay, never a
+   CSS filter, so the hero image stays the LCP candidate). */
+.cafe-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--cafe-wash, transparent);
+  mix-blend-mode: soft-light;
+  transition: background-color 1.2s ease;
+}
+html[data-sleep='true'] .cafe-wash {
+  mix-blend-mode: multiply;
+}

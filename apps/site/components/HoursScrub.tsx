@@ -1,11 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { formatClock, getStoreStatus, type StoreHours } from '@cch/shared';
-import { Magnetic } from '@cch/design';
+import { formatClock, type StoreHours } from '@cch/shared';
+import { useCafe } from './CafeClock';
+import { OrderButton } from './OrderButton';
 
 const PHOTOS = [
   { src: '/photos/good-things-hoodie.jpg', alt: 'Iced matcha and an iced latte in CCH cans' },
@@ -41,22 +42,21 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
   const allSame = hours.weekly.every((d) => !d.closed && d.open === day.open && d.close === day.close);
   const open = toMinutes(day.open);
   const close = toMinutes(day.close);
-  const [now, setNow] = useState<{ pct: number | null; label: string } | null>(null);
-
-  useEffect(() => {
-    const s = getStoreStatus(hours);
+  const { moment } = useCafe();
+  // The marker sits at the real time in Calabasas (or the ?t= override) while open.
+  const now = (() => {
+    if (!moment || !moment.isOpen) return null;
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: hours.timezone || 'America/Los_Angeles',
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
-    }).formatToParts(new Date());
-    const h = Number(parts.find((p) => p.type === 'hour')?.value) % 24;
-    const m = Number(parts.find((p) => p.type === 'minute')?.value);
-    const mins = h * 60 + m;
-    const pct = mins >= open && mins <= close ? (mins - open) / (close - open) : null;
-    setNow({ pct, label: s.isOpen ? 'Now' : s.label.replace(' · ', ', ') });
-  }, [hours, open, close]);
+    }).formatToParts(moment.now);
+    const mins =
+      (Number(parts.find((p) => p.type === 'hour')?.value) % 24) * 60 +
+      Number(parts.find((p) => p.type === 'minute')?.value);
+    return mins >= open && mins <= close ? { pct: (mins - open) / (close - open), label: 'Now' } : null;
+  })();
 
   useEffect(() => {
     const el = root.current;
@@ -158,11 +158,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
           <p className="max-w-md text-[1.08rem] text-paper/75">
             Specialty coffee &amp; ceremonial matcha on Park Sorrento, Calabasas.
           </p>
-          <Magnetic>
-            <a href={orderUrl} className="btn-light" data-cursor="Order">
-              <span data-magnetic-label>Order ahead</span>
-            </a>
-          </Magnetic>
+<OrderButton href={orderUrl} className="btn-light" />
         </div>
       </div>
     </section>

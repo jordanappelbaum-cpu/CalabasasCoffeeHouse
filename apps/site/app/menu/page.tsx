@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { CCH, Magnetic, Reveal } from '@cch/design';
+import { CCH, Reveal } from '@cch/design';
+import { OrderButton } from '@/components/OrderButton';
 import { formatPrice } from '@cch/shared';
 import { PageHead, JsonLd } from '@/components/PageHead';
 import { WinterMenu } from '@/components/WinterMenu';
@@ -27,11 +28,7 @@ export default async function MenuPage() {
       <PageHead kicker="Menu" title="Specialty coffee & ceremonial matcha">
         <p>Today&apos;s full menu and prices live in our online ordering.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Magnetic>
-            <a href={order} className="btn-primary" data-cursor="Order">
-              <span data-magnetic-label>See the full menu &amp; order</span>
-            </a>
-          </Magnetic>
+          <OrderButton href={order} label="See the full menu & order" />
           <a href={CCH.tel} className="btn-secondary" data-cursor="Call">Call {settings.phone}</a>
         </div>
       </PageHead>
