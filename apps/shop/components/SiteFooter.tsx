@@ -17,7 +17,7 @@ export function SiteFooter() {
               <br />
               Calabasas, CA 91302
               <br />
-              <a href="tel:+17472637008" className="text-paper hover:text-matcha-soft" data-cursor="Call">
+              <a href="tel:+17472637008" className="inline-flex min-h-11 items-center text-paper hover:text-matcha-soft" data-cursor="Call">
                 (747) 263-7008
               </a>
             </address>
@@ -26,12 +26,12 @@ export function SiteFooter() {
           <nav aria-label="Shop">
             <h2 className="kicker text-paper/60">Shop</h2>
             <ul className="mt-3 text-paper/85">
-              <li><a href="/merch" className="inline-block py-1.5 hover:text-matcha-soft">CCH Merch</a></li>
-              <li><a href="/good-things-brewing" className="inline-block py-1.5 hover:text-matcha-soft">Good Things Brewing</a></li>
-              <li><a href="/track" className="inline-block py-1.5 hover:text-matcha-soft">Track your order</a></li>
-              <li><a href="/shipping-returns" className="inline-block py-1.5 hover:text-matcha-soft">Shipping &amp; returns</a></li>
+              <li><a href="/merch" className="inline-flex min-h-11 items-center hover:text-matcha-soft">CCH Merch</a></li>
+              <li><a href="/good-things-brewing" className="inline-flex min-h-11 items-center hover:text-matcha-soft">Good Things Brewing</a></li>
+              <li><a href="/track" className="inline-flex min-h-11 items-center hover:text-matcha-soft">Track your order</a></li>
+              <li><a href="/shipping-returns" className="inline-flex min-h-11 items-center hover:text-matcha-soft">Shipping &amp; returns</a></li>
               <li>
-                <a href="mailto:info@calabasascoffeehouse.com" className="inline-block py-1.5 hover:text-matcha-soft" data-cursor="Email">
+                <a href="mailto:info@calabasascoffeehouse.com" className="inline-flex min-h-11 items-center hover:text-matcha-soft" data-cursor="Email">
                   info@calabasascoffeehouse.com
                 </a>
               </li>
@@ -41,13 +41,13 @@ export function SiteFooter() {
           <nav aria-label="Cafe">
             <h2 className="kicker text-paper/60">Cafe</h2>
             <ul className="mt-3 text-paper/85">
-              <li><a href={CAFE} className="inline-block py-1.5 hover:text-matcha-soft">Home</a></li>
-              <li><a href={CCH.order} className="inline-block py-1.5 hover:text-matcha-soft" data-cursor="Order">Order online</a></li>
-              <li><a href={`${CAFE}/coffee-cart`} className="inline-block py-1.5 hover:text-matcha-soft">Coffee cart events</a></li>
+              <li><a href={CAFE} className="inline-flex min-h-11 items-center hover:text-matcha-soft">Home</a></li>
+              <li><a href={CCH.order} className="inline-flex min-h-11 items-center hover:text-matcha-soft" data-cursor="Order">Order online</a></li>
+              <li><a href={`${CAFE}/coffee-cart`} className="inline-flex min-h-11 items-center hover:text-matcha-soft">Coffee cart events</a></li>
               <li>
                 <a
                   href="https://www.instagram.com/calabasascoffeehouse/"
-                  className="inline-block py-1.5 hover:text-matcha-soft"
+                  className="inline-flex min-h-11 items-center hover:text-matcha-soft"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

@@ -11,9 +11,9 @@ const PHOTOS = [
   { src: '/photos/good-things-hoodie.jpg', alt: 'Iced matcha and an iced latte in CCH cans' },
   { src: '/photos/tote.jpg', alt: 'The CCH tote at a cafe table' },
   { src: '/photos/trucker-hat.jpg', alt: 'The CCH trucker hat' },
-  { src: '/photos/matcha-shirts.jpg', alt: 'Two friends in You Had Me At Matcha shirts' },
+  { src: '/photos/navy-hat.jpg', alt: 'The Calabasas Coffee House navy hat' },
   { src: '/photos/merch-hoodie.jpg', alt: 'An iced coffee and a CCH hoodie' },
-  { src: '/photos/shop-shelf.jpg', alt: 'CCH mugs and coffee bags on the shelf inside the shop' },
+  { src: '/photos/blue-hoodie.jpg', alt: 'An iced coffee and the CCH blue hoodie' },
   { src: '/photos/community-park.jpg', alt: 'Friends on the grass with CCH drinks' },
 ];
 
@@ -81,7 +81,8 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
           scrub: 0.5,
         },
         onUpdate: () => {
-          const p = state.p;
+          // Hold the closing time over the last 2% so the settled frame reads it exactly.
+          const p = state.p > 0.98 ? 1 : state.p;
           timeEl.textContent = clock(open + p * (close - open));
           fill.style.transform = `scaleX(${p})`;
           const travel = strip.scrollWidth - strip.clientWidth;
