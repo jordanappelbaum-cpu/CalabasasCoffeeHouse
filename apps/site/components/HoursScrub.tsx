@@ -98,7 +98,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
       aria-labelledby="hours-title"
       className="relative bg-cch-night text-paper motion-safe:h-[260vh]"
     >
-      <div className="flex min-h-svh flex-col justify-between overflow-hidden py-14 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-16">
+      <div className="flex min-h-svh flex-col justify-between overflow-hidden py-14 motion-safe:sticky motion-safe:top-[4.3rem] motion-safe:h-[calc(100svh-4.3rem)] sm:py-16">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="hours-title" className="font-display text-[clamp(2.4rem,6vw,5.2rem)] leading-[0.95] tracking-[-0.02em]">

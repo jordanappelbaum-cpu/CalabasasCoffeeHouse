@@ -29,8 +29,9 @@ export default async function Home() {
             </a>
           </div>
 
-          <h1 className="mt-8 max-w-[19ch] font-display text-[clamp(2.7rem,6.3vw,5.7rem)] leading-[0.94] tracking-[-0.03em] text-cch-night sm:mt-10">
-            Specialty coffee &amp; ceremonial matcha in Calabasas
+          <h1 className="mt-8 font-display text-[clamp(2.7rem,5.8vw,5.4rem)] leading-[0.95] tracking-[-0.03em] text-cch-night sm:mt-10">
+            Specialty coffee &amp; ceremonial <br className="hidden lg:block" />
+            matcha in Calabasas
           </h1>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
