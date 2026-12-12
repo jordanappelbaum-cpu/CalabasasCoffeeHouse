@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { formatPrice } from '@cch/shared';
 import type { CatalogProduct } from '@/lib/api';
 
-export function ProductCard({ product }: { product: CatalogProduct }) {
-  const image = product.images[0];
-  // The second photo is already the product's own; hovering (or focusing)
-  // swaps to it, which shows more of the real thing rather than moving a card.
-  const alt = product.images[1];
+export function ProductCard({ product, lead = 0 }: { product: CatalogProduct; lead?: number }) {
+  // `lead` picks which of the product's own photos fronts the card. The other
+  // one shows on hover or focus, revealing more of the real thing rather than
+  // moving a card.
+  const leadIndex = product.images[lead] ? lead : 0;
+  const image = product.images[leadIndex];
+  const alt = product.images[leadIndex === 0 ? 1 : 0];
   const soldOut = !product.coming_soon && !product.in_stock;
 
   return (

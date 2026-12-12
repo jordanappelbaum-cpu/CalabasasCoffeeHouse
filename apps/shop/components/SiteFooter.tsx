@@ -1,3 +1,5 @@
+import { CCH } from '@cch/design';
+
 const CAFE = 'https://calabasascoffeehouse.com';
 
 export function SiteFooter() {
@@ -23,13 +25,13 @@ export function SiteFooter() {
 
           <nav aria-label="Shop">
             <h2 className="kicker text-paper/60">Shop</h2>
-            <ul className="mt-4 space-y-2 text-paper/85">
-              <li><a href="/merch" className="hover:text-matcha-soft">CCH Merch</a></li>
-              <li><a href="/good-things-brewing" className="hover:text-matcha-soft">Good Things Brewing</a></li>
-              <li><a href="/track" className="hover:text-matcha-soft">Track your order</a></li>
-              <li><a href="/shipping-returns" className="hover:text-matcha-soft">Shipping &amp; returns</a></li>
+            <ul className="mt-3 text-paper/85">
+              <li><a href="/merch" className="inline-block py-1.5 hover:text-matcha-soft">CCH Merch</a></li>
+              <li><a href="/good-things-brewing" className="inline-block py-1.5 hover:text-matcha-soft">Good Things Brewing</a></li>
+              <li><a href="/track" className="inline-block py-1.5 hover:text-matcha-soft">Track your order</a></li>
+              <li><a href="/shipping-returns" className="inline-block py-1.5 hover:text-matcha-soft">Shipping &amp; returns</a></li>
               <li>
-                <a href="mailto:info@calabasascoffeehouse.com" className="hover:text-matcha-soft" data-cursor="Email">
+                <a href="mailto:info@calabasascoffeehouse.com" className="inline-block py-1.5 hover:text-matcha-soft" data-cursor="Email">
                   info@calabasascoffeehouse.com
                 </a>
               </li>
@@ -38,14 +40,14 @@ export function SiteFooter() {
 
           <nav aria-label="Cafe">
             <h2 className="kicker text-paper/60">Cafe</h2>
-            <ul className="mt-4 space-y-2 text-paper/85">
-              <li><a href={CAFE} className="hover:text-matcha-soft">Home</a></li>
-              <li><a href={`${CAFE}/order`} className="hover:text-matcha-soft" data-cursor="Order">Order online</a></li>
-              <li><a href={`${CAFE}/coffee-cart`} className="hover:text-matcha-soft">Coffee cart events</a></li>
+            <ul className="mt-3 text-paper/85">
+              <li><a href={CAFE} className="inline-block py-1.5 hover:text-matcha-soft">Home</a></li>
+              <li><a href={CCH.order} className="inline-block py-1.5 hover:text-matcha-soft" data-cursor="Order">Order online</a></li>
+              <li><a href={`${CAFE}/coffee-cart`} className="inline-block py-1.5 hover:text-matcha-soft">Coffee cart events</a></li>
               <li>
                 <a
                   href="https://www.instagram.com/calabasascoffeehouse/"
-                  className="hover:text-matcha-soft"
+                  className="inline-block py-1.5 hover:text-matcha-soft"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

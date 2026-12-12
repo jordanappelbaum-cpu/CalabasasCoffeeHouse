@@ -1,6 +1,6 @@
 import { CCH } from '@cch/design';
-import { summarizeWeek } from '@cch/shared';
 import { getSettings } from '@/lib/data';
+import { hoursInWords } from '@/lib/hours';
 import { WINTER_MENU, WHAT_WE_POUR, COFFEE_FACTS, MATCHA_FACTS } from '@/lib/menu';
 import { SITE_URL } from '@/lib/schema';
 
@@ -16,7 +16,7 @@ export async function GET() {
 - Address: ${CCH.street}, ${CCH.city}, ${CCH.region} ${CCH.zip}
 - Phone: ${s.phone}
 - Email: ${s.email}
-- Hours: ${summarizeWeek(s.store_hours)}
+- Hours: ${hoursInWords(s.store_hours)}
 - Order ahead: ${s.toast_order_base_url}
 - Instagram: ${CCH.instagram}
 - Shop (merch, coffee, matcha): ${CCH.shop}

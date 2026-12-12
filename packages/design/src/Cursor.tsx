@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 /**
  * Context cursor. A small dot that follows the pointer and grows into a
@@ -11,6 +12,17 @@ import { useEffect, useRef } from 'react';
  */
 export function ContextCursor() {
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+
+  // A new page means the element under the pointer is gone: drop the label
+  // until the pointer moves again, so a stale "View" never sits over content.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.dataset.label = '';
+    const span = el.querySelector('span');
+    if (span) span.textContent = '';
+  }, [pathname]);
 
   useEffect(() => {
     const el = ref.current;

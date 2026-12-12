@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getStoreStatus, summarizeWeek, type StoreHours } from '@cch/shared';
+import { getStoreStatus, type StoreHours } from '@cch/shared';
+import { hoursInWords } from '@/lib/hours';
 
 /**
  * Live open/closed line, computed in the store's own timezone from the hours
@@ -44,7 +45,7 @@ export function OpenSign({ hours, tone = 'light' }: { hours: StoreHours; tone?: 
             </span>
           </>
         ) : (
-          <span>{summarizeWeek(hours)}</span>
+          <span>{hoursInWords(hours)}</span>
         )}
       </span>
     </p>

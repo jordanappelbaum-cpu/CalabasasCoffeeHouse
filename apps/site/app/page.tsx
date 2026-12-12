@@ -73,11 +73,11 @@ export default async function Home() {
           </div>
           <div className="relative hidden overflow-hidden sm:col-span-4 sm:block" data-depth="0.12">
             <Image
-              src="/photos/bags-leather.jpg"
-              alt="Paseo, Mulholland, Topanga and Hidden Hills coffee bags"
+              src="/photos/matcha-shirts.jpg"
+              alt="Two friends in You Had Me At Matcha shirts"
               fill
               sizes="33vw"
-              className="object-cover object-[40%_50%]"
+              className="object-cover object-[50%_35%]"
             />
           </div>
         </div>

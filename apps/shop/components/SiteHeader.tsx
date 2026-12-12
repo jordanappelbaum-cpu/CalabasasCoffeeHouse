@@ -2,15 +2,14 @@
 
 import Link from 'next/link';
 import { useCart } from '@/lib/cart';
-import { Wordmark } from '@cch/design';
+import { CCH, Wordmark } from '@cch/design';
 
 /**
  * The store lives on shop.calabasascoffeehouse.com while the cafe site stays
  * at the apex domain, so the nav links back out to it. Those are absolute
- * URLs on purpose: they leave this app.
+ * URLs on purpose: they leave this app. Ordering goes straight to the Toast
+ * URL stored in site_settings (CCH.order).
  */
-const CAFE = 'https://calabasascoffeehouse.com';
-
 export function SiteHeader() {
   const { itemCount, ready } = useCart();
 
@@ -26,32 +25,32 @@ export function SiteHeader() {
 
         <nav className="flex items-center gap-1 text-[0.98rem] sm:gap-2">
           {/* The two product lines lead the nav: they are what people came for. */}
-          <Link href="/merch" className="px-2.5 py-2 text-ink hover:text-cch-blue sm:px-3">
+          <Link href="/merch" className="inline-flex min-h-11 items-center px-2.5 text-ink hover:text-cch-blue sm:px-3">
             Merch
           </Link>
           <Link
             href="/good-things-brewing"
-            className="px-2.5 py-2 text-ink hover:text-cch-blue sm:px-3"
+            className="inline-flex min-h-11 items-center px-2.5 text-ink hover:text-cch-blue sm:px-3"
           >
             <span className="sm:hidden">Coffee</span>
             <span className="hidden sm:inline">Coffee &amp; Matcha</span>
           </Link>
           <a
-            href={`${CAFE}/order`}
-            className="hidden px-3 py-2 text-ink-soft hover:text-cch-blue lg:block"
+            href={CCH.order}
+            className="hidden min-h-11 items-center px-3 text-ink-soft hover:text-cch-blue lg:inline-flex"
             data-cursor="Order"
           >
             Order coffee
           </a>
           <Link
             href="/track"
-            className="hidden px-3 py-2 text-ink-soft hover:text-cch-blue md:block"
+            className="hidden min-h-11 items-center px-3 text-ink-soft hover:text-cch-blue md:inline-flex"
           >
             Track order
           </Link>
           <Link
             href="/cart"
-            className="ml-1 inline-flex min-h-10 items-center gap-2 bg-cch-night px-4 py-2 font-semibold text-paper hover:bg-cch-blue"
+            className="ml-1 inline-flex min-h-11 items-center gap-2 bg-cch-night px-4 py-2 font-semibold text-paper hover:bg-cch-blue"
             aria-label={`Cart${ready && itemCount ? `, ${itemCount} item${itemCount === 1 ? '' : 's'}` : ', empty'}`}
             data-cursor="Bag"
           >

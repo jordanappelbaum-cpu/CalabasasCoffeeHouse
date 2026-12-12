@@ -26,7 +26,7 @@ export default async function VisitPage() {
       </PageHead>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:pb-32">
-        <Reveal>
+        <Reveal className="min-w-0">
           <h2 className="font-display text-[2.2rem] leading-none text-cch-night" data-reveal>Hours</h2>
           <div className="mt-6" data-reveal>
             <HoursTable hours={s.store_hours} />
@@ -48,23 +48,23 @@ export default async function VisitPage() {
           </div>
 
           <dl className="mt-16 divide-y divide-line border-y border-line text-[1.08rem]" data-reveal>
-            <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
               <dt className="text-ink-soft">Phone</dt>
               <dd><a href={CCH.tel} className="underline decoration-line underline-offset-4 hover:decoration-cch-night" data-cursor="Call">{s.phone}</a></dd>
             </div>
-            <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
               <dt className="text-ink-soft">Email</dt>
               <dd><a href={`mailto:${s.email}`} className="break-all underline decoration-line underline-offset-4 hover:decoration-cch-night" data-cursor="Email">{s.email}</a></dd>
             </div>
-            <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
               <dt className="text-ink-soft">Order ahead</dt>
               <dd><a href={s.toast_order_base_url} className="underline decoration-line underline-offset-4 hover:decoration-cch-night" data-cursor="Order">Online ordering</a></dd>
             </div>
-            <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
               <dt className="text-ink-soft">Gift cards</dt>
               <dd><a href={s.gift_cards_url} className="underline decoration-line underline-offset-4 hover:decoration-cch-night">Buy a gift card</a></dd>
             </div>
-            <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
               <dt className="text-ink-soft">Events &amp; catering</dt>
               <dd>
                 <a href={CCH.coffeeCart} className="underline decoration-line underline-offset-4 hover:decoration-cch-night">Coffee cart events</a>

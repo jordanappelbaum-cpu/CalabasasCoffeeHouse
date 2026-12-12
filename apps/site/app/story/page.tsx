@@ -51,8 +51,8 @@ export default function StoryPage() {
         <div className="slot min-h-64">
           <strong>Slot: the founding story, in Ian and Lauri&apos;s own words</strong>
           <span>
-            Why a coffee house on Park Sorrento, what opened in 2023, what the Sunday Run Club meant. Two or three
-            short paragraphs from the owners. Nothing here is written for them.
+            Why a coffee house on Park Sorrento, and what opened in 2023. Two or three short paragraphs from the
+            owners. Nothing here is written for them.
           </span>
         </div>
       </section>

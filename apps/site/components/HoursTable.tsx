@@ -14,7 +14,7 @@ export function HoursTable({ hours }: { hours: StoreHours }) {
   }, [hours.timezone]);
 
   return (
-    <table className="w-full border-t border-cch-night/80 text-[1.08rem]">
+    <table className="w-full table-fixed border-t border-cch-night/80 text-[1rem] sm:text-[1.08rem]">
       <caption className="sr-only">Opening hours</caption>
       <tbody>
         {[1, 2, 3, 4, 5, 6, 0].map((dow) => {

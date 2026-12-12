@@ -11,6 +11,17 @@ export const LINE_PATH: Record<ProductLineId, string> = {
   good_things_brewing: '/good-things-brewing',
 };
 
+/**
+ * Which photo leads each card in a line. Every coffee's first photo is the
+ * same group shot of all four bags, so in a grid the coffees lead with their
+ * own bag (photo 2) and the group shot shows on hover. Display only; the
+ * catalog order is untouched and the product page still opens on photo 1.
+ */
+const LINE_LEAD_IMAGE: Record<ProductLineId, number> = {
+  merch: 0,
+  good_things_brewing: 1,
+};
+
 export function LineHeader({
   line,
   freeShippingCents,
@@ -46,6 +57,7 @@ export function LineHeader({
 }
 
 export function ProductGrid({ products }: { products: CatalogProduct[] }) {
+  const leadFor = (p: CatalogProduct) => LINE_LEAD_IMAGE[(p.product_line ?? 'merch') as ProductLineId] ?? 0;
   // Coming-soon items sort last so purchasable stock leads.
   const sorted = [...products].sort((a, b) => {
     if (a.coming_soon !== b.coming_soon) return a.coming_soon ? 1 : -1;
@@ -64,7 +76,7 @@ export function ProductGrid({ products }: { products: CatalogProduct[] }) {
     <Reveal as="ul" className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
       {sorted.map((product) => (
         <li key={product.id} data-reveal>
-          <ProductCard product={product} />
+          <ProductCard product={product} lead={leadFor(product)} />
         </li>
       ))}
     </Reveal>

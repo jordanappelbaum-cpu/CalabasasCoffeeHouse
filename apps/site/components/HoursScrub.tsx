@@ -8,10 +8,12 @@ import { formatClock, getStoreStatus, type StoreHours } from '@cch/shared';
 import { Magnetic } from '@cch/design';
 
 const PHOTOS = [
-  { src: '/photos/friends-matcha.jpg', alt: 'Two friends with an iced matcha and an iced latte from CCH' },
-  { src: '/photos/shop-shelf.jpg', alt: 'CCH mugs and coffee bags on the shelf inside the shop' },
+  { src: '/photos/good-things-hoodie.jpg', alt: 'Iced matcha and an iced latte in CCH cans' },
+  { src: '/photos/tote.jpg', alt: 'The CCH tote at a cafe table' },
+  { src: '/photos/trucker-hat.jpg', alt: 'The CCH trucker hat' },
+  { src: '/photos/matcha-shirts.jpg', alt: 'Two friends in You Had Me At Matcha shirts' },
   { src: '/photos/merch-hoodie.jpg', alt: 'An iced coffee and a CCH hoodie' },
-  { src: '/photos/iced-matcha.jpg', alt: 'An iced matcha in a CCH cup' },
+  { src: '/photos/shop-shelf.jpg', alt: 'CCH mugs and coffee bags on the shelf inside the shop' },
   { src: '/photos/community-park.jpg', alt: 'Friends on the grass with CCH drinks' },
 ];
 
@@ -20,8 +22,9 @@ function toMinutes(hhmm: string) {
   return (h || 0) * 60 + (m || 0);
 }
 function clock(min: number) {
-  const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
+  const total = Math.round(min);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
   return formatClock(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
 }
 
@@ -122,7 +125,8 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
             <div className="mt-3 flex justify-between text-[0.85rem] text-paper/60">
               {ticks.map((t) => (
                 <span key={t} className="tabular-nums">
-                  {clock(t).replace(':00', '')}
+                  <span className="sm:hidden">{clock(t).replace(/:00 (AM|PM)/, '')}</span>
+                  <span className="hidden sm:inline">{clock(t).replace(':00', '')}</span>
                 </span>
               ))}
             </div>
@@ -138,12 +142,12 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
         {/* Film strip of their own photographs, driven by the same scroll. */}
         <div className="mt-10 overflow-hidden">
           <div data-strip className="flex gap-4 pl-5 will-change-transform sm:gap-6 sm:pl-8 motion-reduce:flex-wrap">
-            {PHOTOS.concat(PHOTOS.slice(0, 2)).map((p, i) => (
+            {PHOTOS.map((p, i) => (
               <div
                 key={i}
                 className={`relative shrink-0 overflow-hidden bg-cch-blue-dark ${i % 2 ? 'h-[30vh] w-[22vh] self-end' : 'h-[36vh] w-[28vh]'}`}
               >
-                <Image src={p.src} alt={i < PHOTOS.length ? p.alt : ''} fill sizes="30vh" className="object-cover" />
+                <Image src={p.src} alt={p.alt} fill sizes="30vh" className="object-cover" />
               </div>
             ))}
           </div>

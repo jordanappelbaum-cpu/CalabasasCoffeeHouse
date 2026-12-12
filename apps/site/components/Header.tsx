@@ -20,11 +20,11 @@ export function Header({ orderUrl }: { orderUrl: string }) {
 
         <nav aria-label="Main" className="hidden items-center gap-1 text-[1rem] md:flex">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="px-3 py-2 text-ink hover:text-cch-blue">
+            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center px-3 text-ink hover:text-cch-blue">
               {l.label}
             </Link>
           ))}
-          <a href={CCH.shop} className="px-3 py-2 text-ink hover:text-cch-blue" data-cursor="Shop">
+          <a href={CCH.shop} className="inline-flex min-h-11 items-center px-3 text-ink hover:text-cch-blue" data-cursor="Shop">
             Shop
           </a>
           <Magnetic className="ml-2">
