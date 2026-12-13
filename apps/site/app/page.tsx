@@ -7,7 +7,7 @@ import { HoursScrub } from '@/components/HoursScrub';
 import { WinterMenu } from '@/components/WinterMenu';
 import { OrderButton } from '@/components/OrderButton';
 import { HeroCup } from '@/components/HeroCup';
-import { GroundToCup } from '@/components/GroundToCup';
+import { LazyGroundToCup } from '@/components/LazyGroundToCup';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { SITE_URL } from '@/lib/schema';
 import { PHOTOS } from '@/lib/photos';
@@ -139,7 +139,7 @@ export default async function Home() {
 
       {/* 5. Ground to cup: one pinned 3D scene, seedling to grounds in the
              CCH mug, handing off to the coffee they sell. */}
-      <GroundToCup />
+      <LazyGroundToCup />
 
       {/* 5. Take it home: live from the shop catalog. */}
       <section className="bg-oat/70 py-24 lg:py-32">

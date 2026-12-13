@@ -7,10 +7,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /** Lines shown as the film plays: every one is from the shop catalog (FACTS.md). */
 const LINES = [
-  { from: -0.05, to: 0.36, text: 'USDA Certified Organic' },
-  { from: 0.4, to: 0.6, text: 'Third party tested for mold, pesticides and heavy metals' },
-  { from: 0.64, to: 0.84, text: 'Locally roasted in small batches' },
-  { from: 0.87, to: 1.05, text: 'Roasted and blended to our specification by people who do it better than we could.' },
+  { from: -0.05, to: 0.34, text: 'USDA Certified Organic' },
+  { from: 0.38, to: 0.52, text: 'Third party tested for mold, pesticides and heavy metals' },
+  // No line over the roaster: it is generated footage, not their roaster.
+  { from: 0.72, to: 0.86, text: 'Locally roasted in small batches' },
+  { from: 0.89, to: 1.05, text: 'Roasted and blended to our specification by people who do it better than we could.' },
 ];
 
 /** The five keyframes of the film, used as the reduced-motion stills. */
@@ -27,8 +28,8 @@ const FILM_END = 0.86;
 
 /** Frame sets, extracted from one film: a lighter, portrait-cropped set for phones. */
 const SETS = {
-  desktop: { dir: '/film/d', count: 289, w: 1280, h: 720 },
-  mobile: { dir: '/film/m', count: 289, w: 540, h: 960 },
+  desktop: { dir: '/film/d', count: 258, w: 1280, h: 720 },
+  mobile: { dir: '/film/m', count: 258, w: 540, h: 960 },
 } as const;
 
 const frameUrl = (dir: string, i: number) => `${dir}/${String(i + 1).padStart(4, '0')}.webp`;
@@ -111,13 +112,24 @@ export function GroundToCup() {
       if (panel) panel.style.opacity = String(any);
     };
 
+    // Coarse pass (every 4th frame) when the section comes near; the fine pass
+    // only once the pin is actually entered, so a visitor who never scrolls
+    // that far never downloads the full set.
+    const coarse: number[] = [];
+    const fine: number[] = [];
+    for (let i = 0; i < set.count; i += 4) coarse.push(i);
+    for (const step of [2, 1]) for (let i = 0; i < set.count; i += step) if (i % 4 && !fine.includes(i)) fine.push(i);
+    let order: number[] = coarse.slice();
+    let fineQueued = false;
+    const queueFine = () => {
+      if (fineQueued) return;
+      fineQueued = true;
+      order = order.concat(fine);
+      for (let k = 0; k < 4; k++) pumpRef();
+    };
+    let pumpRef: () => void = () => {};
+
     const load = () => {
-      // Every 8th frame first, then 4th, 2nd, then the rest: coarse to fine.
-      const order: number[] = [];
-      const seen = new Set<number>();
-      for (const step of [8, 4, 2, 1]) {
-        for (let i = 0; i < set.count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
-      }
       let next = 0;
       const pump = () => {
         if (disposed || next >= order.length) return;
@@ -133,7 +145,10 @@ export function GroundToCup() {
         img.onerror = pump;
         img.src = frameUrl(set.dir, i);
       };
-      for (let k = 0; k < 6; k++) pump();
+      pumpRef = () => {
+        if (next < order.length) pump();
+      };
+      for (let k = 0; k < 4; k++) pump();
     };
 
     const io = new IntersectionObserver(
@@ -148,8 +163,11 @@ export function GroundToCup() {
           start: 'top top',
           end: 'bottom bottom',
           scrub: 0.3,
+          onEnter: queueFine,
+          onEnterBack: queueFine,
           onUpdate: (self) => paint(self.progress),
         });
+        if (trigger.progress > 0) queueFine();
         paint(trigger.progress);
       },
       { rootMargin: '1200px 0px' }
