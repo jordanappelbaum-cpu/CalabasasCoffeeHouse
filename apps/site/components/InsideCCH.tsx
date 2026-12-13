@@ -108,7 +108,7 @@ export function InsideCCH({ orderUrl }: { orderUrl: string }) {
             <KineticType
               id="inside-title"
               text="Come see how it works"
-              className="mt-4 font-display text-[clamp(2.8rem,4.6vw,4.6rem)] leading-[0.95] tracking-[-0.02em]"
+              className="kt-night mt-4 font-display text-[clamp(2.8rem,4.6vw,4.6rem)] leading-[0.95] tracking-[-0.02em]"
             />
             <p className="mt-6 max-w-md text-[1.08rem] text-paper/75">
               A walk through the shop on Park Sorrento, from the door to the patio.

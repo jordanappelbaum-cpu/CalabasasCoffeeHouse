@@ -10,6 +10,7 @@ import { OrderButton } from '@/components/OrderButton';
 import { LazyGroundToCup } from '@/components/LazyGroundToCup';
 import { KineticType } from '@/components/KineticType';
 import { HeroFilm } from '@/components/HeroFilm';
+import { HeroDepth } from '@/components/HeroDepth';
 import { LazyInsideCCH } from '@/components/LazyInsideCCH';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { SITE_URL } from '@/lib/schema';
@@ -31,9 +32,11 @@ export default async function Home() {
       {/* 1. Hero: the thing, the city, whether it is open, and the two taps
              a phone visitor came for (order, directions). */}
       <Parallax className="relative overflow-hidden">
-        <section className="relative h-[calc(100svh-4.3rem)] min-h-[600px] overflow-hidden bg-cch-night text-paper">
+        <section id="intro" className="relative h-[calc(100svh-4.3rem)] min-h-[600px] overflow-hidden bg-cch-night text-paper [perspective:1400px]">
+          <HeroDepth target="#intro" />
           {/* First paint is already the shot: the film's first frame. */}
-          <div className="absolute inset-x-0 top-0 bottom-[12.5rem] sm:bottom-0">
+          <div className="depth-film absolute inset-x-0 top-0 bottom-[12.5rem] sm:inset-[-2.5%]">
+          <div className="hero-dolly absolute inset-0">
           <picture>
             <source media="(max-width: 639px)" srcSet="/intro/poster-m.webp" />
             <img
@@ -50,17 +53,28 @@ export default async function Home() {
           {/* Phone: the film fades into the night band that carries the buttons. */}
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cch-night to-transparent sm:hidden" />
           </div>
+          </div>
+          {/* Morning light sweeps across the counter once the name lands. */}
+          <div aria-hidden className="hero-sweep pointer-events-none absolute inset-0" />
           {/* Real bean cut-outs flying past the lens. */}
-          <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div aria-hidden className="depth-fg pointer-events-none absolute inset-0">
             {[
               ['bean-motionblur-a', '-46vw', '-34vh', 3.4, '-20deg', '40deg', '0.15s'],
               ['bean-three-quarter', '44vw', '-30vh', 2.6, '10deg', '120deg', '0.3s'],
               ['bean-profile', '-40vw', '38vh', 3.0, '30deg', '-60deg', '0.45s'],
               ['bean-motionblur-b', '48vw', '30vh', 3.8, '150deg', '200deg', '0.6s'],
               ['bean-airborne', '-8vw', '-52vh', 2.2, '0deg', '90deg', '0.8s'],
-            ].map(([src, dx, dy, s1, r0, r1, t]) => (
+              // Through the carry and the pour: far beans drift, near ones rush the lens.
+              ['bean-crease-flat', '-38vw', '-44vh', 1.6, '-30deg', '20deg', '1.6s', '2.6s'],
+              ['bean-motionblur-a', '50vw', '-10vh', 4.2, '10deg', '30deg', '2.3s', '1.2s'],
+              ['grounds-spray-a', '-50vw', '20vh', 3.0, '0deg', '12deg', '2.9s', '1.6s'],
+              ['bean-back', '30vw', '-48vh', 1.5, '60deg', '140deg', '3.4s', '2.8s'],
+              ['bean-motionblur-b', '-52vw', '40vh', 4.4, '170deg', '210deg', '4.1s', '1.2s'],
+              ['grounds-spray-b', '46vw', '36vh', 2.8, '0deg', '-10deg', '4.7s', '1.6s'],
+              ['bean-three-quarter', '-30vw', '-46vh', 1.7, '0deg', '-80deg', '5.3s', '2.6s'],
+            ].map(([src, dx, dy, s1, r0, r1, t, dur]) => (
               <img
-                key={src as string}
+                key={`${src}-${t}`}
                 src={`/intro/fg/${src}.webp`}
                 alt=""
                 width={300}
@@ -68,12 +82,12 @@ export default async function Home() {
                 fetchPriority="low"
                 decoding="async"
                 className="intro-bean"
-                style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t }}
+                style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t, ['--dur' as string]: dur ?? '1.5s' }}
               />
             ))}
           </div>
           {/* Scrim so the white type always carries its own contrast. */}
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,41,51,0.8)_0%,rgba(31,41,51,0.25)_32%,rgba(31,41,51,0)_50%)] sm:bg-[linear-gradient(to_right,rgba(31,41,51,0.82)_0%,rgba(31,41,51,0.4)_45%,rgba(31,41,51,0)_70%)]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,41,51,0.86)_0%,rgba(31,41,51,0.5)_36%,rgba(31,41,51,0)_52%)] sm:bg-[linear-gradient(to_right,rgba(31,41,51,0.82)_0%,rgba(31,41,51,0.4)_45%,rgba(31,41,51,0)_70%)]" />
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-14 sm:pt-10">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -83,6 +97,7 @@ export default async function Home() {
               </a>
             </div>
             <div aria-hidden className="hidden sm:block sm:flex-1" />
+            <div className="depth-type hero-rise origin-left">
             <KineticType
                 as="p"
                 hero
@@ -90,6 +105,7 @@ export default async function Home() {
                 text="Calabasas Coffee House"
                 className="mt-6 max-w-[9ch] font-display text-[clamp(3.3rem,8.6vw,8rem)] leading-[0.9] tracking-[-0.02em] sm:mt-0"
               />
+            </div>
             <div aria-hidden className="flex-1 sm:hidden" />
             <div>
               <KineticType
@@ -97,7 +113,7 @@ export default async function Home() {
                 hero
                 delay={900}
                 text="Specialty coffee & ceremonial matcha in Calabasas"
-                className="mt-5 max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-[1.08]"
+                className="mt-5 max-w-[20ch] font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-[1.08]"
               />
               <div className="intro-up btn-row mt-7 flex flex-wrap items-center gap-3" style={{ ['--t' as string]: '1.5s' }}>
                 <OrderButton href={order} className="btn-light min-h-13 px-7 text-[1.02rem]" />

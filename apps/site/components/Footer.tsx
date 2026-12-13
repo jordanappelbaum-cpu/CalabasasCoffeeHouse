@@ -19,7 +19,7 @@ export function Footer({
         <KineticType
           as="p"
           text="Calabasas Coffee House"
-          className="font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]"
+          className="kt-night font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]"
         />
 
         <div className="mt-12 grid gap-10 border-t border-paper/15 pt-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">

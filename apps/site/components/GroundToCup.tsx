@@ -7,18 +7,18 @@ import { frameScrub } from '@/lib/frameScrub';
 
 /** Lines shown as the film plays: every one is from the shop catalog (FACTS.md). */
 export const LINES = [
-  { from: -0.05, to: 0.2, text: 'USDA Certified Organic' },
-  { from: 0.24, to: 0.42, text: 'Locally roasted in small batches' },
-  { from: 0.47, to: 0.64, text: 'Third party tested for mold, pesticides and heavy metals' },
-  { from: 0.7, to: 1.05, text: 'Roasted and blended to our specification by people who do it better than we could.' },
+  { from: -0.05, to: 0.15, text: 'USDA Certified Organic' },
+  { from: 0.19, to: 0.35, text: 'Locally roasted in small batches' },
+  { from: 0.4, to: 0.62, text: 'Third party tested for mold, pesticides and heavy metals' },
+  { from: 0.68, to: 1.05, text: 'Roasted and blended to our specification by people who do it better than we could.' },
 ];
 
 /** The film plays over the first 88% of the pin; the rest holds on the cup. */
 const FILM_END = 0.88;
 
 const SETS = {
-  desktop: { dir: '/film/d', count: 336, w: 1280, h: 720 },
-  mobile: { dir: '/film/m', count: 336, w: 540, h: 960 },
+  desktop: { dir: '/film/d', count: 469, w: 1280, h: 720 },
+  mobile: { dir: '/film/m', count: 469, w: 540, h: 960 },
 };
 
 /**
@@ -108,7 +108,7 @@ export function GroundToCup() {
   }, []);
 
   return (
-    <section ref={root} aria-label="From the grinder to the cup" className="relative h-[440vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent">
+    <section ref={root} aria-label="From the grinder to the cup" className="relative h-[560vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent">
       <FilmStills />
       <div className="sticky top-[4.3rem] h-[calc(100svh-4.3rem)] overflow-hidden motion-reduce:hidden">
         {/* The film sits in a frame so the flying beans can break its edge. */}

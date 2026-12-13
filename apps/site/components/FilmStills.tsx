@@ -10,7 +10,7 @@ const STILL_LINES = [
 const STILLS = [
   { src: '/film/still-1.webp', alt: 'Roasted coffee beans in the grinder hopper' },
   { src: '/film/still-2.webp', alt: 'The grinder chute dropping fresh grounds' },
-  { src: '/film/still-3.webp', alt: 'A mound of fresh grounds in the portafilter' },
+  { src: '/film/still-3.webp', alt: 'Fresh grounds tamped level in the portafilter' },
   { src: '/film/still-4.webp', alt: 'Espresso starting to pour from the portafilter' },
   { src: '/film/still-5.webp', alt: 'Espresso pouring into the Calabasas Coffee House mug' },
 ];

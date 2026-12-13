@@ -51,12 +51,16 @@ export function HeroFilm() {
       loop();
     };
     v.addEventListener('playing', playing, { once: true });
-    v.addEventListener('ended', paint);
+    const ended = () => {
+      paint();
+      document.getElementById('intro')?.setAttribute('data-film-end', '');
+    };
+    v.addEventListener('ended', ended);
     // The film starts once the page has loaded and the name has begun to
-    // fall (about a second in); until then the identical poster holds.
+    // fall (about half a second in); until then the identical poster holds.
     let timer = 0;
     const start = () => {
-      const wait = Math.max(0, 1100 - performance.now());
+      const wait = Math.max(0, 450 - performance.now());
       timer = window.setTimeout(() => {
         v.src = narrow ? '/intro/intro-m.mp4' : '/intro/intro-d.mp4';
         v.play().catch(() => {});
