@@ -61,8 +61,13 @@ export function GroundToCup() {
     const lines = Array.from(el.querySelectorAll<HTMLElement>('[data-gtc-line]'));
     const panel = el.querySelector<HTMLElement>('[data-gtc-panel]');
     const fg = Array.from(el.querySelectorAll<HTMLImageElement>('[data-fg]'));
-    // Decode the cut-outs up front so their first flight never decodes mid-scroll.
-    fg.forEach((f) => f.decode?.().catch(() => {}));
+    // The cut-outs load with the film, then decode up front so their first
+    // flight never decodes mid-scroll.
+    const loadFg = () =>
+      fg.forEach((f) => {
+        f.src = f.dataset.src!;
+        f.decode?.().catch(() => {});
+      });
     const vh = () => window.innerHeight;
     return frameScrub({
       el,
@@ -70,6 +75,7 @@ export function GroundToCup() {
       set: narrow ? SETS.mobile : SETS.desktop,
       filmEnd: FILM_END,
       onFirstFrame: () => setReady(true),
+      onLive: loadFg,
       onProgress: (p) => {
         let any = 0;
         lines.forEach((l, k) => {
@@ -127,7 +133,7 @@ export function GroundToCup() {
             <img
               key={f.src}
               data-fg
-              src={`/film/fg/${f.src}.webp`}
+              data-src={`/film/fg/${f.src}.webp`}
               alt=""
               decoding="async"
               className="absolute h-auto max-w-none will-change-transform"

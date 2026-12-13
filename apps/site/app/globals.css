@@ -149,10 +149,10 @@ html[data-sleep='true'] .cafe-wash {
 /* ---- Intro (round 4). Load to usable in one move: the pour plays, real
    beans fly past the lens, the name falls in, the buttons arrive. ---- */
 @keyframes bean-fly {
-  0% { transform: translate3d(-50%, -50%, 0) scale(0.25) rotate(var(--r0)); opacity: 0; filter: blur(2px); }
-  15% { opacity: 1; filter: blur(0); }
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.25) rotate(var(--r0)); opacity: 0; }
+  15% { opacity: 1; }
   80% { opacity: 1; }
-  100% { transform: translate3d(calc(-50% + var(--dx)), calc(-50% + var(--dy)), 0) scale(var(--s1)) rotate(var(--r1)); opacity: 0; filter: blur(4px); }
+  100% { transform: translate3d(calc(-50% + var(--dx)), calc(-50% + var(--dy)), 0) scale(var(--s1)) rotate(var(--r1)); opacity: 0; }
 }
 .intro-bean {
   position: absolute;

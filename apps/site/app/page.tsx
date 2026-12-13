@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import ReactDOM from 'react-dom';
 import { CCH, Parallax, Reveal } from '@cch/design';
 import { formatPrice } from '@cch/shared';
 import { OpenSign } from '@/components/OpenSign';
@@ -21,6 +22,9 @@ export const metadata = { alternates: { canonical: SITE_URL } };
 export default async function Home() {
   const [settings, brewing] = await Promise.all([getSettings(), getBrewing()]);
   const order = settings.toast_order_base_url;
+  // The intro poster is the LCP: fetch it before any script.
+  ReactDOM.preload('/intro/poster-m.webp', { as: 'image', fetchPriority: 'high', media: '(max-width: 639px)' });
+  ReactDOM.preload('/intro/poster-d.webp', { as: 'image', fetchPriority: 'high', media: '(min-width: 640px)' });
 
   return (
     <>
@@ -35,10 +39,10 @@ export default async function Home() {
             <img
               src="/intro/poster-d.webp"
               alt="Roasted coffee beans in the grinder hopper at Calabasas Coffee House"
-              width={1280}
-              height={720}
+              width={1920}
+              height={1080}
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
               className="absolute inset-0 h-full w-full object-cover object-[50%_80%] sm:object-center"
             />
           </picture>
@@ -57,10 +61,12 @@ export default async function Home() {
             ].map(([src, dx, dy, s1, r0, r1, t]) => (
               <img
                 key={src as string}
-                src={`/film/fg/${src}.webp`}
+                src={`/intro/fg/${src}.webp`}
                 alt=""
-                width={420}
-                height={420}
+                width={300}
+                height={300}
+                fetchPriority="low"
+                decoding="async"
                 className="intro-bean"
                 style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t }}
               />

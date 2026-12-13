@@ -23,9 +23,11 @@ export function frameScrub(opts: {
   filmEnd?: number;
   onProgress?: (p: number) => void;
   onFirstFrame?: () => void;
+  /** Called once when the section first comes near (frames start loading). */
+  onLive?: () => void;
   cover?: boolean;
 }) {
-  const { el, canvas, set, filmEnd = 1, onProgress, onFirstFrame, cover = true } = opts;
+  const { el, canvas, set, filmEnd = 1, onProgress, onFirstFrame, onLive, cover = true } = opts;
   gsap.registerPlugin(ScrollTrigger);
   const frames: (HTMLImageElement | null)[] = new Array(set.count).fill(null);
   const ctx = canvas.getContext('2d')!;
@@ -113,6 +115,7 @@ export function frameScrub(opts: {
       if (!e.isIntersecting) return;
       io.disconnect();
       el.dataset.filmLive = '';
+      onLive?.();
       size();
       for (let k = 0; k < LANES; k++) pump();
       trigger = ScrollTrigger.create({
