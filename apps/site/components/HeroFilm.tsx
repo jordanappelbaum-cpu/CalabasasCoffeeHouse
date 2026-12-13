@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * The intro film: the grind-to-cup shot, speed-ramped to six seconds, played
- * once and held on the CCH mug. The poster (its first frame) is plain HTML
+ * The intro film: a dive down through falling beans into the grinder hopper,
+ * then the grind-to-cup shot, played once and held on the CCH mug. The poster (its first frame) is plain HTML
  * underneath, so the first paint is already the shot. The video decodes off
  * screen and each frame is painted onto a canvas laid over the identical
  * poster. Reduced motion keeps the poster.
@@ -37,15 +37,9 @@ export function HeroFilm() {
       const y = narrow ? (c.height - h) * 0.8 : (c.height - h) / 2;
       ctx.drawImage(v, (c.width - w) / 2, y, w, h);
     };
-    let flared = false;
     const loop = () => {
       if (stop) return;
       paint();
-      // The beans reach the lens about half a second in: flare the light then.
-      if (!flared && v.currentTime > 0.42) {
-        flared = true;
-        document.getElementById('intro')?.setAttribute('data-flare', '');
-      }
       const vf = v as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
       if (vf.requestVideoFrameCallback) vf.requestVideoFrameCallback(loop);
       else if (!v.ended) requestAnimationFrame(loop);

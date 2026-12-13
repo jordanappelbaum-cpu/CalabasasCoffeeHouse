@@ -41,7 +41,7 @@ export default async function Home() {
             <source media="(max-width: 639px)" srcSet="/intro/poster-m.webp" />
             <img
               src="/intro/poster-d.webp"
-              alt="Roasted coffee beans in the grinder hopper at Calabasas Coffee House"
+              alt="Roasted coffee beans pouring down into a grinder hopper"
               width={1920}
               height={1080}
               fetchPriority="high"
@@ -54,28 +54,8 @@ export default async function Home() {
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cch-night to-transparent sm:hidden" />
           </div>
           </div>
-          {/* Real bean cut-outs flying past the lens. */}
-          <div aria-hidden className="depth-fg pointer-events-none absolute inset-0">
-            {[
-              ['bean-motionblur-a', '-46vw', '-34vh', 4.6, '-20deg', '40deg', '0.5s', '1.2s', '50%'],
-              ['bean-three-quarter', '44vw', '-30vh', 3.8, '10deg', '120deg', '0.6s', '1.3s', '50%'],
-              ['bean-profile', '-40vw', '38vh', 4.2, '30deg', '-60deg', '0.7s', '1.3s', '50%'],
-              ['bean-motionblur-b', '48vw', '30vh', 5.0, '150deg', '200deg', '0.8s', '1.2s', '50%'],
-              ['bean-airborne', '-8vw', '-52vh', 3.2, '0deg', '90deg', '0.95s', '1.4s', '50%'],
-            ].map(([src, dx, dy, s1, r0, r1, t, dur, x0]) => (
-              <img
-                key={`${src}-${t}`}
-                src={`/intro/fg/${src}.webp`}
-                alt=""
-                width={300}
-                height={300}
-                fetchPriority="low"
-                decoding="async"
-                className="intro-bean"
-                style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t, ['--dur' as string]: dur ?? '1.5s', left: x0 as string }}
-              />
-            ))}
-          </div>
+          {/* The depth is in the plate now: the opening shot dives down through
+              real falling beans into the hopper, so no cut-outs fly over it. */}
           {/* Scrim so the white type always carries its own contrast. */}
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,41,51,0.86)_0%,rgba(31,41,51,0.5)_36%,rgba(31,41,51,0)_52%)] sm:bg-[linear-gradient(to_right,rgba(31,41,51,0.82)_0%,rgba(31,41,51,0.4)_45%,rgba(31,41,51,0)_70%)]" />
 
