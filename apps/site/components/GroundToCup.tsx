@@ -3,19 +3,20 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { FilmStills } from './FilmStills';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /** Lines shown as the film plays: every one is from the shop catalog (FACTS.md). */
-const LINES = [
-  { from: -0.05, to: 0.34, text: 'USDA Certified Organic' },
-  { from: 0.38, to: 0.52, text: 'Third party tested for mold, pesticides and heavy metals' },
+export const LINES = [
+  { from: -0.05, to: 0.4, text: 'USDA Certified Organic' },
+  { from: 0.44, to: 0.54, text: 'Third party tested for mold, pesticides and heavy metals' },
   // No line over the roaster: it is generated footage, not their roaster.
   { from: 0.72, to: 0.86, text: 'Locally roasted in small batches' },
   { from: 0.89, to: 1.05, text: 'Roasted and blended to our specification by people who do it better than we could.' },
 ];
 
 /** The five keyframes of the film, used as the reduced-motion stills. */
-const STILLS = [
+export const STILLS = [
   { src: '/film/still-1.webp', alt: 'A coffee seedling pushing up through dark wet soil' },
   { src: '/film/still-2.webp', alt: 'A coffee branch with cherries ripening from green to red' },
   { src: '/film/still-3.webp', alt: 'A ripe coffee cherry split open, showing its two beans' },
@@ -28,8 +29,8 @@ const FILM_END = 0.86;
 
 /** Frame sets, extracted from one film: a lighter, portrait-cropped set for phones. */
 const SETS = {
-  desktop: { dir: '/film/d', count: 258, w: 1280, h: 720 },
-  mobile: { dir: '/film/m', count: 258, w: 540, h: 960 },
+  desktop: { dir: '/film/d', count: 266, w: 1280, h: 720 },
+  mobile: { dir: '/film/m', count: 266, w: 540, h: 960 },
 } as const;
 
 const frameUrl = (dir: string, i: number) => `${dir}/${String(i + 1).padStart(4, '0')}.webp`;
@@ -186,22 +187,7 @@ export function GroundToCup() {
   return (
     <section ref={root} aria-label="From the ground to the cup" className="relative h-[420vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent">
       {/* Reduced motion: the five keyframes as stills, no pinning. */}
-      <div className="mx-auto hidden max-w-7xl px-5 py-24 sm:px-8 motion-reduce:block">
-        <p className="kicker">The coffee</p>
-        <ol className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
-          {STILLS.map((p, i) => (
-            <li key={p.src} className={`relative aspect-[4/5] overflow-hidden bg-oat ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
-              <Image src={p.src} alt={p.alt} fill sizes="(max-width: 640px) 50vw, 20vw" className="object-cover" />
-            </li>
-          ))}
-        </ol>
-        <ul className="mt-8 grid gap-2 text-[1.08rem] text-ink-soft sm:grid-cols-2">
-          {LINES.map((l) => (
-            <li key={l.text} className="border-t border-line pt-3">{l.text}</li>
-          ))}
-        </ul>
-      </div>
-
+      <FilmStills />
       <div className="sticky top-[4.3rem] h-[calc(100svh-4.3rem)] overflow-hidden motion-reduce:hidden">
         {/* First keyframe holds the stage until the frames arrive. */}
         <Image
