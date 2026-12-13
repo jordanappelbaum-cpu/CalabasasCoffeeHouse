@@ -14,7 +14,7 @@ export default function NotFound() {
           Nothing poured at this address
         </h1>
         <p className="mt-4 max-w-md text-[1.1rem] text-ink-soft">The link may be old. The menu and the way to us are right here.</p>
-        <div className="mt-9 flex flex-wrap gap-3">
+        <div className="btn-row mt-9 flex flex-wrap gap-3">
           <Link href="/menu" className="btn-primary" data-cursor="Open">Menu</Link>
           <Link href="/visit" className="btn-secondary" data-cursor="Open">Visit</Link>
         </div>

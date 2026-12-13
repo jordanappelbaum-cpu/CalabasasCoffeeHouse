@@ -8,11 +8,11 @@ import { getSettings } from '@/lib/data';
 import { cafeGraph, SITE_URL } from '@/lib/schema';
 import { CafeClock } from '@/components/CafeClock';
 
-const gloock = Gloock({ subsets: ['latin'], weight: '400', variable: '--font-gloock', display: 'swap' });
+const gloock = Gloock({ subsets: ['latin'], weight: '400', variable: '--font-gloock', display: 'optional' });
 const newsreader = Newsreader({
   subsets: ['latin'],
   variable: '--font-newsreader',
-  display: 'swap',
+  display: 'optional',
   style: ['normal'],
   axes: ['opsz'],
 });
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Calabasas Coffee House',
     locale: 'en_US',
-    images: [{ url: '/photos/friends-matcha.jpg', width: 1350, height: 1800, alt: 'Iced matcha and an iced latte from CCH' }],
+    images: [{ url: '/og/og-home.jpg', width: 1200, height: 630, alt: 'Specialty coffee and ceremonial matcha in Calabasas' }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: ['/og/og-home.jpg'] },
 };
 
 export const viewport: Viewport = { themeColor: '#f4ede3' };

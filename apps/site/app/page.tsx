@@ -10,6 +10,7 @@ import { HeroCup } from '@/components/HeroCup';
 import { GroundToCup } from '@/components/GroundToCup';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { SITE_URL } from '@/lib/schema';
+import { PHOTOS } from '@/lib/photos';
 
 export const revalidate = 300;
 
@@ -37,7 +38,7 @@ export default async function Home() {
             matcha in Calabasas
           </h1>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+          <div className="btn-row mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
             <OrderButton href={order} className="btn-primary min-h-13 px-7 text-[1.02rem]" />
             <a href={CCH.maps} className="btn-secondary min-h-13" data-cursor="Map">
               Directions
@@ -53,7 +54,8 @@ export default async function Home() {
         <div className="relative mx-auto mt-10 grid h-[62vh] min-h-[360px] max-w-[1600px] grid-cols-12 gap-3 px-5 sm:mt-14 sm:gap-5 sm:px-8">
           <div className="relative col-span-7 overflow-hidden sm:col-span-5" data-depth="0.06">
             <Image
-              src="/photos/friends-matcha.jpg"
+              src={PHOTOS['friends-matcha']}
+              placeholder="blur"
               alt="Two friends holding an iced matcha and an iced latte from CCH"
               fill
               priority
@@ -67,7 +69,8 @@ export default async function Home() {
             <HeroCup className="sm:hidden" />
             <div className="absolute inset-0 overflow-hidden">
             <Image
-              src="/photos/shop-shelf.jpg"
+              src={PHOTOS['shop-shelf']}
+              placeholder="blur"
               alt="CCH mugs and coffee bags on the shelf inside the shop"
               fill
               sizes="(max-width: 640px) 40vw, 25vw"
@@ -81,7 +84,8 @@ export default async function Home() {
             <HeroCup className="hidden sm:block" />
             <div className="absolute inset-0 overflow-hidden">
             <Image
-              src="/photos/matcha-shirts.jpg"
+              src={PHOTOS['matcha-shirts']}
+              placeholder="blur"
               alt="Two friends in You Had Me At Matcha shirts"
               fill
               sizes="33vw"
@@ -121,7 +125,8 @@ export default async function Home() {
           <div className="relative order-1 aspect-[4/5] overflow-hidden lg:order-2">
             <div className="absolute inset-[-8%_0]" data-depth="0.1">
               <Image
-                src="/photos/community-park.jpg"
+                src={PHOTOS['community-park']}
+              placeholder="blur"
                 alt="Friends on the grass with CCH drinks"
                 fill
                 sizes="(max-width: 1024px) 100vw, 52vw"
@@ -154,7 +159,8 @@ export default async function Home() {
               </p>
               <div className="relative mt-10 aspect-[3/2] overflow-hidden">
                 <Image
-                  src="/photos/bags-leather.jpg"
+                  src={PHOTOS['bags-leather']}
+              placeholder="blur"
                   alt="Four CCH coffee bags held up against a leather seat"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -208,7 +214,8 @@ export default async function Home() {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:py-32">
         <div className="relative aspect-[10/9] overflow-hidden">
           <Image
-            src="/photos/sign-jean-hat.jpg"
+            src={PHOTOS['sign-jean-hat']}
+              placeholder="blur"
             alt="The CCH jean hat, worn in front of the Calabasas Coffee House sign"
             fill
             sizes="(max-width: 1024px) 100vw, 52vw"
@@ -226,7 +233,7 @@ export default async function Home() {
           <div className="mt-8" data-reveal>
             <OpenSign hours={settings.store_hours} />
           </div>
-          <div className="mt-10 flex flex-wrap gap-3" data-reveal>
+          <div className="btn-row mt-10 flex flex-wrap gap-3" data-reveal>
             <a href={CCH.maps} className="btn-primary" data-cursor="Map">Get directions</a>
             <Link href="/visit" className="btn-secondary" data-cursor="Open">Hours &amp; details</Link>
           </div>

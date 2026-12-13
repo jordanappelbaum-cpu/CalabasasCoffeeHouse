@@ -7,15 +7,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { formatClock, type StoreHours } from '@cch/shared';
 import { useCafe } from './CafeClock';
 import { OrderButton } from './OrderButton';
+import { PHOTOS } from '@/lib/photos';
 
-const PHOTOS = [
-  { src: '/photos/good-things-hoodie.jpg', alt: 'Iced matcha and an iced latte in CCH cans' },
-  { src: '/photos/tote.jpg', alt: 'The CCH tote at a cafe table' },
-  { src: '/photos/trucker-hat.jpg', alt: 'The CCH trucker hat' },
-  { src: '/photos/navy-hat.jpg', alt: 'The Calabasas Coffee House navy hat' },
-  { src: '/photos/merch-hoodie.jpg', alt: 'An iced coffee and a CCH hoodie' },
-  { src: '/photos/blue-hoodie.jpg', alt: 'An iced coffee and the CCH blue hoodie' },
-  { src: '/photos/community-park.jpg', alt: 'Friends on the grass with CCH drinks' },
+const STRIP = [
+  { src: PHOTOS['good-things-hoodie'], alt: 'Iced matcha and an iced latte in CCH cans' },
+  { src: PHOTOS['tote'], alt: 'The CCH tote at a cafe table' },
+  { src: PHOTOS['trucker-hat'], alt: 'The CCH trucker hat' },
+  { src: PHOTOS['navy-hat'], alt: 'The Calabasas Coffee House navy hat' },
+  { src: PHOTOS['merch-hoodie'], alt: 'An iced coffee and a CCH hoodie' },
+  { src: PHOTOS['blue-hoodie'], alt: 'An iced coffee and the CCH blue hoodie' },
+  { src: PHOTOS['community-park'], alt: 'Friends on the grass with CCH drinks' },
 ];
 
 function toMinutes(hhmm: string) {
@@ -108,7 +109,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
             <h2 id="hours-title" className="font-display text-[clamp(2.4rem,6vw,5.2rem)] leading-[0.95] tracking-[-0.02em]">
               {formatClock(day.open).replace(':00', '')} to {formatClock(day.close).replace(':00', '')}.
               <br />
-              <span className="text-matcha-soft">{allSame ? 'Every day.' : 'Most days.'}</span>
+              <span className="text-cch-sand">{allSame ? 'Every day.' : 'Most days.'}</span>
             </h2>
             <p
               data-clock
@@ -122,7 +123,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
           {/* The day bar: opening to closing, one tick per hour. */}
           <div className="relative mt-10" aria-hidden>
             <div className="h-px w-full bg-paper/25" />
-            <div data-fill className="absolute left-0 top-0 h-[3px] w-full origin-left -translate-y-px bg-matcha-soft" />
+            <div data-fill className="absolute left-0 top-0 h-[3px] w-full origin-left -translate-y-px bg-cch-sand" />
             <div className="mt-3 flex justify-between text-[0.85rem] text-paper/60">
               {ticks.map((t) => (
                 <span key={t} className="tabular-nums">
@@ -132,9 +133,9 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
               ))}
             </div>
             {now?.pct != null && (
-              <div className="absolute -top-7 -translate-x-1/2 text-[0.8rem] font-semibold text-matcha-soft" style={{ left: `${now.pct * 100}%` }}>
+              <div className="absolute -top-7 -translate-x-1/2 text-[0.8rem] font-semibold text-cch-sand" style={{ left: `${now.pct * 100}%` }}>
                 {now.label}
-                <span className="mx-auto mt-1 block h-5 w-px bg-matcha-soft" />
+                <span className="mx-auto mt-1 block h-5 w-px bg-cch-sand" />
               </div>
             )}
           </div>
@@ -143,12 +144,12 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
         {/* Film strip of their own photographs, driven by the same scroll. */}
         <div className="mt-10 overflow-hidden">
           <div data-strip className="flex gap-4 pl-5 will-change-transform sm:gap-6 sm:pl-8 motion-reduce:flex-wrap">
-            {PHOTOS.map((p, i) => (
+            {STRIP.map((p, i) => (
               <div
                 key={i}
                 className={`relative shrink-0 overflow-hidden bg-cch-blue-dark ${i % 2 ? 'h-[30vh] w-[22vh] self-end' : 'h-[36vh] w-[28vh]'}`}
               >
-                <Image src={p.src} alt={p.alt} fill sizes="30vh" className="object-cover" />
+                <Image src={p.src} alt={p.alt} fill sizes="30vh" placeholder="blur" className="object-cover" />
               </div>
             ))}
           </div>

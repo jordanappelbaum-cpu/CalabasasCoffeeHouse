@@ -9,6 +9,7 @@ import { FullMenu } from '@/components/FullMenu';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { COFFEE_FACTS, MATCHA_FACTS } from '@/lib/menu';
 import { breadcrumb } from '@/lib/schema';
+import { PHOTOS } from '@/lib/photos';
 
 export const revalidate = 300;
 
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
   title: 'Menu',
   description:
     'The full Calabasas Coffee House menu: coffee drinks, ceremonial matcha, on tap, bites, seasonal drinks and catering, with prices. Order ahead online.',
+  openGraph: { type: 'website', siteName: 'Calabasas Coffee House', locale: 'en_US', images: [{ url: '/og/og-menu.jpg', width: 1200, height: 630, alt: 'The Calabasas Coffee House menu' }] },
+  twitter: { card: 'summary_large_image', images: ['/og/og-menu.jpg'] },
   alternates: { canonical: '/menu' },
 };
 
@@ -27,7 +30,7 @@ export default async function MenuPage() {
     <>
       <JsonLd data={breadcrumb('Menu', '/menu')} />
       <PageHead kicker="Menu" title="Specialty coffee & ceremonial matcha">
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="btn-row mt-8 flex flex-wrap gap-3">
           <OrderButton href={order} />
           <a href={CCH.tel} className="btn-secondary" data-cursor="Call">Call {settings.phone}</a>
         </div>
@@ -71,7 +74,8 @@ export default async function MenuPage() {
               Good Things Brewing
             </h2>
             <div className="relative mt-8 aspect-[4/5] overflow-hidden">
-              <Image src="/photos/shop-shelf.jpg" alt="CCH coffee bags and mugs on the shop shelf" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+              <Image src={PHOTOS['shop-shelf']}
+              placeholder="blur" alt="CCH coffee bags and mugs on the shop shelf" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </div>
           </div>
           <Reveal as="ol" className="border-t border-cch-night/80">

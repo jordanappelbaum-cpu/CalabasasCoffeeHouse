@@ -4,149 +4,174 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Steam } from './Steam';
-import type { GroundScene } from './groundScene';
 
-/** Lines shown as the scene plays: every one is from the shop catalog (FACTS.md). */
+/** Lines shown as the film plays: every one is from the shop catalog (FACTS.md). */
 const LINES = [
-  { from: 0.02, to: 0.3, text: 'USDA Certified Organic' },
-  { from: 0.4, to: 0.64, text: 'Third party tested for mold, pesticides and heavy metals' },
-  { from: 0.68, to: 0.84, text: 'Locally roasted in small batches' },
-  { from: 0.87, to: 1.01, text: 'Roasted and blended to our specification by people who do it better than we could.' },
+  { from: -0.05, to: 0.36, text: 'USDA Certified Organic' },
+  { from: 0.4, to: 0.6, text: 'Third party tested for mold, pesticides and heavy metals' },
+  { from: 0.64, to: 0.84, text: 'Locally roasted in small batches' },
+  { from: 0.87, to: 1.05, text: 'Roasted and blended to our specification by people who do it better than we could.' },
 ];
 
-const POSTERS = [
-  { src: '/scene/gtc-1.webp', alt: 'A coffee seedling breaking through the soil' },
-  { src: '/scene/gtc-2.webp', alt: 'A coffee branch with green cherries' },
-  { src: '/scene/gtc-3.webp', alt: 'The cherries ripened red' },
-  { src: '/scene/gtc-4.webp', alt: 'Two roasted beans tumbling' },
-  { src: '/scene/gtc-5.webp', alt: 'Coffee grounds falling into the CCH mug' },
+/** The five keyframes of the film, used as the reduced-motion stills. */
+const STILLS = [
+  { src: '/film/still-1.webp', alt: 'A coffee seedling pushing up through dark wet soil' },
+  { src: '/film/still-2.webp', alt: 'A coffee branch with cherries ripening from green to red' },
+  { src: '/film/still-3.webp', alt: 'A ripe coffee cherry split open, showing its two beans' },
+  { src: '/film/still-4.webp', alt: 'Coffee beans turning brown in a drum roaster' },
+  { src: '/film/still-5.webp', alt: 'Roasted coffee falling into the Calabasas Coffee House mug' },
 ];
 
-/** Devices that get the still poster sequence instead of live 3D. */
-function wantsPosters(): boolean {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  if (nav.connection?.saveData) return true;
-  if ((nav.deviceMemory ?? 8) <= 2) return true;
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
-  try {
-    const c = document.createElement('canvas');
-    const gl = c.getContext('webgl');
-    if (!gl) return true;
-    if (coarse) {
-      const ext = gl.getExtension('WEBGL_debug_renderer_info');
-      const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
-      if (/Mali-(4|T6|T7)|Adreno \(TM\) [2-4]\d\d|PowerVR SGX|SwiftShader/i.test(name)) return true;
-    }
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch {
-    return true;
-  }
-  return false;
-}
+/** The film plays over the first 86% of the pin; the last 14% holds on the cup. */
+const FILM_END = 0.86;
+
+/** Frame sets, extracted from one film: a lighter, portrait-cropped set for phones. */
+const SETS = {
+  desktop: { dir: '/film/d', count: 289, w: 1280, h: 720 },
+  mobile: { dir: '/film/m', count: 289, w: 540, h: 960 },
+} as const;
+
+const frameUrl = (dir: string, i: number) => `${dir}/${String(i + 1).padStart(4, '0')}.webp`;
 
 /**
- * GROUND TO CUP. Eli's "coffee beans growing from the ground", remade to flow:
- * one pinned stage, one scroll position, seedling to grounds in the CCH mug.
- * three.js is fetched only when the section comes near the viewport, so it
- * never touches the first load. Reduced motion, data saver and weak devices
- * get five stills rendered from the same scene.
+ * GROUND TO CUP. Real-looking macro film (seedling, branch, split cherry,
+ * roaster, the CCH mug), scrubbed by scroll in a pinned stage: one scroll
+ * position picks the frame, like the 7-to-4 clock. Frames are fetched only
+ * when the section comes near, coarse frames first so scrubbing works before
+ * the set is complete. Reduced motion gets the five keyframes as stills.
  */
 export function GroundToCup() {
   const root = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [steamAt, setSteamAt] = useState<{ x: number; y: number; w: number } | null>(null);
-  const [frame, setFrame] = useState(0);
-  const [stills, setStills] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = root.current;
     const canvas = canvasRef.current;
     if (!el || !canvas) return;
-    // Reduced motion never pins: CSS shows the still grid instead (no JS, no shift).
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
-    const capture = new URLSearchParams(window.location.search).has('gtc-capture');
-    const posters = !capture && wantsPosters();
-    let scene: GroundScene | null = null;
+    const narrow = window.matchMedia('(max-aspect-ratio: 4/5)').matches || window.innerWidth < 640;
+    const set = narrow ? SETS.mobile : SETS.desktop;
+    const frames: (HTMLImageElement | null)[] = new Array(set.count).fill(null);
+    const ctx = canvas.getContext('2d')!;
+    const lines = Array.from(el.querySelectorAll<HTMLElement>('[data-gtc-line]'));
+    const panel = el.querySelector<HTMLElement>('[data-gtc-panel]');
+    let progress = 0;
+    let drawn = -1;
     let trigger: ScrollTrigger | null = null;
     let disposed = false;
-    const lines = Array.from(el.querySelectorAll<HTMLElement>('[data-gtc-line]'));
-    if (capture) {
-      // Poster capture: transparent page so the stills carry no ground colour
-      // and sit on whatever light the cafe clock sets.
-      el.querySelector<HTMLElement>('[data-gtc-kicker]')?.style.setProperty('opacity', '0');
-      document.documentElement.style.setProperty('background', 'transparent', 'important');
-      document.body.style.setProperty('background', 'transparent', 'important');
-    }
 
-    const paint = (p: number) => {
-      if (posters) setFrame(Math.min(POSTERS.length - 1, Math.floor(p * POSTERS.length)));
-      else scene?.setProgress(p);
-      lines.forEach((l, i) => {
-        const { from, to } = LINES[i];
-        const a = Math.min(1, Math.max(0, Math.min((p - from) / 0.04, (to - p) / 0.04)));
-        l.style.opacity = String(capture ? 0 : a);
-        l.style.transform = `translate3d(0, ${(1 - a) * 14}px, 0)`;
-      });
-      const mouth = !posters && p > 0.92 ? scene?.cupMouth() ?? null : null;
-      setSteamAt((prev) => {
-        if (!mouth) return prev ? null : prev;
-        if (prev && Math.abs(prev.x - mouth.x) < 2 && Math.abs(prev.y - mouth.y) < 2) return prev;
-        return mouth;
-      });
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.getBoundingClientRect();
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      drawn = -1;
+      draw();
     };
 
-    const boot = async () => {
-      if (posters) setStills(true);
-      else {
-        const { createGroundScene } = await import('./groundScene');
-        if (disposed) return;
-        scene = createGroundScene(canvas, '/photos/cch-mug.png');
+    // Nearest loaded frame to the wanted one, searching outwards.
+    const nearest = (want: number) => {
+      for (let d = 0; d < set.count; d++) {
+        if (frames[want - d]) return want - d;
+        if (frames[want + d]) return want + d;
       }
-      trigger = ScrollTrigger.create({
-        trigger: el,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.4,
-        onUpdate: (self) => paint(self.progress),
+      return -1;
+    };
+
+    const draw = () => {
+      const fp = Math.min(1, progress / FILM_END);
+      const want = Math.min(set.count - 1, Math.round(fp * (set.count - 1)));
+      const i = nearest(want);
+      if (i < 0 || i === drawn) return;
+      const img = frames[i]!;
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const w = img.naturalWidth * s;
+      const h = img.naturalHeight * s;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      drawn = i;
+    };
+
+    const paint = (p: number) => {
+      progress = p;
+      draw();
+      let any = 0;
+      lines.forEach((l, k) => {
+        const { from, to } = LINES[k];
+        const a = Math.min(1, Math.max(0, Math.min((p - from) / 0.04, (to - p) / 0.04)));
+        any = Math.max(any, a);
+        l.style.opacity = String(a);
+        l.style.transform = `translate3d(0, ${(1 - a) * 12}px, 0)`;
       });
-      paint(trigger.progress);
-      (window as unknown as { __gtc?: (p: number) => void }).__gtc = paint;
+      // The panel only shows while a line is on it.
+      if (panel) panel.style.opacity = String(any);
+    };
+
+    const load = () => {
+      // Every 8th frame first, then 4th, 2nd, then the rest: coarse to fine.
+      const order: number[] = [];
+      const seen = new Set<number>();
+      for (const step of [8, 4, 2, 1]) {
+        for (let i = 0; i < set.count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
+      }
+      let next = 0;
+      const pump = () => {
+        if (disposed || next >= order.length) return;
+        const i = order[next++];
+        const img = new window.Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          frames[i] = img;
+          if (i === 0) setReady(true);
+          draw();
+          pump();
+        };
+        img.onerror = pump;
+        img.src = frameUrl(set.dir, i);
+      };
+      for (let k = 0; k < 6; k++) pump();
     };
 
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          io.disconnect();
-          boot();
-        }
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        size();
+        load();
+        trigger = ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.3,
+          onUpdate: (self) => paint(self.progress),
+        });
+        paint(trigger.progress);
       },
-      { rootMargin: '900px 0px' }
+      { rootMargin: '1200px 0px' }
     );
     io.observe(el);
-    const onResize = () => scene?.resize();
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', size);
 
     return () => {
       disposed = true;
       io.disconnect();
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', size);
       trigger?.kill();
-      scene?.dispose();
     };
   }, []);
 
   return (
-    <section ref={root} aria-label="From the ground to the cup" className="relative h-[420vh] motion-reduce:h-auto">
-      {/* Reduced motion: the five stills, laid out, no pinning. */}
+    <section ref={root} aria-label="From the ground to the cup" className="relative h-[420vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent">
+      {/* Reduced motion: the five keyframes as stills, no pinning. */}
       <div className="mx-auto hidden max-w-7xl px-5 py-24 sm:px-8 motion-reduce:block">
         <p className="kicker">The coffee</p>
         <ol className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
-          {POSTERS.map((p, i) => (
-            <li key={p.src} className={`relative aspect-[3/4] overflow-hidden bg-oat ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
+          {STILLS.map((p, i) => (
+            <li key={p.src} className={`relative aspect-[4/5] overflow-hidden bg-oat ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
               <Image src={p.src} alt={p.alt} fill sizes="(max-width: 640px) 50vw, 20vw" className="object-cover" />
             </li>
           ))}
@@ -159,52 +184,37 @@ export function GroundToCup() {
       </div>
 
       <div className="sticky top-[4.3rem] h-[calc(100svh-4.3rem)] overflow-hidden motion-reduce:hidden">
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
-        {stills && (
-          // Low-power devices: the same scene as stills, stepped by the same scroll.
-          <div className="absolute inset-0 flex items-end justify-center lg:justify-end lg:pr-[8%]">
-            <div className="relative h-full w-full max-w-[min(100%,75svh)]">
-              {POSTERS.map((p, i) => (
-                <Image
-                  key={p.src}
-                  src={p.src}
-                  alt={i === frame ? p.alt : ''}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className={`object-contain object-bottom transition-opacity duration-500 ${i === frame ? 'opacity-100' : 'opacity-0'}`}
-                />
-              ))}
+        {/* First keyframe holds the stage until the frames arrive. */}
+        <Image
+          src={STILLS[0].src}
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className={`object-cover transition-opacity duration-700 ${ready ? 'opacity-0' : 'opacity-100'}`}
+        />
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="Coffee from seedling to cup: a seedling, a branch of ripening cherries, a split cherry, the roaster, and the CCH mug" />
+        {/* A whisper of grain over the film: dithers any banding in the dark, smooth areas. */}
+        <div aria-hidden className="film-grain pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-8 sm:px-8 sm:pb-12">
+          <div className="mx-auto max-w-7xl">
+            <div data-gtc-panel className="relative max-w-[30rem] bg-paper/92 px-5 py-4 sm:px-6 sm:py-5" style={{ opacity: 0 }}>
+              <p className="kicker">The coffee</p>
+              <div className="relative mt-2 h-[7rem] sm:h-[6.4rem]">
+                {LINES.map((l) => (
+                  <p
+                    key={l.text}
+                    data-gtc-line
+                    className="absolute inset-x-0 top-0 font-display text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.1] text-cch-night"
+                    style={{ opacity: 0 }}
+                  >
+                    {l.text}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
-        )}
-        <div className="pointer-events-none relative mx-auto flex h-full max-w-7xl flex-col justify-start px-5 pt-10 sm:px-8 lg:justify-center lg:pt-0">
-          <p className="kicker" data-gtc-kicker>The coffee</p>
-          <div className="relative mt-5 h-[9rem] max-w-[24rem] sm:h-[10rem] lg:max-w-[30rem]">
-            {LINES.map((l) => (
-              <p
-                key={l.text}
-                data-gtc-line
-                className="absolute inset-x-0 top-0 font-display text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.05] tracking-[-0.01em] text-cch-night"
-                style={{ opacity: 0 }}
-              >
-                {l.text}
-              </p>
-            ))}
-          </div>
         </div>
-        {steamAt && (
-          <div
-            className="pointer-events-none absolute"
-            style={{
-              left: steamAt.x - steamAt.w * 1.1,
-              top: steamAt.y - steamAt.w * 3.1,
-              width: steamAt.w * 2.2,
-              height: steamAt.w * 3.2,
-            }}
-          >
-            <Steam className="h-full w-full" />
-          </div>
-        )}
       </div>
     </section>
   );

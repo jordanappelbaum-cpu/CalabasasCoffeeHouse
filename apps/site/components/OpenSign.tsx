@@ -12,13 +12,13 @@ import { useCafe } from './CafeClock';
 export function OpenSign({ hours, tone = 'light' }: { hours: StoreHours; tone?: 'light' | 'dark' }) {
   const { moment } = useCafe();
   const text = tone === 'dark' ? 'text-paper' : 'text-ink';
-  const dot = moment ? (moment.isOpen ? 'bg-matcha' : 'bg-ink-faint') : 'bg-line';
+  const dot = moment ? (moment.isOpen ? 'bg-cch-blue' : 'bg-ink-faint') : 'bg-line';
 
   return (
     <p className={`inline-flex items-center gap-3 text-[1.02rem] ${text}`} aria-live="polite">
       <span className="relative inline-flex h-2.5 w-2.5">
         {moment?.isOpen && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-matcha opacity-50 motion-reduce:hidden" />
+          <span className="absolute inset-0 animate-ping rounded-full bg-cch-blue opacity-40 motion-reduce:hidden" />
         )}
         <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${dot}`} />
       </span>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Reveal } from '@cch/design';
 import { OrderButton } from './OrderButton';
 import { WINTER_MENU } from '@/lib/menu';
+import { PHOTOS } from '@/lib/photos';
 
 /** The current seasonal menu, as the shop announced it on Instagram. */
 export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; withLink?: boolean }) {
@@ -27,7 +28,7 @@ export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; wi
           <p className="mt-6 text-[1.15rem] text-paper/85" data-reveal>
             {WINTER_MENU.note}
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+          <div className="btn-row mt-10 flex flex-wrap items-center gap-4" data-reveal>
             <OrderButton href={orderUrl} className="btn-light" label="Order the winter menu" />
             {withLink && (
               <Link href="/menu" className="px-2 py-2 text-paper underline decoration-paper/40 decoration-2 underline-offset-[6px] hover:decoration-paper">
@@ -45,7 +46,8 @@ export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; wi
         </Reveal>
         <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden lg:max-w-none">
           <Image
-            src="/photos/iced-matcha.jpg"
+            src={PHOTOS['iced-matcha']}
+              placeholder="blur"
             alt="An iced matcha in a CCH cup, with the line You had me at matcha"
             fill
             sizes="(max-width: 1024px) 90vw, 40vw"

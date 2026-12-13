@@ -131,7 +131,7 @@ const mix = (a: RGB, b: RGB, t: number): RGB => [0, 1, 2].map((i) => a[i] + (b[i
  * ink-faint and CCH blue (see ACCEPTANCE line 31).
  */
 const KEYS = {
-  dawn: { ground: '#f6ebdd', paper: '#fbf4ea', oat: '#efe0cd', wash: [255, 176, 120, 0.16] },
+  dawn: { ground: '#f6ebdd', paper: '#fbf4ea', oat: '#efe0cd', wash: [255, 196, 128, 0.16] },
   noon: { ground: '#f4efe7', paper: '#fbf8f3', oat: '#ebe5da', wash: [255, 255, 255, 0] },
   gold: { ground: '#f5e8d2', paper: '#fbf3e4', oat: '#efdcbf', wash: [255, 186, 84, 0.2] },
   sleep: { ground: '#e4ded5', paper: '#ece7df', oat: '#dfd8cc', wash: [24, 34, 48, 0.34] },

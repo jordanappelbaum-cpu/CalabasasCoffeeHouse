@@ -6,6 +6,7 @@ import { OpenSign } from '@/components/OpenSign';
 import { HoursTable } from '@/components/HoursTable';
 import { getSettings } from '@/lib/data';
 import { breadcrumb } from '@/lib/schema';
+import { PHOTOS } from '@/lib/photos';
 
 export const revalidate = 300;
 
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   title: 'Visit',
   description:
     'Calabasas Coffee House is at 23500 Park Sorrento, A3, Calabasas, CA 91302. Open 7am to 4pm daily. Call (747) 263-7008.',
+  openGraph: { type: 'website', siteName: 'Calabasas Coffee House', locale: 'en_US', images: [{ url: '/og/og-visit.jpg', width: 1200, height: 630, alt: '23500 Park Sorrento, Calabasas' }] },
+  twitter: { card: 'summary_large_image', images: ['/og/og-visit.jpg'] },
   alternates: { canonical: '/visit' },
 };
 
@@ -38,7 +41,7 @@ export default async function VisitPage() {
             <br />
             {CCH.city}, {CCH.region} {CCH.zip}
           </address>
-          <div className="mt-6 flex flex-wrap gap-3" data-reveal>
+          <div className="btn-row mt-6 flex flex-wrap gap-3" data-reveal>
             <Magnetic>
               <a href={CCH.maps} className="btn-primary" data-cursor="Map">
                 <span data-magnetic-label>Apple Maps</span>
@@ -79,7 +82,8 @@ export default async function VisitPage() {
         <div className="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
           <div className="relative aspect-[10/9] overflow-hidden">
             <Image
-              src="/photos/sign-jean-hat.jpg"
+              src={PHOTOS['sign-jean-hat']}
+              placeholder="blur"
               alt="The CCH jean hat, worn in front of the Calabasas Coffee House sign"
               fill
               priority

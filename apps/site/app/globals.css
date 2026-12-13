@@ -5,6 +5,47 @@
 @source '../../../packages/design/src';
 
 /*
+ * One hue family (round 3): every site colour sits on the brand's two axes,
+ * CCH blue (hue ~208) and cream (hue ~35). Matcha green is reserved for
+ * literal matcha (the "You had me at matcha" easter egg). Sand is the cream
+ * axis taken darker for accents on navy.
+ */
+@theme {
+  --color-cch-sand: #e6d3b3;
+}
+
+/* Every colour and state change eases out, never linear. */
+:root {
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 220ms;
+}
+.btn-light:not(:disabled):hover {
+  background: var(--color-cch-sand);
+}
+
+/* Buttons never wrap their label; groups stack instead (see .btn-row). */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-light {
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .btn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .btn-row > *,
+  .btn-row .btn-primary,
+  .btn-row .btn-secondary,
+  .btn-row .btn-light {
+    width: 100%;
+  }
+}
+
+/*
  * Site-only: ink-faint one step darker so small meta text passes AA on every
  * ground the live cafe light produces, sleep included (ACCEPTANCE line 31).
  * The shop keeps the shared value.
@@ -21,7 +62,7 @@ html[data-cafe-light] {
   --color-oat: var(--cafe-oat);
 }
 html[data-cafe-light] body {
-  transition: background-color 1.2s ease;
+  transition: background-color 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* The hero light: a wash laid over the hero photographs (an overlay, never a
@@ -32,8 +73,15 @@ html[data-cafe-light] body {
   pointer-events: none;
   background: var(--cafe-wash, transparent);
   mix-blend-mode: soft-light;
-  transition: background-color 1.2s ease;
+  transition: background-color 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 html[data-sleep='true'] .cafe-wash {
   mix-blend-mode: multiply;
+}
+
+/* Film grain dither for the ground-to-cup stage (no banding in dark gradients). */
+.film-grain {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }

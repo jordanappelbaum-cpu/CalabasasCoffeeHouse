@@ -12,12 +12,10 @@
   "dependencies": {
     "@cch/design": "*",
     "@cch/shared": "*",
-    "@types/three": "^0.180.0",
     "gsap": "^3.13.0",
     "next": "^15.1.6",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "three": "^0.180.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
