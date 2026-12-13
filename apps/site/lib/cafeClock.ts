@@ -109,13 +109,13 @@ export function cafeMoment(hours: StoreHours, now: Date): CafeMoment {
   return { now, isOpen: s.isOpen, phase, nextOpen, nextOpenLabel, statusLabel: s.label };
 }
 
-/** "9:12:05" until `target`. */
+/** "9h 59m" until `target`; "12m 05s" inside the last hour. */
 export function countdown(target: Date, now: Date): string {
   const t = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
   const h = Math.floor(t / 3600);
   const m = Math.floor((t % 3600) / 60);
   const s = t % 60;
-  return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(s).padStart(2, '0')}s`;
 }
 
 /* ---- Light ------------------------------------------------------------- */

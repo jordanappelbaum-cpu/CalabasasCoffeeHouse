@@ -9,7 +9,7 @@
  *   0.28-0.40  a branch grows out
  *   0.36-0.58  cherries swell green, then ripen to red
  *   0.58-0.70  one cherry comes forward and splits into two beans
- *   0.68-0.86  the beans tumble and roast, pale to dark; more beans join
+ *   0.68-0.86  the two beans tumble and roast, pale to dark
  *   0.80-0.88  the cup rises in
  *   0.84-0.97  the beans break into grounds that fall into the cup
  */
@@ -109,13 +109,14 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
   scene.add(world);
   const SOIL_Y = -0.55;
 
-  const soilMat = new THREE.MeshStandardMaterial({ color: '#3b291c', roughness: 1, transparent: true });
+  // Soil in the brand's ink, so the darkest thing on the page stays on palette.
+  const soilMat = new THREE.MeshStandardMaterial({ color: '#26303a', roughness: 1, transparent: true });
   const soil = new THREE.Mesh(soilGeometry(rand), soilMat);
   soil.position.set(0, SOIL_Y, 0);
   world.add(soil);
 
   const crumbGeo = new THREE.IcosahedronGeometry(0.035, 0);
-  const crumbMat = new THREE.MeshStandardMaterial({ color: '#4a3524', roughness: 1, transparent: true });
+  const crumbMat = new THREE.MeshStandardMaterial({ color: '#3a4652', roughness: 1, transparent: true });
   const CRUMBS = 26;
   const crumbs = new THREE.InstancedMesh(crumbGeo, crumbMat, CRUMBS);
   const crumbSeeds = Array.from({ length: CRUMBS }, () => ({
@@ -190,17 +191,6 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
   const beanB = new THREE.Mesh(beanGeo, beanMat);
   scene.add(beanA, beanB);
 
-  const EXTRA = 14;
-  const extra = new THREE.InstancedMesh(beanGeo, beanMat, EXTRA);
-  const extraSeeds = Array.from({ length: EXTRA }, () => ({
-    x: (rand() - 0.5) * 3.2,
-    z: (rand() - 0.5) * 1.6,
-    delay: rand() * 0.06,
-    spin: new THREE.Vector3(rand() * 6, rand() * 6, rand() * 6),
-    s: 0.75 + rand() * 0.4,
-  }));
-  scene.add(extra);
-
   /* ---- Cup: the CCH mug photo as a textured plane ---- */
   const tex = new THREE.TextureLoader().load(mugUrl, () => render());
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -208,8 +198,11 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
   const mugMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
   const mug = new THREE.Mesh(new THREE.PlaneGeometry(MUG_W, MUG_W * (568 / 616)), mugMat);
   scene.add(mug);
-  // The mouth: the top ellipse of the mug body, left of the handle.
-  const MOUTH = { x: -0.2, y: 0.5, halfW: 0.72 };
+  // The mouth, in the plane's own units: the back rim of the photo's opening
+  // (16 px down a 568 px image, centred 222 px across a 616 px one).
+  const MUG_H = MUG_W * (568 / 616);
+  const MOUTH = { x: -MUG_W / 2 + MUG_W * (222 / 616), y: MUG_H / 2 - MUG_H * (20 / 568), halfW: MUG_W * (170 / 616) };
+  mug.renderOrder = 2;
 
   /* ---- Grounds ---- */
   const N = 700;
@@ -224,8 +217,28 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
   }));
   const gGeo = new THREE.BufferGeometry();
   gGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
-  const gMat = new THREE.PointsMaterial({ color: '#2b1a10', size: 0.045, sizeAttenuation: true, transparent: true });
+  // A soft round sprite so the grounds read as grains, not square pixels.
+  const dot = document.createElement('canvas');
+  dot.width = dot.height = 64;
+  const dctx = dot.getContext('2d')!;
+  const grad = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,0.9)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  dctx.fillStyle = grad;
+  dctx.fillRect(0, 0, 64, 64);
+  const dotTex = new THREE.CanvasTexture(dot);
+  const gMat = new THREE.PointsMaterial({
+    color: '#2b1a10',
+    size: 0.06,
+    map: dotTex,
+    alphaTest: 0.05,
+    sizeAttenuation: true,
+    transparent: true,
+    depthWrite: false,
+  });
   const grounds = new THREE.Points(gGeo, gMat);
+  grounds.renderOrder = 1;
   grounds.frustumCulled = false;
   scene.add(grounds);
 
@@ -249,16 +262,16 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
     // On wide screens the plant sits right of centre, leaving the left for type.
     world.position.x = aspect > 1.2 ? 1.1 : 0;
     world.scale.setScalar(aspect > 1.2 ? 1.3 : 1.15);
-    mugBase = new THREE.Vector3(aspect > 1.2 ? 1.2 : 0, aspect < 0.8 ? -0.5 : -0.75, 0.4);
+    mugBase = new THREE.Vector3(aspect > 1.2 ? 1.2 : 0, aspect < 0.8 ? -0.5 : -0.25, 0.4);
   }
 
   function apply(p: number) {
-    const grow = ease(range(p, 0.05, 0.3));
+    const grow = ease(range(p, 0.03, 0.3));
     stem.geometry.setDrawRange(0, Math.floor(stemIndex * grow / 3) * 3);
     stem.visible = grow > 0.002;
 
     // Soil crumbs push up as the shoot breaks through, then settle.
-    const breakT = range(p, 0.04, 0.14);
+    const breakT = range(p, 0.0, 0.14);
     crumbSeeds.forEach((c, i) => {
       const lift = Math.sin(breakT * Math.PI) * c.up;
       vP.set(c.x, SOIL_Y + 0.02 + lift + Math.max(0, breakT - 0.5) * 0.02, 0.1);
@@ -322,25 +335,13 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
     [beanA, beanB].forEach((b, i) => {
       const sgn = i ? 1 : -1;
       const start = centre.clone().add(new THREE.Vector3(sgn * 0.28 * split, sgn * 0.05 * split, 0));
-      const end = mouth.clone().add(new THREE.Vector3(sgn * 0.18, 0.55, 0.1));
+      const end = mouth.clone().add(new THREE.Vector3(sgn * 0.18, 0.6, 0.1));
       b.position.copy(start).lerp(end, fall);
       b.rotation.set(tumble * (0.7 + i * 0.3), tumble * (i ? -0.9 : 0.8), tumble * 0.4 + (i ? Math.PI : 0));
       const s = split * (1 + 0.5 * (1 - fall)) * crush;
       b.scale.setScalar(s);
       b.visible = s > 0.001;
     });
-
-    extraSeeds.forEach((s, i) => {
-      const t = range(p, 0.72 + s.delay, 0.88 + s.delay * 0.5);
-      const y = THREE.MathUtils.lerp(4.2, mouth.y + 0.5, ease(t));
-      const x = THREE.MathUtils.lerp(s.x, mouth.x + (s.x * 0.12), ease(t));
-      vP.set(x, y, s.z * (1 - t) + 0.1);
-      q.setFromEuler(e.set(s.spin.x * t * 3, s.spin.y * t * 3, s.spin.z * t * 3));
-      vS.setScalar(t > 0 && t < 1 ? s.s * crush : t >= 1 ? s.s * crush : 0);
-      extra.setMatrixAt(i, m4.compose(vP, q, vS));
-    });
-    extra.instanceMatrix.needsUpdate = true;
-    extra.visible = p > 0.72 && crush > 0.001;
 
     // The cup rises in.
     const rise = easeOut(range(p, 0.78, 0.88));
@@ -356,14 +357,15 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
       const src = (g.from ? beanB : beanA).position;
       const sx = src.x + g.ox;
       const sy = src.y + g.oy;
-      const tx = mouth.x + g.drift * MOUTH.halfW;
-      const y = THREE.MathUtils.lerp(sy, mouth.y - 0.05, t * t);
+      const tx = mouth.x + g.drift * MOUTH.halfW * 1.4;
+      const y = THREE.MathUtils.lerp(sy, mouth.y - 0.02, t * t);
       const x = THREE.MathUtils.lerp(sx, tx, ease(t));
       const live = pour > 0 && t > 0 && t < 1;
       if (live) any = true;
       gPos[i * 3] = live ? x : 0;
       gPos[i * 3 + 1] = live ? y : -100;
-      gPos[i * 3 + 2] = live ? 0.45 : 0;
+      // Just behind the mug plane: past the back rim the mug's own body hides them.
+      gPos[i * 3 + 2] = live ? 0.36 : 0;
     });
     gGeo.attributes.position.needsUpdate = true;
     grounds.visible = any;
@@ -411,6 +413,7 @@ export function createGroundScene(canvas: HTMLCanvasElement, mugUrl: string, onF
         (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((x) => x.dispose());
       });
       tex.dispose();
+      dotTex.dispose();
     },
   };
 }

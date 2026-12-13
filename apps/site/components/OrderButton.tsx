@@ -34,7 +34,7 @@ export function OrderButton({
             <span>Back at {moment.nextOpenLabel}</span>
             {!compact && (
               <span className="text-[0.85em] tabular-nums opacity-70" aria-hidden>
-                {countdown(moment.nextOpen!, moment.now)}
+                · {countdown(moment.nextOpen!, moment.now)}
               </span>
             )}
           </>

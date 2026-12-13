@@ -30,7 +30,6 @@ function wantsPosters(): boolean {
   if (nav.connection?.saveData) return true;
   if ((nav.deviceMemory ?? 8) <= 2) return true;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
-  if (coarse && (navigator.hardwareConcurrency ?? 8) <= 4) return true;
   try {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl');
@@ -75,7 +74,13 @@ export function GroundToCup() {
     let trigger: ScrollTrigger | null = null;
     let disposed = false;
     const lines = Array.from(el.querySelectorAll<HTMLElement>('[data-gtc-line]'));
-    if (capture) el.querySelector<HTMLElement>('[data-gtc-kicker]')?.style.setProperty('opacity', '0');
+    if (capture) {
+      // Poster capture: transparent page so the stills carry no ground colour
+      // and sit on whatever light the cafe clock sets.
+      el.querySelector<HTMLElement>('[data-gtc-kicker]')?.style.setProperty('opacity', '0');
+      document.documentElement.style.setProperty('background', 'transparent', 'important');
+      document.body.style.setProperty('background', 'transparent', 'important');
+    }
 
     const paint = (p: number) => {
       if (posters) setFrame(Math.min(POSTERS.length - 1, Math.floor(p * POSTERS.length)));

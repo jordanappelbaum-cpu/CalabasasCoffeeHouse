@@ -23,12 +23,12 @@ void main(){
   // Bend grows with height, plus a slow natural sway.
   float sway = sin(y * 3.2 + uTime * 0.7) * 0.05 * y;
   float x = v.x - 0.5 - (uBend * y * y * 0.55) - sway;
-  float width = mix(0.11, 0.30, y) * (1.0 + uPuff * 0.8);
+  float width = mix(0.11, 0.30, y) * (1.0 + uPuff * 0.55);
   float column = smoothstep(width, 0.0, abs(x));
   float wisp = fbm(vec2(x * 5.0, y * 2.6 - t * 2.2));
   float strands = smoothstep(0.42, 0.78, fbm(vec2(x * 9.0 + wisp, y * 4.0 - t * 3.0)));
   float fade = smoothstep(0.0, 0.12, y) * smoothstep(1.0, 0.45, y);
-  float a = column * strands * fade * (0.55 + uPuff * 0.45);
+  float a = column * strands * fade * (0.42 + uPuff * 0.12);
   gl_FragColor = vec4(uColor * a, a);
 }`;
 
@@ -38,7 +38,7 @@ void main(){
  * never competes with the hero image, pauses off screen, and is not mounted
  * at all under prefers-reduced-motion.
  */
-export function Steam({ className = '', color = [0.27, 0.34, 0.4] }: { className?: string; color?: [number, number, number] }) {
+export function Steam({ className = '', color = [0.42, 0.46, 0.5] }: { className?: string; color?: [number, number, number] }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

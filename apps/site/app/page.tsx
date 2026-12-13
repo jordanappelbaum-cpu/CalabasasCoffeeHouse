@@ -62,7 +62,10 @@ export default async function Home() {
             />
             <div className="cafe-wash" aria-hidden />
           </div>
-          <div className="relative col-span-5 mt-[18%] overflow-hidden sm:col-span-3" data-depth="-0.14">
+          <div className="relative col-span-5 mt-[18%] sm:col-span-3" data-depth="-0.14">
+            {/* Phone: the mug stands on this photo's top edge and moves with it. */}
+            <HeroCup className="sm:hidden" />
+            <div className="absolute inset-0 overflow-hidden">
             <Image
               src="/photos/shop-shelf.jpg"
               alt="CCH mugs and coffee bags on the shelf inside the shop"
@@ -71,8 +74,12 @@ export default async function Home() {
               className="object-cover"
             />
             <div className="cafe-wash" aria-hidden />
+            </div>
           </div>
-          <div className="relative hidden overflow-hidden sm:col-span-4 sm:block" data-depth="0.12">
+          <div className="relative hidden sm:col-span-4 sm:block" data-depth="0.12">
+            {/* Desktop: the mug stands on this photo's top edge and moves with it. */}
+            <HeroCup className="hidden sm:block" />
+            <div className="absolute inset-0 overflow-hidden">
             <Image
               src="/photos/matcha-shirts.jpg"
               alt="Two friends in You Had Me At Matcha shirts"
@@ -81,11 +88,8 @@ export default async function Home() {
               className="object-cover object-[50%_35%]"
             />
             <div className="cafe-wash" aria-hidden />
+            </div>
           </div>
-
-          {/* The cup: their own CCH diner mug, cut from its product photo,
-              standing in front of the band with a live wisp of steam. */}
-          <HeroCup />
         </div>
       </Parallax>
 
