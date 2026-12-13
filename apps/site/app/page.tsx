@@ -55,7 +55,6 @@ export default async function Home() {
           <div className="relative col-span-7 overflow-hidden sm:col-span-5" data-depth="0.06">
             <Image
               src={PHOTOS['friends-matcha']}
-              placeholder="blur"
               alt="Two friends holding an iced matcha and an iced latte from CCH"
               fill
               priority
@@ -70,7 +69,6 @@ export default async function Home() {
             <div className="absolute inset-0 overflow-hidden">
             <Image
               src={PHOTOS['shop-shelf']}
-              placeholder="blur"
               alt="CCH mugs and coffee bags on the shelf inside the shop"
               fill
               sizes="(max-width: 640px) 40vw, 25vw"
@@ -85,7 +83,6 @@ export default async function Home() {
             <div className="absolute inset-0 overflow-hidden">
             <Image
               src={PHOTOS['matcha-shirts']}
-              placeholder="blur"
               alt="Two friends in You Had Me At Matcha shirts"
               fill
               sizes="33vw"

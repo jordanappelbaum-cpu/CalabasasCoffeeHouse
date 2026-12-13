@@ -11,7 +11,6 @@ export function HeroCup({ className = '' }: { className?: string }) {
     <div className={`absolute bottom-full right-[10%] z-10 w-[clamp(84px,11vw,170px)] select-none ${className}`}>
       <Image
         src={PHOTOS['cch-mug']}
-              placeholder="blur"
         alt="The Calabasas Coffee House diner mug"
         width={616}
         height={568}
