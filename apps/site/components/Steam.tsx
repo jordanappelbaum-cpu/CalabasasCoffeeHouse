@@ -152,13 +152,24 @@ export function Steam({ className = '', color = [0.27, 0.34, 0.4] }: { className
       };
     };
 
-    // After the hero has painted: idle callback where available.
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    const handle = w.requestIdleCallback ? w.requestIdleCallback(start, { timeout: 2500 }) : window.setTimeout(start, 1200);
+    // Never during the first load: start on the first interaction, or a few
+    // seconds after load, whichever comes first.
+    let begun = false;
+    const go = () => {
+      if (begun) return;
+      begun = true;
+      events.forEach((ev) => window.removeEventListener(ev, go));
+      clearTimeout(timer);
+      start();
+    };
+    const events = ['pointermove', 'pointerdown', 'scroll', 'keydown'] as const;
+    events.forEach((ev) => window.addEventListener(ev, go, { passive: true, once: true }));
+    const timer = window.setTimeout(go, 4500);
 
     return () => {
       disposed = true;
-      if (!w.requestIdleCallback) clearTimeout(handle);
+      clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, go));
       cleanup();
     };
   }, [color]);

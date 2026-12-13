@@ -57,37 +57,36 @@ function wantsPosters(): boolean {
 export function GroundToCup() {
   const root = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mode, setMode] = useState<'pending' | 'live' | 'posters'>('pending');
   const [steamAt, setSteamAt] = useState<{ x: number; y: number; w: number } | null>(null);
+  const [frame, setFrame] = useState(0);
+  const [stills, setStills] = useState(false);
 
   useEffect(() => {
-    const capture = new URLSearchParams(window.location.search).has('gtc-capture');
-    setMode(!capture && wantsPosters() ? 'posters' : 'live');
-  }, []);
-
-  useEffect(() => {
-    if (mode !== 'live') return;
     const el = root.current;
     const canvas = canvasRef.current;
     if (!el || !canvas) return;
+    // Reduced motion never pins: CSS shows the still grid instead (no JS, no shift).
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
+    const capture = new URLSearchParams(window.location.search).has('gtc-capture');
+    const posters = !capture && wantsPosters();
     let scene: GroundScene | null = null;
     let trigger: ScrollTrigger | null = null;
     let disposed = false;
     const lines = Array.from(el.querySelectorAll<HTMLElement>('[data-gtc-line]'));
-    const capture = new URLSearchParams(window.location.search).has('gtc-capture');
     if (capture) el.querySelector<HTMLElement>('[data-gtc-kicker]')?.style.setProperty('opacity', '0');
 
     const paint = (p: number) => {
-      scene?.setProgress(p);
+      if (posters) setFrame(Math.min(POSTERS.length - 1, Math.floor(p * POSTERS.length)));
+      else scene?.setProgress(p);
       lines.forEach((l, i) => {
         const { from, to } = LINES[i];
         const a = Math.min(1, Math.max(0, Math.min((p - from) / 0.04, (to - p) / 0.04)));
         l.style.opacity = String(capture ? 0 : a);
         l.style.transform = `translate3d(0, ${(1 - a) * 14}px, 0)`;
       });
-      const mouth = p > 0.92 ? scene?.cupMouth() ?? null : null;
+      const mouth = !posters && p > 0.92 ? scene?.cupMouth() ?? null : null;
       setSteamAt((prev) => {
         if (!mouth) return prev ? null : prev;
         if (prev && Math.abs(prev.x - mouth.x) < 2 && Math.abs(prev.y - mouth.y) < 2) return prev;
@@ -96,9 +95,12 @@ export function GroundToCup() {
     };
 
     const boot = async () => {
-      const { createGroundScene } = await import('./groundScene');
-      if (disposed) return;
-      scene = createGroundScene(canvas, '/photos/cch-mug.png');
+      if (posters) setStills(true);
+      else {
+        const { createGroundScene } = await import('./groundScene');
+        if (disposed) return;
+        scene = createGroundScene(canvas, '/photos/cch-mug.png');
+      }
       trigger = ScrollTrigger.create({
         trigger: el,
         start: 'top top',
@@ -130,11 +132,12 @@ export function GroundToCup() {
       trigger?.kill();
       scene?.dispose();
     };
-  }, [mode]);
+  }, []);
 
-  if (mode === 'posters') {
-    return (
-      <section aria-label="From the ground to the cup" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+  return (
+    <section ref={root} aria-label="From the ground to the cup" className="relative h-[420vh] motion-reduce:h-auto">
+      {/* Reduced motion: the five stills, laid out, no pinning. */}
+      <div className="mx-auto hidden max-w-7xl px-5 py-24 sm:px-8 motion-reduce:block">
         <p className="kicker">The coffee</p>
         <ol className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
           {POSTERS.map((p, i) => (
@@ -148,14 +151,27 @@ export function GroundToCup() {
             <li key={l.text} className="border-t border-line pt-3">{l.text}</li>
           ))}
         </ul>
-      </section>
-    );
-  }
+      </div>
 
-  return (
-    <section ref={root} aria-label="From the ground to the cup" className="relative h-[420vh]">
-      <div className="sticky top-[4.3rem] h-[calc(100svh-4.3rem)] overflow-hidden">
+      <div className="sticky top-[4.3rem] h-[calc(100svh-4.3rem)] overflow-hidden motion-reduce:hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
+        {stills && (
+          // Low-power devices: the same scene as stills, stepped by the same scroll.
+          <div className="absolute inset-0 flex items-end justify-center lg:justify-end lg:pr-[8%]">
+            <div className="relative h-full w-full max-w-[min(100%,75svh)]">
+              {POSTERS.map((p, i) => (
+                <Image
+                  key={p.src}
+                  src={p.src}
+                  alt={i === frame ? p.alt : ''}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={`object-contain object-bottom transition-opacity duration-500 ${i === frame ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="pointer-events-none relative mx-auto flex h-full max-w-7xl flex-col justify-start px-5 pt-10 sm:px-8 lg:justify-center lg:pt-0">
           <p className="kicker" data-gtc-kicker>The coffee</p>
           <div className="relative mt-5 h-[9rem] max-w-[24rem] sm:h-[10rem] lg:max-w-[30rem]">
@@ -185,7 +201,6 @@ export function GroundToCup() {
           </div>
         )}
       </div>
-      {mode === 'pending' && <div className="sr-only">Loading the coffee scene</div>}
     </section>
   );
 }
