@@ -26,7 +26,6 @@ export default function StoryPage() {
           <div className="absolute inset-x-5 inset-y-[-10%] sm:inset-x-8" data-depth="0.12">
             <Image
               src={PHOTOS['community-park']}
-              placeholder="blur"
               alt="Friends on the grass with CCH drinks"
               fill
               priority
@@ -65,8 +64,7 @@ export default function StoryPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[3/2] overflow-hidden" data-reveal>
-              <Image src={PHOTOS['bags-leather']}
-              placeholder="blur" alt="CCH coffee bags: Paseo, Mulholland, Topanga and Hidden Hills" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+              <Image src={PHOTOS['bags-leather']} alt="CCH coffee bags: Paseo, Mulholland, Topanga and Hidden Hills" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
             </div>
             <h2 className="mt-10 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-none tracking-[-0.02em]" data-reveal>
               The coffee
@@ -82,8 +80,7 @@ export default function StoryPage() {
           </Reveal>
           <Reveal className="lg:pt-32">
             <div className="relative aspect-[4/5] overflow-hidden" data-reveal>
-              <Image src={PHOTOS['iced-matcha']}
-              placeholder="blur" alt="An iced matcha in a CCH cup" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+              <Image src={PHOTOS['iced-matcha']} alt="An iced matcha in a CCH cup" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
             </div>
             <h2 className="mt-10 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-none tracking-[-0.02em]" data-reveal>
               The matcha
@@ -99,8 +96,7 @@ export default function StoryPage() {
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-32">
         <div className="relative aspect-square overflow-hidden">
-          <Image src={PHOTOS['merch-hoodie']}
-              placeholder="blur" alt="A CCH hoodie and beanie with an iced coffee" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          <Image src={PHOTOS['merch-hoodie']} alt="A CCH hoodie and beanie with an iced coffee" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
         </div>
         <Reveal>
           <p className="kicker" data-reveal>Wear the neighbourhood</p>

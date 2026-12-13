@@ -149,7 +149,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
                 key={i}
                 className={`relative shrink-0 overflow-hidden bg-cch-blue-dark ${i % 2 ? 'h-[30vh] w-[22vh] self-end' : 'h-[36vh] w-[28vh]'}`}
               >
-                <Image src={p.src} alt={p.alt} fill sizes="30vh" placeholder="blur" className="object-cover" />
+                <Image src={p.src} alt={p.alt} fill sizes="30vh" className="object-cover" />
               </div>
             ))}
           </div>

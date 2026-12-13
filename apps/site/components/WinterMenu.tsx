@@ -47,7 +47,6 @@ export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; wi
         <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden lg:max-w-none">
           <Image
             src={PHOTOS['iced-matcha']}
-              placeholder="blur"
             alt="An iced matcha in a CCH cup, with the line You had me at matcha"
             fill
             sizes="(max-width: 1024px) 90vw, 40vw"

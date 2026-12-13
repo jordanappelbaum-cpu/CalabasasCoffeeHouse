@@ -58,6 +58,7 @@ export default async function Home() {
               alt="Two friends holding an iced matcha and an iced latte from CCH"
               fill
               priority
+              fetchPriority="high"
               sizes="(max-width: 640px) 60vw, 42vw"
               className="object-cover object-[50%_30%]"
             />
@@ -123,7 +124,6 @@ export default async function Home() {
             <div className="absolute inset-[-8%_0]" data-depth="0.1">
               <Image
                 src={PHOTOS['community-park']}
-              placeholder="blur"
                 alt="Friends on the grass with CCH drinks"
                 fill
                 sizes="(max-width: 1024px) 100vw, 52vw"
@@ -157,7 +157,6 @@ export default async function Home() {
               <div className="relative mt-10 aspect-[3/2] overflow-hidden">
                 <Image
                   src={PHOTOS['bags-leather']}
-              placeholder="blur"
                   alt="Four CCH coffee bags held up against a leather seat"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -212,7 +211,6 @@ export default async function Home() {
         <div className="relative aspect-[10/9] overflow-hidden">
           <Image
             src={PHOTOS['sign-jean-hat']}
-              placeholder="blur"
             alt="The CCH jean hat, worn in front of the Calabasas Coffee House sign"
             fill
             sizes="(max-width: 1024px) 100vw, 52vw"

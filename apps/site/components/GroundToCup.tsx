@@ -140,6 +140,7 @@ export function GroundToCup() {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
+        el.dataset.filmLive = '';
         size();
         load();
         trigger = ScrollTrigger.create({

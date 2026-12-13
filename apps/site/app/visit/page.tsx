@@ -83,7 +83,6 @@ export default async function VisitPage() {
           <div className="relative aspect-[10/9] overflow-hidden">
             <Image
               src={PHOTOS['sign-jean-hat']}
-              placeholder="blur"
               alt="The CCH jean hat, worn in front of the Calabasas Coffee House sign"
               fill
               priority

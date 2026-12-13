@@ -1,32 +1,22 @@
-/** Static imports of their photos, so next/image knows each size and can blur them up. */
-import bagsLeather from '@/public/photos/bags-leather.jpg';
-import blueHoodie from '@/public/photos/blue-hoodie.jpg';
-import cchMug from '@/public/photos/cch-mug.png';
-import communityPark from '@/public/photos/community-park.jpg';
-import friendsMatcha from '@/public/photos/friends-matcha.jpg';
-import goodThingsHoodie from '@/public/photos/good-things-hoodie.jpg';
-import icedMatcha from '@/public/photos/iced-matcha.jpg';
-import matchaShirts from '@/public/photos/matcha-shirts.jpg';
-import merchHoodie from '@/public/photos/merch-hoodie.jpg';
-import navyHat from '@/public/photos/navy-hat.jpg';
-import shopShelf from '@/public/photos/shop-shelf.jpg';
-import signJeanHat from '@/public/photos/sign-jean-hat.jpg';
-import tote from '@/public/photos/tote.jpg';
-import truckerHat from '@/public/photos/trucker-hat.jpg';
-
+/**
+ * Their photos, by name. Plain public paths: next/image sizes them through
+ * `fill` + `sizes` (or explicit width/height), and every slot reserves its
+ * box in CSS, so nothing shifts while they load. A static import with a blur
+ * placeholder was tried in round 3 and cost about 300 ms of mobile LCP.
+ */
 export const PHOTOS = {
-  'bags-leather': bagsLeather,
-  'blue-hoodie': blueHoodie,
-  'cch-mug': cchMug,
-  'community-park': communityPark,
-  'friends-matcha': friendsMatcha,
-  'good-things-hoodie': goodThingsHoodie,
-  'iced-matcha': icedMatcha,
-  'matcha-shirts': matchaShirts,
-  'merch-hoodie': merchHoodie,
-  'navy-hat': navyHat,
-  'shop-shelf': shopShelf,
-  'sign-jean-hat': signJeanHat,
-  'tote': tote,
-  'trucker-hat': truckerHat,
+  'bags-leather': '/photos/bags-leather.jpg',
+  'blue-hoodie': '/photos/blue-hoodie.jpg',
+  'cch-mug': '/photos/cch-mug.png',
+  'community-park': '/photos/community-park.jpg',
+  'friends-matcha': '/photos/friends-matcha.jpg',
+  'good-things-hoodie': '/photos/good-things-hoodie.jpg',
+  'iced-matcha': '/photos/iced-matcha.jpg',
+  'matcha-shirts': '/photos/matcha-shirts.jpg',
+  'merch-hoodie': '/photos/merch-hoodie.jpg',
+  'navy-hat': '/photos/navy-hat.jpg',
+  'shop-shelf': '/photos/shop-shelf.jpg',
+  'sign-jean-hat': '/photos/sign-jean-hat.jpg',
+  'tote': '/photos/tote.jpg',
+  'trucker-hat': '/photos/trucker-hat.jpg',
 } as const;

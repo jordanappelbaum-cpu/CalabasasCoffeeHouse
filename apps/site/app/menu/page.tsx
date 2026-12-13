@@ -74,8 +74,7 @@ export default async function MenuPage() {
               Good Things Brewing
             </h2>
             <div className="relative mt-8 aspect-[4/5] overflow-hidden">
-              <Image src={PHOTOS['shop-shelf']}
-              placeholder="blur" alt="CCH coffee bags and mugs on the shop shelf" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+              <Image src={PHOTOS['shop-shelf']} alt="CCH coffee bags and mugs on the shop shelf" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </div>
           </div>
           <Reveal as="ol" className="border-t border-cch-night/80">
