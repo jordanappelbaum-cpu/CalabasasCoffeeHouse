@@ -5,6 +5,7 @@ import { OrderButton } from '@/components/OrderButton';
 import { formatPrice } from '@cch/shared';
 import { PageHead, JsonLd } from '@/components/PageHead';
 import { WinterMenu } from '@/components/WinterMenu';
+import { FullMenu } from '@/components/FullMenu';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { COFFEE_FACTS, MATCHA_FACTS } from '@/lib/menu';
 import { breadcrumb } from '@/lib/schema';
@@ -14,7 +15,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Menu',
   description:
-    'Specialty coffee, ceremonial matcha and the winter menu at Calabasas Coffee House. See today’s full menu and prices, and order ahead online.',
+    'The full Calabasas Coffee House menu: coffee drinks, ceremonial matcha, on tap, bites, seasonal drinks and catering, with prices. Order ahead online.',
   alternates: { canonical: '/menu' },
 };
 
@@ -26,12 +27,13 @@ export default async function MenuPage() {
     <>
       <JsonLd data={breadcrumb('Menu', '/menu')} />
       <PageHead kicker="Menu" title="Specialty coffee & ceremonial matcha">
-        <p>Today&apos;s full menu and prices live in our online ordering.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <OrderButton href={order} label="See the full menu & order" />
+          <OrderButton href={order} />
           <a href={CCH.tel} className="btn-secondary" data-cursor="Call">Call {settings.phone}</a>
         </div>
       </PageHead>
+
+      <FullMenu orderUrl={order} />
 
       <WinterMenu orderUrl={order} withLink={false} />
 
@@ -60,15 +62,6 @@ export default async function MenuPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="slot min-h-44">
-          <strong>Slot: the everyday cafe menu with prices</strong>
-          <span>
-            Needs the current menu from Toast (a menu export or a photo of the board). Until then every price
-            and item lives behind the Order button, which is the source of truth.
-          </span>
-        </div>
-      </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start">
