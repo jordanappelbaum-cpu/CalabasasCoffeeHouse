@@ -37,9 +37,15 @@ export function HeroFilm() {
       const y = narrow ? (c.height - h) * 0.8 : (c.height - h) / 2;
       ctx.drawImage(v, (c.width - w) / 2, y, w, h);
     };
+    let flared = false;
     const loop = () => {
       if (stop) return;
       paint();
+      // The beans reach the lens about half a second in: flare the light then.
+      if (!flared && v.currentTime > 0.42) {
+        flared = true;
+        document.getElementById('intro')?.setAttribute('data-flare', '');
+      }
       const vf = v as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
       if (vf.requestVideoFrameCallback) vf.requestVideoFrameCallback(loop);
       else if (!v.ended) requestAnimationFrame(loop);

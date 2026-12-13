@@ -76,6 +76,8 @@ export function GroundToCup() {
       filmEnd: FILM_END,
       onFirstFrame: () => setReady(true),
       onLive: loadFg,
+      // The two-handed pass at the machine (frames ~255-280) gets twice the scroll.
+      weight: (i) => (i >= 254 && i <= 280 ? 2 : 1),
       onProgress: (p) => {
         let any = 0;
         lines.forEach((l, k) => {

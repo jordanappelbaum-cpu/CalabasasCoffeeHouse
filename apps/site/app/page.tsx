@@ -54,25 +54,23 @@ export default async function Home() {
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cch-night to-transparent sm:hidden" />
           </div>
           </div>
-          {/* Morning light sweeps across the counter once the name lands. */}
-          <div aria-hidden className="hero-sweep pointer-events-none absolute inset-0" />
+          {/* As the beans burst at the lens, morning sun flares across the
+              shot and a band of light sweeps the counter. */}
+          <div aria-hidden className="hero-flare pointer-events-none absolute inset-0" />
+          <div aria-hidden className="hero-sweep pointer-events-none absolute inset-y-0 left-0" />
           {/* Real bean cut-outs flying past the lens. */}
           <div aria-hidden className="depth-fg pointer-events-none absolute inset-0">
             {[
-              ['bean-motionblur-a', '-46vw', '-34vh', 3.4, '-20deg', '40deg', '0.15s'],
-              ['bean-three-quarter', '44vw', '-30vh', 2.6, '10deg', '120deg', '0.3s'],
-              ['bean-profile', '-40vw', '38vh', 3.0, '30deg', '-60deg', '0.45s'],
-              ['bean-motionblur-b', '48vw', '30vh', 3.8, '150deg', '200deg', '0.6s'],
-              ['bean-airborne', '-8vw', '-52vh', 2.2, '0deg', '90deg', '0.8s'],
-              // Through the carry and the pour: far beans drift, near ones rush the lens.
-              ['bean-crease-flat', '-38vw', '-44vh', 1.6, '-30deg', '20deg', '1.6s', '2.6s'],
-              ['bean-motionblur-a', '50vw', '-10vh', 4.2, '10deg', '30deg', '2.3s', '1.2s'],
-              ['grounds-spray-a', '-50vw', '20vh', 3.0, '0deg', '12deg', '2.9s', '1.6s'],
-              ['bean-back', '30vw', '-48vh', 1.5, '60deg', '140deg', '3.4s', '2.8s'],
-              ['bean-motionblur-b', '-52vw', '40vh', 4.4, '170deg', '210deg', '4.1s', '1.2s'],
-              ['grounds-spray-b', '46vw', '36vh', 2.8, '0deg', '-10deg', '4.7s', '1.6s'],
-              ['bean-three-quarter', '-30vw', '-46vh', 1.7, '0deg', '-80deg', '5.3s', '2.6s'],
-            ].map(([src, dx, dy, s1, r0, r1, t, dur]) => (
+              ['bean-motionblur-a', '-46vw', '-34vh', 4.6, '-20deg', '40deg', '0.5s', '1.2s', '50%'],
+              ['bean-three-quarter', '44vw', '-30vh', 3.8, '10deg', '120deg', '0.6s', '1.3s', '50%'],
+              ['bean-profile', '-40vw', '38vh', 4.2, '30deg', '-60deg', '0.7s', '1.3s', '50%'],
+              ['bean-motionblur-b', '48vw', '30vh', 5.0, '150deg', '200deg', '0.8s', '1.2s', '50%'],
+              ['bean-airborne', '-8vw', '-52vh', 3.2, '0deg', '90deg', '0.95s', '1.4s', '50%'],
+              // Later, only near-lens beans, and only along the frame edges,
+              // never across the grinder, the spouts or the pour.
+              ['bean-motionblur-a', '22vw', '-40vh', 5.2, '10deg', '30deg', '2.6s', '1.1s', '84%'],
+              ['bean-motionblur-b', '-24vw', '36vh', 5.4, '170deg', '210deg', '4.3s', '1.1s', '14%'],
+            ].map(([src, dx, dy, s1, r0, r1, t, dur, x0]) => (
               <img
                 key={`${src}-${t}`}
                 src={`/intro/fg/${src}.webp`}
@@ -82,7 +80,7 @@ export default async function Home() {
                 fetchPriority="low"
                 decoding="async"
                 className="intro-bean"
-                style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t, ['--dur' as string]: dur ?? '1.5s' }}
+                style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t, ['--dur' as string]: dur ?? '1.5s', left: x0 as string }}
               />
             ))}
           </div>
@@ -90,7 +88,7 @@ export default async function Home() {
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,41,51,0.86)_0%,rgba(31,41,51,0.5)_36%,rgba(31,41,51,0)_52%)] sm:bg-[linear-gradient(to_right,rgba(31,41,51,0.82)_0%,rgba(31,41,51,0.4)_45%,rgba(31,41,51,0)_70%)]" />
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-14 sm:pt-10">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 [text-shadow:0_1px_12px_rgba(31,41,51,0.9)]">
               <OpenSign hours={settings.store_hours} tone="dark" />
               <a href={CCH.maps} className="text-[1rem] text-paper/85 hover:text-paper" data-cursor="Map">
                 {CCH.street}, {CCH.city}

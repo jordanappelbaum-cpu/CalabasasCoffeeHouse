@@ -26,8 +26,22 @@ export function frameScrub(opts: {
   /** Called once when the section first comes near (frames start loading). */
   onLive?: () => void;
   cover?: boolean;
+  /** Relative scroll weight per frame (default 1): busy frames get more scroll. */
+  weight?: (i: number) => number;
 }) {
-  const { el, canvas, set, filmEnd = 1, onProgress, onFirstFrame, onLive, cover = true } = opts;
+  const { el, canvas, set, filmEnd = 1, onProgress, onFirstFrame, onLive, cover = true, weight } = opts;
+  // Cumulative scroll share per frame, so a weighted frame holds longer.
+  const cum: number[] = [];
+  {
+    let t = 0;
+    for (let i = 0; i < set.count; i++) { t += weight ? weight(i) : 1; cum.push(t); }
+    for (let i = 0; i < set.count; i++) cum[i] /= t;
+  }
+  const frameAt = (fp: number) => {
+    let lo = 0, hi = set.count - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < fp) lo = m + 1; else hi = m; }
+    return lo;
+  };
   gsap.registerPlugin(ScrollTrigger);
   const frames: (HTMLImageElement | null)[] = new Array(set.count).fill(null);
   const ctx = canvas.getContext('2d')!;
@@ -54,7 +68,7 @@ export function frameScrub(opts: {
   };
   const draw = () => {
     const fp = Math.min(1, progress / filmEnd);
-    const want = Math.min(set.count - 1, Math.round(fp * (set.count - 1)));
+    const want = weight ? frameAt(fp) : Math.min(set.count - 1, Math.round(fp * (set.count - 1)));
     const i = nearest(want);
     if (i < 0 || i === drawn) return;
     const img = frames[i]!;
