@@ -54,10 +54,6 @@ export default async function Home() {
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cch-night to-transparent sm:hidden" />
           </div>
           </div>
-          {/* As the beans burst at the lens, morning sun flares across the
-              shot and a band of light sweeps the counter. */}
-          <div aria-hidden className="hero-flare pointer-events-none absolute inset-0" />
-          <div aria-hidden className="hero-sweep pointer-events-none absolute inset-y-0 left-0" />
           {/* Real bean cut-outs flying past the lens. */}
           <div aria-hidden className="depth-fg pointer-events-none absolute inset-0">
             {[
@@ -66,10 +62,6 @@ export default async function Home() {
               ['bean-profile', '-40vw', '38vh', 4.2, '30deg', '-60deg', '0.7s', '1.3s', '50%'],
               ['bean-motionblur-b', '48vw', '30vh', 5.0, '150deg', '200deg', '0.8s', '1.2s', '50%'],
               ['bean-airborne', '-8vw', '-52vh', 3.2, '0deg', '90deg', '0.95s', '1.4s', '50%'],
-              // Later, only near-lens beans, and only along the frame edges,
-              // never across the grinder, the spouts or the pour.
-              ['bean-motionblur-a', '22vw', '-40vh', 5.2, '10deg', '30deg', '2.6s', '1.1s', '84%'],
-              ['bean-motionblur-b', '-24vw', '36vh', 5.4, '170deg', '210deg', '4.3s', '1.1s', '14%'],
             ].map(([src, dx, dy, s1, r0, r1, t, dur, x0]) => (
               <img
                 key={`${src}-${t}`}
