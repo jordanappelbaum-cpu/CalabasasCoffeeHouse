@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal } from '@cch/design';
 import { OrderButton } from './OrderButton';
+import { KineticType } from './KineticType';
 import { WINTER_MENU } from '@/lib/menu';
 import { PHOTOS } from '@/lib/photos';
 
@@ -16,12 +17,12 @@ export function WinterMenu({ orderUrl, withLink = true }: { orderUrl: string; wi
           </p>
           <ul className="mt-8 border-t border-paper/25">
             {WINTER_MENU.drinks.map((d) => (
-              <li
-                key={d}
-                data-reveal
-                className="border-b border-paper/25 py-4 font-display text-[clamp(2.1rem,5vw,4.2rem)] leading-[1] tracking-[-0.02em]"
-              >
-                {d}
+              <li key={d} className="border-b border-paper/25 py-4">
+                <KineticType
+                  as="span"
+                  text={d}
+                  className="block font-display text-[clamp(2.1rem,5vw,4.2rem)] leading-[1] tracking-[-0.02em]"
+                />
               </li>
             ))}
           </ul>

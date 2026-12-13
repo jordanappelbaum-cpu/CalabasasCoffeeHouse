@@ -6,8 +6,10 @@ import { OpenSign } from '@/components/OpenSign';
 import { HoursScrub } from '@/components/HoursScrub';
 import { WinterMenu } from '@/components/WinterMenu';
 import { OrderButton } from '@/components/OrderButton';
-import { HeroCup } from '@/components/HeroCup';
 import { LazyGroundToCup } from '@/components/LazyGroundToCup';
+import { KineticType } from '@/components/KineticType';
+import { HeroFilm } from '@/components/HeroFilm';
+import { LazyInsideCCH } from '@/components/LazyInsideCCH';
 import { getBrewing, getSettings, splitTitle } from '@/lib/data';
 import { SITE_URL } from '@/lib/schema';
 import { PHOTOS } from '@/lib/photos';
@@ -25,27 +27,82 @@ export default async function Home() {
       {/* 1. Hero: the thing, the city, whether it is open, and the two taps
              a phone visitor came for (order, directions). */}
       <Parallax className="relative overflow-hidden">
-        <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-            <OpenSign hours={settings.store_hours} />
-            <a href={CCH.maps} className="text-[1rem] text-ink-soft hover:text-cch-night" data-cursor="Map">
-              {CCH.street}, {CCH.city}
-            </a>
+        <section className="relative h-[calc(100svh-4.3rem)] min-h-[600px] overflow-hidden bg-cch-night text-paper">
+          {/* First paint is already the shot: the film's first frame. */}
+          <div className="absolute inset-x-0 top-0 bottom-[12.5rem] sm:bottom-0">
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/intro/poster-m.webp" />
+            <img
+              src="/intro/poster-d.webp"
+              alt="Roasted coffee beans in the grinder hopper at Calabasas Coffee House"
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_80%] sm:object-center"
+            />
+          </picture>
+          <HeroFilm />
+          {/* Phone: the film fades into the night band that carries the buttons. */}
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cch-night to-transparent sm:hidden" />
           </div>
+          {/* Real bean cut-outs flying past the lens. */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            {[
+              ['bean-motionblur-a', '-46vw', '-34vh', 3.4, '-20deg', '40deg', '0.15s'],
+              ['bean-three-quarter', '44vw', '-30vh', 2.6, '10deg', '120deg', '0.3s'],
+              ['bean-profile', '-40vw', '38vh', 3.0, '30deg', '-60deg', '0.45s'],
+              ['bean-motionblur-b', '48vw', '30vh', 3.8, '150deg', '200deg', '0.6s'],
+              ['bean-airborne', '-8vw', '-52vh', 2.2, '0deg', '90deg', '0.8s'],
+            ].map(([src, dx, dy, s1, r0, r1, t]) => (
+              <img
+                key={src as string}
+                src={`/film/fg/${src}.webp`}
+                alt=""
+                width={420}
+                height={420}
+                className="intro-bean"
+                style={{ ['--dx' as string]: dx, ['--dy' as string]: dy, ['--s1' as string]: s1, ['--r0' as string]: r0, ['--r1' as string]: r1, ['--t' as string]: t }}
+              />
+            ))}
+          </div>
+          {/* Scrim so the white type always carries its own contrast. */}
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,41,51,0.8)_0%,rgba(31,41,51,0.25)_32%,rgba(31,41,51,0)_50%)] sm:bg-[linear-gradient(to_right,rgba(31,41,51,0.82)_0%,rgba(31,41,51,0.4)_45%,rgba(31,41,51,0)_70%)]" />
 
-          <h1 className="mt-8 font-display text-[clamp(2.7rem,5.8vw,5.4rem)] leading-[0.95] tracking-[-0.03em] text-cch-night sm:mt-10">
-            Specialty coffee &amp; ceremonial <br className="hidden lg:block" />
-            matcha in Calabasas
-          </h1>
-
-          <div className="btn-row mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
-            <OrderButton href={order} className="btn-primary min-h-13 px-7 text-[1.02rem]" />
-            <a href={CCH.maps} className="btn-secondary min-h-13" data-cursor="Map">
-              Directions
-            </a>
-            <a href={CCH.tel} className="ml-1 px-2 py-2 text-[1.02rem] text-ink underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-cch-night" data-cursor="Call">
-              {settings.phone}
-            </a>
+          <div className="relative mx-auto flex h-full max-w-7xl flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-14 sm:pt-10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <OpenSign hours={settings.store_hours} tone="dark" />
+              <a href={CCH.maps} className="text-[1rem] text-paper/85 hover:text-paper" data-cursor="Map">
+                {CCH.street}, {CCH.city}
+              </a>
+            </div>
+            <div aria-hidden className="hidden sm:block sm:flex-1" />
+            <KineticType
+                as="p"
+                hero
+                delay={250}
+                text="Calabasas Coffee House"
+                className="mt-6 max-w-[9ch] font-display text-[clamp(3.3rem,8.6vw,8rem)] leading-[0.9] tracking-[-0.02em] sm:mt-0"
+              />
+            <div aria-hidden className="flex-1 sm:hidden" />
+            <div>
+              <KineticType
+                as="h1"
+                hero
+                delay={900}
+                text="Specialty coffee & ceremonial matcha in Calabasas"
+                className="mt-5 max-w-[24ch] font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-[1.08]"
+              />
+              <div className="intro-up btn-row mt-7 flex flex-wrap items-center gap-3" style={{ ['--t' as string]: '1.5s' }}>
+                <OrderButton href={order} className="btn-light min-h-13 px-7 text-[1.02rem]" />
+                <a href={CCH.maps} className="btn-outline-light min-h-13" data-cursor="Map">
+                  Directions
+                </a>
+                <a href={CCH.tel} className="ml-1 px-2 py-2 text-[1.02rem] text-paper underline decoration-paper/40 decoration-2 underline-offset-[6px] hover:decoration-paper" data-cursor="Call">
+                  {settings.phone}
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -57,8 +114,6 @@ export default async function Home() {
               src={PHOTOS['friends-matcha']}
               alt="Two friends holding an iced matcha and an iced latte from CCH"
               fill
-              priority
-              fetchPriority="high"
               sizes="(max-width: 640px) 60vw, 42vw"
               className="object-cover object-[50%_30%]"
             />
@@ -66,7 +121,6 @@ export default async function Home() {
           </div>
           <div className="relative col-span-5 mt-[18%] sm:col-span-3" data-depth="-0.14">
             {/* Phone: the mug stands on this photo's top edge and moves with it. */}
-            <HeroCup className="sm:hidden" />
             <div className="absolute inset-0 overflow-hidden">
             <Image
               src={PHOTOS['shop-shelf']}
@@ -80,7 +134,6 @@ export default async function Home() {
           </div>
           <div className="relative hidden sm:col-span-4 sm:block" data-depth="0.12">
             {/* Desktop: the mug stands on this photo's top edge and moves with it. */}
-            <HeroCup className="hidden sm:block" />
             <div className="absolute inset-0 overflow-hidden">
             <Image
               src={PHOTOS['matcha-shirts']}
@@ -105,9 +158,10 @@ export default async function Home() {
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-32">
           <Reveal className="order-2 lg:order-1">
             <p className="kicker" data-reveal>Calabasas, est. 2023</p>
-            <h2 className="mt-5 font-display text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.95] tracking-[-0.02em] text-cch-night" data-reveal>
-              Built on community, fueled by coffee.
-            </h2>
+            <KineticType
+              text="Built on community, fueled by coffee."
+              className="kt-ink mt-5 font-display text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.95] tracking-[-0.02em]"
+            />
             <blockquote className="mt-10 border-l-0 border-t border-line pt-6" data-reveal>
               <p className="font-display text-[1.7rem] leading-snug text-cch-blue">
                 &ldquo;Community will always be the heart of CCH.&rdquo;
@@ -141,15 +195,19 @@ export default async function Home() {
              CCH mug, handing off to the coffee they sell. */}
       <LazyGroundToCup />
 
+      {/* 6. Inside CCH: walk the real room, then how ordering works. */}
+      <LazyInsideCCH orderUrl={order} />
+
       {/* 5. Take it home: live from the shop catalog. */}
       <section className="bg-oat/70 py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <div>
               <p className="kicker">Good Things Brewing</p>
-              <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em] text-cch-night">
-                The cafe, at home
-              </h2>
+              <KineticType
+                text="The cafe, at home"
+                className="kt-ink mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em]"
+              />
               <p className="mt-6 max-w-md text-[1.12rem] leading-relaxed text-ink-soft">
                 Our coffee and matcha, bagged for your kitchen. Roasted and blended to our
                 specification by people who do it better than we could.
@@ -219,9 +277,10 @@ export default async function Home() {
         </div>
         <Reveal>
           <p className="kicker" data-reveal>Visit</p>
-          <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em] text-cch-night" data-reveal>
-            {CCH.street}
-          </h2>
+          <KineticType
+            text={CCH.street}
+            className="kt-ink mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em]"
+          />
           <p className="mt-3 text-[1.2rem] text-ink-soft" data-reveal>
             {CCH.city}, {CCH.region} {CCH.zip}
           </p>

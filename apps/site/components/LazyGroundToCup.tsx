@@ -13,8 +13,8 @@ const GroundToCup = dynamic(() => import('./GroundToCup').then((m) => m.GroundTo
   ssr: false,
   loading: () => (
     <section
-      aria-label="From the ground to the cup"
-      className="relative h-[420vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent"
+      aria-label="From the grinder to the cup"
+      className="relative h-[440vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent"
     >
       <FilmStills />
     </section>

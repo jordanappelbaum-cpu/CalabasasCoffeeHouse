@@ -1,3 +1,4 @@
+import { KineticType } from './KineticType';
 import Link from 'next/link';
 import { CCH } from '@cch/design';
 import type { StoreHours } from '@cch/shared';
@@ -15,9 +16,11 @@ export function Footer({
   return (
     <footer className="bg-cch-night text-paper">
       <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-        <p className="font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]">
-          Calabasas Coffee House
-        </p>
+        <KineticType
+          as="p"
+          text="Calabasas Coffee House"
+          className="font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]"
+        />
 
         <div className="mt-12 grid gap-10 border-t border-paper/15 pt-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>

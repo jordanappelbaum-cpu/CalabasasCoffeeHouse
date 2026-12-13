@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { getSettings } from '@/lib/data';
 import { cafeGraph, SITE_URL } from '@/lib/schema';
 import { CafeClock } from '@/components/CafeClock';
+import { KineticObserver } from '@/components/KineticObserver';
 
 const gloock = Gloock({ subsets: ['latin'], weight: '400', variable: '--font-gloock', display: 'optional' });
 const newsreader = Newsreader({
@@ -41,6 +42,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${gloock.variable} ${newsreader.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {/* Before first paint: lets below-fold falling letters start lifted. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('kt-js')" }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-cch-night focus:px-4 focus:py-2 focus:text-paper"
@@ -58,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             giftCardsUrl={settings.gift_cards_url}
           />
         </CafeClock>
+        <KineticObserver />
         <ContextCursor />
         <MatchaEgg href={`${CCH.shop}/products/cch-matcha-tins`} />
         <script

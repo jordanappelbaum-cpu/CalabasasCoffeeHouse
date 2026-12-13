@@ -3,16 +3,16 @@ import Image from 'next/image';
 /** Catalog lines over the film (FACTS.md). Shared with the stills fallback. */
 const STILL_LINES = [
   'USDA Certified Organic',
-  'Third party tested for mold, pesticides and heavy metals',
   'Locally roasted in small batches',
+  'Third party tested for mold, pesticides and heavy metals',
   'Roasted and blended to our specification by people who do it better than we could.',
 ];
 const STILLS = [
-  { src: '/film/still-1.webp', alt: 'A coffee seedling pushing up through dark wet soil' },
-  { src: '/film/still-2.webp', alt: 'A coffee branch with cherries ripening from green to red' },
-  { src: '/film/still-3.webp', alt: 'A ripe coffee cherry split open, showing its two beans' },
-  { src: '/film/still-4.webp', alt: 'Coffee beans turning brown in a drum roaster' },
-  { src: '/film/still-5.webp', alt: 'Roasted coffee falling into the Calabasas Coffee House mug' },
+  { src: '/film/still-1.webp', alt: 'Roasted coffee beans in the grinder hopper' },
+  { src: '/film/still-2.webp', alt: 'The grinder chute dropping fresh grounds' },
+  { src: '/film/still-3.webp', alt: 'A mound of fresh grounds in the portafilter' },
+  { src: '/film/still-4.webp', alt: 'Espresso starting to pour from the portafilter' },
+  { src: '/film/still-5.webp', alt: 'Espresso pouring into the Calabasas Coffee House mug' },
 ];
 
 /**
