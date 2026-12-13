@@ -5,6 +5,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export type FrameSet = { dir: string; count: number; w: number; h: number };
 
+/** Parallel frame fetches. Two keeps decode work from crowding the scrub. */
+const LANES = 2;
+
 const frameUrl = (dir: string, i: number) => `${dir}/${String(i + 1).padStart(4, '0')}.webp`;
 
 /**
@@ -29,6 +32,7 @@ export function frameScrub(opts: {
   let progress = 0;
   let drawn = -1;
   let trigger: ScrollTrigger | null = null;
+  let lead: ScrollTrigger | null = null;
   let disposed = false;
 
   const size = () => {
@@ -81,11 +85,17 @@ export function frameScrub(opts: {
     const i = order[next++];
     const img = new window.Image();
     img.decoding = 'async';
+    // Decode off the main thread before the frame is ever drawn, so a scrub
+    // never pays for a decode mid-frame.
     img.onload = () => {
-      frames[i] = img;
-      if (i === 0) onFirstFrame?.();
-      draw();
-      pump();
+      const done = () => {
+        if (disposed) return;
+        frames[i] = img;
+        if (i === 0) onFirstFrame?.();
+        draw();
+        pump();
+      };
+      img.decode().then(done, done);
     };
     img.onerror = pump;
     img.src = frameUrl(set.dir, i);
@@ -95,7 +105,7 @@ export function frameScrub(opts: {
     fineQueued = true;
     const idle = next >= order.length;
     order = order.concat(fine);
-    if (idle) for (let k = 0; k < 4; k++) pump();
+    if (idle) for (let k = 0; k < LANES; k++) pump();
   };
 
   const io = new IntersectionObserver(
@@ -104,7 +114,7 @@ export function frameScrub(opts: {
       io.disconnect();
       el.dataset.filmLive = '';
       size();
-      for (let k = 0; k < 4; k++) pump();
+      for (let k = 0; k < LANES; k++) pump();
       trigger = ScrollTrigger.create({
         trigger: el,
         start: 'top top',
@@ -114,7 +124,9 @@ export function frameScrub(opts: {
         onEnterBack: queueFine,
         onUpdate: (self) => paint(self.progress),
       });
-      if (trigger.progress > 0) queueFine();
+      // The fine pass starts a screen before the pin, so a scrub never waits.
+      lead = ScrollTrigger.create({ trigger: el, start: 'top bottom', onEnter: queueFine, onEnterBack: queueFine });
+      if (trigger.progress > 0 || lead.isActive) queueFine();
       paint(trigger.progress);
     },
     { rootMargin: '1200px 0px' },
@@ -126,5 +138,6 @@ export function frameScrub(opts: {
     io.disconnect();
     window.removeEventListener('resize', size);
     trigger?.kill();
+    lead?.kill();
   };
 }

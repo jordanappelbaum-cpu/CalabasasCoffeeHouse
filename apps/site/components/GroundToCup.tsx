@@ -60,7 +60,9 @@ export function GroundToCup() {
     const narrow = window.matchMedia('(max-aspect-ratio: 4/5)').matches || window.innerWidth < 640;
     const lines = Array.from(el.querySelectorAll<HTMLElement>('[data-gtc-line]'));
     const panel = el.querySelector<HTMLElement>('[data-gtc-panel]');
-    const fg = Array.from(el.querySelectorAll<HTMLElement>('[data-fg]'));
+    const fg = Array.from(el.querySelectorAll<HTMLImageElement>('[data-fg]'));
+    // Decode the cut-outs up front so their first flight never decodes mid-scroll.
+    fg.forEach((f) => f.decode?.().catch(() => {}));
     const vh = () => window.innerHeight;
     return frameScrub({
       el,
@@ -119,7 +121,6 @@ export function GroundToCup() {
             role="img"
             aria-label="One shot from the grinder to the cup: beans in the grinder, grounds falling into the portafilter, the espresso pulled straight into the CCH mug"
           />
-          <div aria-hidden className="film-grain pointer-events-none absolute inset-0" />
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {FG.map((f) => (
@@ -128,7 +129,6 @@ export function GroundToCup() {
               data-fg
               src={`/film/fg/${f.src}.webp`}
               alt=""
-              loading="lazy"
               decoding="async"
               className="absolute h-auto max-w-none will-change-transform"
               style={{ left: `${f.x}%`, top: `${f.y}%`, opacity: 0, width: `calc(clamp(110px, 16vw, 260px) * ${f.s})` }}
