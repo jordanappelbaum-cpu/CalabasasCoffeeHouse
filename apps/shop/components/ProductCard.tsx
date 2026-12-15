@@ -18,7 +18,7 @@ export function ProductCard({ product, lead = 0 }: { product: CatalogProduct; le
       className="group block focus:outline-none"
       data-cursor="View"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-oat group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-cch-night">
+      <div className="relative aspect-[4/5] overflow-hidden bg-cch-tint group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-cch-blue">
         {image ? (
           <>
             <Image
@@ -45,19 +45,19 @@ export function ProductCard({ product, lead = 0 }: { product: CatalogProduct; le
         )}
 
         {product.coming_soon && (
-          <span className="absolute left-0 top-0 bg-cch-blue px-3 py-1.5 text-[0.8rem] font-semibold text-paper">
+          <span className="absolute left-0 top-0 kicker bg-cch-blue px-3 py-1.5 text-[0.62rem] text-paper">
             Coming soon
           </span>
         )}
         {soldOut && (
-          <span className="absolute left-0 top-0 bg-cch-night px-3 py-1.5 text-[0.8rem] font-semibold text-paper">
+          <span className="absolute left-0 top-0 kicker bg-cch-blue px-3 py-1.5 text-[0.62rem] text-paper">
             Sold out
           </span>
         )}
       </div>
 
       <div className="mt-3 flex flex-col gap-1 border-t border-line pt-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-        <h3 className="text-[1.02rem] leading-snug text-ink group-hover:text-cch-blue">
+        <h3 className="text-[1.02rem] leading-snug text-ink decoration-1 underline-offset-4 group-hover:underline">
           {product.title}
         </h3>
         <p className="shrink-0 text-[0.98rem] text-ink-soft tabular-nums">

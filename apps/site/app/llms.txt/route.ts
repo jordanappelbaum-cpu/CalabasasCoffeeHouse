@@ -11,7 +11,7 @@ export async function GET() {
   const s = await getSettings();
   const body = `# ${CCH.name}
 
-> ${WHAT_WE_POUR} in ${CCH.city}, California. Built on community, fueled by coffee. Est. 2023.
+> ${WHAT_WE_POUR} in ${CCH.city}, California. Built on community, fueled by coffee.
 
 - Address: ${CCH.street}, ${CCH.city}, ${CCH.region} ${CCH.zip}
 - Phone: ${s.phone}

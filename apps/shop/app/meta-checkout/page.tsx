@@ -134,7 +134,7 @@ function MetaCheckout() {
     return (
       <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8">
         <p className="kicker">From Instagram</p>
-        <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">
+        <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-blue">
           We couldn&apos;t load that item
         </h1>
         <p className="mt-4 text-[1.1rem] text-ink-soft">It may have sold out. Everything else is in the shop.</p>
@@ -152,7 +152,7 @@ function MetaCheckout() {
 function HandoffState({ label }: { label: string }) {
   return (
     <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8" role="status">
-      <p className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight text-cch-night">{label}</p>
+      <p className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight text-cch-blue">{label}</p>
       <div className="mx-auto mt-10 max-w-md space-y-3" aria-hidden>
         <div className="skeleton h-14 w-full" />
         <div className="skeleton h-14 w-full" />

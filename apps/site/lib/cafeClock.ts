@@ -120,44 +120,33 @@ export function countdown(target: Date, now: Date): string {
 
 /* ---- Light ------------------------------------------------------------- */
 
-type RGB = [number, number, number];
-const hex = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB;
-const toHex = (c: RGB) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
-const mix = (a: RGB, b: RGB, t: number): RGB => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t) as RGB;
 
 /**
- * Three keys across the open day, all inside the cream family, plus sleep.
- * Every value here was checked for AA contrast against ink, ink-soft,
- * ink-faint and CCH blue (see ACCEPTANCE line 31).
+ * Three light keys across the open day, plus closed. They tint the
+ * photographs only (soft-light over, multiply when closed); the closed key is
+ * the brand blue, so the evening photos sit in the CCH colour.
  */
 const KEYS = {
-  dawn: { ground: '#f6ebdd', paper: '#fbf4ea', oat: '#efe0cd', wash: [255, 196, 128, 0.16] },
-  noon: { ground: '#f4efe7', paper: '#fbf8f3', oat: '#ebe5da', wash: [255, 255, 255, 0] },
-  gold: { ground: '#f5e8d2', paper: '#fbf3e4', oat: '#efdcbf', wash: [255, 186, 84, 0.2] },
-  sleep: { ground: '#e4ded5', paper: '#ece7df', oat: '#dfd8cc', wash: [24, 34, 48, 0.34] },
+  dawn: { wash: [255, 196, 128, 0.16] },
+  noon: { wash: [255, 255, 255, 0] },
+  gold: { wash: [255, 186, 84, 0.2] },
+  sleep: { wash: [69, 87, 102, 0.3] },
 } as const;
 
 export interface LightVars {
-  ground: string;
-  paper: string;
-  oat: string;
   wash: string;
   sleeping: boolean;
 }
 
 export function lightFor(m: CafeMoment): LightVars {
   if (!m.isOpen || m.phase == null) {
-    const k = KEYS.sleep;
-    return { ground: k.ground, paper: k.paper, oat: k.oat, wash: `rgba(${k.wash.join(',')})`, sleeping: true };
+    return { wash: `rgba(${KEYS.sleep.wash.join(',')})`, sleeping: true };
   }
   const p = m.phase;
   const [a, b, t] = p < 0.45 ? [KEYS.dawn, KEYS.noon, p / 0.45] : [KEYS.noon, KEYS.gold, (p - 0.45) / 0.55];
   const e = t * t * (3 - 2 * t);
   const w = [0, 1, 2, 3].map((i) => (a.wash[i] as number) + ((b.wash[i] as number) - (a.wash[i] as number)) * e);
   return {
-    ground: toHex(mix(hex(a.ground), hex(b.ground), e)),
-    paper: toHex(mix(hex(a.paper), hex(b.paper), e)),
-    oat: toHex(mix(hex(a.oat), hex(b.oat), e)),
     wash: `rgba(${Math.round(w[0])},${Math.round(w[1])},${Math.round(w[2])},${w[3].toFixed(3)})`,
     sleeping: false,
   };

@@ -63,7 +63,7 @@ export function PaymentStep({ orderNumber, guestToken, totalCents, email, onBack
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-[1.8rem] leading-none text-cch-night">Payment</h2>
+        <h2 className="font-display text-[1.8rem] leading-none text-cch-blue">Payment</h2>
         <button
           type="button"
           onClick={onBack}

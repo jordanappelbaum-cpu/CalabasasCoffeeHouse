@@ -101,7 +101,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
     <section
       ref={root}
       aria-labelledby="hours-title"
-      className="relative bg-cch-night text-paper motion-safe:h-[260vh]"
+      className="relative bg-cch-blue text-paper motion-safe:h-[260vh]"
     >
       <div className="flex min-h-svh flex-col justify-between overflow-hidden py-14 motion-safe:sticky motion-safe:top-[4.3rem] motion-safe:h-[calc(100svh-4.3rem)] sm:py-16">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
@@ -109,12 +109,12 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
             <h2 id="hours-title" className="font-display text-[clamp(2.4rem,6vw,5.2rem)] leading-[0.95] tracking-[-0.02em]">
               {formatClock(day.open).replace(':00', '')} to {formatClock(day.close).replace(':00', '')}.
               <br />
-              <span className="text-cch-sand">{allSame ? 'Every day.' : 'Most days.'}</span>
+              <span className="text-paper">{allSame ? 'Every day.' : 'Most days.'}</span>
             </h2>
             <p
               data-clock
               aria-hidden
-              className="font-display text-[clamp(3.4rem,11vw,9.5rem)] leading-none tracking-[-0.03em] tabular-nums text-paper/90"
+              className="font-serif text-[clamp(3.6rem,11.5vw,10rem)] leading-none tabular-nums text-paper"
             >
               {formatClock(day.open)}
             </p>
@@ -123,8 +123,8 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
           {/* The day bar: opening to closing, one tick per hour. */}
           <div className="relative mt-10" aria-hidden>
             <div className="h-px w-full bg-paper/25" />
-            <div data-fill className="absolute left-0 top-0 h-[3px] w-full origin-left -translate-y-px bg-cch-sand" />
-            <div className="mt-3 flex justify-between text-[0.85rem] text-paper/60">
+            <div data-fill className="absolute left-0 top-0 h-[3px] w-full origin-left -translate-y-px bg-paper" />
+            <div className="mt-3 flex justify-between text-[0.85rem] text-paper/80">
               {ticks.map((t) => (
                 <span key={t} className="tabular-nums">
                   <span className="sm:hidden">{clock(t).replace(/:00 (AM|PM)/, '')}</span>
@@ -133,9 +133,9 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
               ))}
             </div>
             {now?.pct != null && (
-              <div className="absolute -top-7 -translate-x-1/2 text-[0.8rem] font-semibold text-cch-sand" style={{ left: `${now.pct * 100}%` }}>
+              <div className="nav-link absolute -top-7 -translate-x-1/2 pl-[0.2em] text-[0.65rem] text-paper" style={{ left: `${now.pct * 100}%` }}>
                 {now.label}
-                <span className="mx-auto mt-1 block h-5 w-px bg-cch-sand" />
+                <span className="mx-auto mt-1 block h-5 w-px bg-paper" />
               </div>
             )}
           </div>
@@ -147,7 +147,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
             {STRIP.map((p, i) => (
               <div
                 key={i}
-                className={`relative shrink-0 overflow-hidden bg-cch-blue-dark ${i % 2 ? 'h-[30vh] w-[22vh] self-end' : 'h-[36vh] w-[28vh]'}`}
+                className={`relative shrink-0 overflow-hidden bg-cch-blue-deep ${i % 2 ? 'h-[30vh] w-[22vh] self-end' : 'h-[36vh] w-[28vh]'}`}
               >
                 <Image src={p.src} alt={p.alt} fill sizes="30vh" className="object-cover" />
               </div>
@@ -156,7 +156,7 @@ export function HoursScrub({ hours, orderUrl }: { hours: StoreHours; orderUrl: s
         </div>
 
         <div className="mx-auto mt-10 flex w-full max-w-7xl flex-wrap items-center justify-between gap-5 px-5 sm:px-8">
-          <p className="max-w-md text-[1.08rem] text-paper/75">
+          <p className="max-w-md text-[1.08rem] text-paper/80">
             Specialty coffee &amp; ceremonial matcha on Park Sorrento, Calabasas.
           </p>
 <OrderButton href={orderUrl} className="btn-light" />

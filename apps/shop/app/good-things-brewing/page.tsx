@@ -31,7 +31,7 @@ export default async function GoodThingsBrewingPage() {
       <section className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8">
         {products.length === 0 ? (
           <div className="border border-dashed border-line bg-paper px-6 py-20 text-center">
-            <p className="font-display text-3xl text-cch-night">
+            <p className="font-display text-3xl text-cch-blue">
               Almost ready
             </p>
             <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">

@@ -43,7 +43,7 @@ export function AddressForm({ value, onChange }: Props) {
 
   return (
     <section>
-      <h2 className="font-display text-[1.8rem] leading-none text-cch-night">Where should we send it?</h2>
+      <h2 className="font-display text-[1.8rem] leading-none text-cch-blue">Where should we send it?</h2>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">

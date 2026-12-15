@@ -1,21 +1,12 @@
-import type { Metadata } from 'next';
-import { Gloock, Newsreader } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { CartProvider } from '@/lib/cart';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { ContextCursor, MatchaEgg } from '@cch/design';
+import { ContextCursor, MatchaEgg, BrandSprite } from '@cch/design';
+import { brandFontVariables, ADOBE_FONTS_KIT } from '@cch/design/fonts';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shop.calabasascoffeehouse.com';
-
-const gloock = Gloock({ subsets: ['latin'], weight: '400', variable: '--font-gloock', display: 'swap' });
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-newsreader',
-  display: 'swap',
-  style: ['normal'],
-  axes: ['opsz'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,14 +27,23 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
 };
 
+export const viewport: Viewport = { themeColor: '#f7f1ea' };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${gloock.variable} ${newsreader.variable}`}>
+    <html lang="en" className={brandFontVariables}>
+      {ADOBE_FONTS_KIT && (
+        <head>
+          {/* Adobe Fonts kit: Aktiv Grotesk + IvyPresto Display (see packages/design/src/fonts.ts). */}
+          <link rel="stylesheet" href={`https://use.typekit.net/${ADOBE_FONTS_KIT}.css`} />
+        </head>
+      )}
       <body className="flex min-h-screen flex-col">
+        <BrandSprite />
         <CartProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-cch-night focus:px-4 focus:py-2 focus:text-paper"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-cch-blue focus:px-4 focus:py-2 focus:text-paper"
           >
             Skip to content
           </a>

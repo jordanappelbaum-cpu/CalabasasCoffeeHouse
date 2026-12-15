@@ -41,7 +41,7 @@ export function OrderButton({
   return (
     <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-2">
       {button}
-      <span className={`text-[0.95rem] tabular-nums ${onDark ? 'text-paper/75' : 'text-ink-soft'}`} data-reopen>
+      <span className={`text-[0.95rem] tabular-nums ${onDark ? 'text-paper/80' : 'text-ink-soft'}`} data-reopen>
         Back at {sleeping.nextOpenLabel} · {countdown(sleeping.nextOpen!, sleeping.now)}
       </span>
     </span>

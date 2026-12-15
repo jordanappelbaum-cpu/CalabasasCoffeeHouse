@@ -13,7 +13,7 @@ import { WhenNear } from './WhenNear';
 const Placeholder = () => (
     <section
       aria-label="From the grinder to the cup"
-      className="relative h-[560vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent"
+      className="relative h-[560vh] bg-cch-blue motion-reduce:h-auto motion-reduce:bg-transparent"
     >
       <FilmStills />
     </section>

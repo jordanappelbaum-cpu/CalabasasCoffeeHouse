@@ -49,7 +49,7 @@ export default function OrderPage({ params }: { params: Promise<{ token: string 
   if (error) {
     return (
       <div className="mx-auto max-w-2xl px-5 sm:px-8 py-24 text-center">
-        <h1 className="font-display text-[2rem] leading-none text-cch-night">Order not found</h1>
+        <h1 className="font-display text-[2rem] leading-none text-cch-blue">Order not found</h1>
         <p className="mt-3 text-ink-soft">{error}</p>
         <Link href="/track" className="btn-primary mt-8">Look up an order</Link>
       </div>

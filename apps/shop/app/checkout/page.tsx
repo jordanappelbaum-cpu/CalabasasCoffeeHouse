@@ -140,7 +140,7 @@ export default function CheckoutPage() {
   if (items.length === 0 && !intent) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8">
-        <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-night">Your cart is empty</h1>
+        <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-blue">Your cart is empty</h1>
         <Link href="/" className="btn-primary mt-8">
           Browse the shop
         </Link>
@@ -150,7 +150,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-      <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-night">Checkout</h1>
+      <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-blue">Checkout</h1>
       <p className="mt-4 text-[1.05rem] text-ink-soft">
         No account needed. We&apos;ll email your receipt and tracking.
       </p>
@@ -165,10 +165,11 @@ export default function CheckoutPage() {
                 appearance: {
                   theme: 'flat',
                   variables: {
-                    colorPrimary: '#1f2933',
-                    colorBackground: '#faf6ef',
-                    borderRadius: '2px',
-                    fontFamily: 'Georgia, serif',
+                    colorPrimary: '#455766',
+                    colorText: '#455766',
+                    colorBackground: '#f7f1ea',
+                    borderRadius: '0px',
+                    fontFamily: '"Helvetica Neue", Arial, sans-serif',
                   },
                 },
               }}
@@ -187,7 +188,7 @@ export default function CheckoutPage() {
 
               {/* Shipping method */}
               <section className="mt-12">
-                <h2 className="font-display text-[1.8rem] leading-none text-cch-night">Shipping</h2>
+                <h2 className="font-display text-[1.8rem] leading-none text-cch-blue">Shipping</h2>
 
                 {!addressReady ? (
                   <p className="mt-4 text-ink-soft">
@@ -205,8 +206,8 @@ export default function CheckoutPage() {
                         <label
                           className={`flex cursor-pointer items-center gap-3 border bg-paper p-4 transition-colors ${
                             tier === rate.tier
-                              ? 'border-cch-night outline outline-1 outline-cch-night'
-                              : 'border-line hover:border-cch-night/60'
+                              ? 'border-cch-blue outline outline-1 outline-cch-blue'
+                              : 'border-line hover:border-cch-blue/60'
                           }`}
                         >
                           <input
@@ -215,7 +216,7 @@ export default function CheckoutPage() {
                             value={rate.tier}
                             checked={tier === rate.tier}
                             onChange={() => setTier(rate.tier)}
-                            className="accent-cch-night"
+                            className="accent-cch-blue"
                           />
                           <span className="flex-1">
                             <span className="font-semibold text-ink">{rate.label}</span>
@@ -266,7 +267,7 @@ export default function CheckoutPage() {
         {/* Summary */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="border border-line bg-paper p-6">
-            <h2 className="font-display text-[1.5rem] leading-none text-cch-night">Order summary</h2>
+            <h2 className="font-display text-[1.5rem] leading-none text-cch-blue">Order summary</h2>
 
             <ul className="mt-5 space-y-3 text-[0.98rem]">
               {items.map((i) => (

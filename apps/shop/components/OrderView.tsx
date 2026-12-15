@@ -17,7 +17,7 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
     <div className="mx-auto max-w-2xl px-5 sm:px-8 py-12">
       {justPlaced && (
         <div className="mb-8 border border-line bg-paper p-6 text-center">
-          <p className="font-display text-[2rem] leading-none text-cch-night">Thank you!</p>
+          <p className="font-display text-[2rem] leading-none text-cch-blue">Thank you!</p>
           <p className="mt-2 text-sm text-ink-soft">
             Your order is confirmed. We&apos;ve emailed a receipt and we&apos;ll send
             tracking as soon as it ships.
@@ -26,7 +26,7 @@ export function OrderView({ data, justPlaced }: { data: LookupResponse; justPlac
       )}
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-display text-[2rem] leading-none text-cch-night">
+        <h1 className="font-display text-[2rem] leading-none text-cch-blue">
           Order CCH-{order.order_number}
         </h1>
         <span className="border border-cch-blue/40 px-3 py-1 text-sm font-medium text-cch-blue">

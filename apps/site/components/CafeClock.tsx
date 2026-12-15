@@ -14,10 +14,10 @@ const Ctx = createContext<CafeClockValue | null>(null);
 /**
  * Live cafe light. Knows what time it is in Calabasas (or the ?t=HH:MM QA
  * override), shares the moment with everything time-aware, and writes the
- * light onto <html>: ground, paper and oat tones that move from warm dawn to
- * clean midday to golden close, and a dimmed "sleep" palette when closed.
- * Before the browser knows the time, nothing changes: the server render is
- * the plain round-1 palette.
+ * light onto <html> as a wash over the photographs only: warm at opening,
+ * clear at midday, golden toward close, and a blue dusk while closed. The
+ * page ground stays the brand off-white at every hour. Before the browser
+ * knows the time, nothing changes.
  */
 export function CafeClock({ hours, children }: { hours: StoreHours; children: ReactNode }) {
   const [moment, setMoment] = useState<CafeMoment | null>(null);
@@ -33,9 +33,6 @@ export function CafeClock({ hours, children }: { hours: StoreHours; children: Re
       const m = cafeMoment(hours, now());
       setMoment(m);
       const l = lightFor(m);
-      root.style.setProperty('--cafe-ground', l.ground);
-      root.style.setProperty('--cafe-paper', l.paper);
-      root.style.setProperty('--cafe-oat', l.oat);
       root.style.setProperty('--cafe-wash', l.wash);
       root.dataset.cafeLight = '';
       root.dataset.sleep = String(l.sleeping);

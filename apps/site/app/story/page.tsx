@@ -9,7 +9,7 @@ import { PHOTOS } from '@/lib/photos';
 export const metadata: Metadata = {
   title: 'Story',
   description:
-    'Calabasas Coffee House, est. 2023 on Park Sorrento. Built on community, fueled by coffee: specialty coffee and ceremonial matcha.',
+    'Calabasas Coffee House, on Park Sorrento. Built on community, fueled by coffee: specialty coffee and ceremonial matcha.',
   openGraph: { type: 'website', siteName: 'Calabasas Coffee House', locale: 'en_US', images: [{ url: '/og/og-story.jpg', width: 1200, height: 630, alt: 'Built on community, fueled by coffee' }] },
   twitter: { card: 'summary_large_image', images: ['/og/og-story.jpg'] },
   alternates: { canonical: '/story' },
@@ -19,7 +19,7 @@ export default function StoryPage() {
   return (
     <>
       <JsonLd data={breadcrumb('Story', '/story')} />
-      <PageHead kicker="Calabasas, est. 2023" title="Built on community, fueled by coffee." />
+      <PageHead kicker="Park Sorrento, Calabasas" title="Built on community, fueled by coffee." />
 
       <Parallax className="relative overflow-hidden">
         <div className="relative mx-auto h-[70vh] min-h-[420px] max-w-[1600px] overflow-hidden px-5 sm:px-8">
@@ -40,7 +40,7 @@ export default function StoryPage() {
         <Reveal>
           <p className="kicker" data-reveal>In Ian&apos;s words</p>
           <blockquote className="mt-6" data-reveal>
-            <p className="font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.05] tracking-[-0.01em] text-cch-night">
+            <p className="font-serif text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.08] text-cch-blue">
               &ldquo;Community will always be the heart of CCH.&rdquo;
             </p>
             <footer className="mt-5 text-ink-soft">
@@ -52,15 +52,15 @@ export default function StoryPage() {
           </blockquote>
         </Reveal>
         <div className="slot min-h-64">
-          <strong>Slot: the founding story, in Ian and Lauri&apos;s own words</strong>
+          <strong>For Ian &amp; Lauri</strong>
           <span>
-            Why a coffee house on Park Sorrento, and what opened in 2023. Two or three short paragraphs from the
-            owners. Nothing here is written for them.
+            The founding story, in your own words: why a coffee house on Park Sorrento, and the year you opened.
+            Two or three short paragraphs. Nothing here will be written for you.
           </span>
         </div>
       </section>
 
-      <section className="bg-cch-night py-24 text-paper lg:py-32">
+      <section className="bg-cch-blue py-24 text-paper lg:py-32">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[3/2] overflow-hidden" data-reveal>
@@ -99,9 +99,9 @@ export default function StoryPage() {
           <Image src={PHOTOS['merch-hoodie']} alt="A CCH hoodie and beanie with an iced coffee" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
         </div>
         <Reveal>
-          <p className="kicker" data-reveal>Wear the neighbourhood</p>
-          <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-none tracking-[-0.02em] text-cch-night" data-reveal>
-            Hats, hoodies and everyday things from our corner of Calabasas.
+          <p className="kicker" data-reveal>CCH Merch</p>
+          <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-none tracking-[-0.02em] text-cch-blue" data-reveal>
+            Hats, hoodies, tees and drinkware.
           </h2>
           <a href={`${CCH.shop}/merch`} className="btn-primary mt-10" data-reveal data-cursor="Shop">
             Shop CCH merch

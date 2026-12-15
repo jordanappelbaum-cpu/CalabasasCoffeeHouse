@@ -110,7 +110,7 @@ export function GroundToCup() {
   }, []);
 
   return (
-    <section ref={root} aria-label="From the grinder to the cup" className="relative h-[560vh] bg-cch-night motion-reduce:h-auto motion-reduce:bg-transparent">
+    <section ref={root} aria-label="From the grinder to the cup" className="relative h-[560vh] bg-cch-blue motion-reduce:h-auto motion-reduce:bg-transparent">
       <FilmStills />
       <div className="sticky top-[4.3rem] h-[calc(100svh-4.3rem)] overflow-hidden motion-reduce:hidden">
         {/* The film sits in a frame so the flying beans can break its edge. */}
@@ -146,11 +146,11 @@ export function GroundToCup() {
           ))}
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-4 sm:px-[6vw] sm:pb-[8vh]">
-          <div data-gtc-panel className="relative max-w-[30rem] bg-paper px-5 py-3 sm:bg-paper/92 sm:px-6 sm:py-5" style={{ opacity: 0 }}>
+          <div data-gtc-panel className="relative max-w-[30rem] bg-cch-offwhite px-5 py-3 sm:px-6 sm:py-5" style={{ opacity: 0 }}>
             <p className="kicker">The coffee</p>
             <div className="relative mt-1 h-[5.4rem] sm:mt-2 sm:h-[6.4rem]">
               {LINES.map((l) => (
-                <p key={l.text} data-gtc-line className="absolute inset-x-0 top-0 font-display text-[clamp(1.2rem,2.4vw,2rem)] leading-[1.1] text-cch-night" style={{ opacity: 0 }}>
+                <p key={l.text} data-gtc-line className="absolute inset-x-0 top-0 font-display text-[clamp(1.2rem,2.4vw,2rem)] leading-[1.1] text-cch-blue" style={{ opacity: 0 }}>
                   {l.text}
                 </p>
               ))}

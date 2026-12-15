@@ -15,7 +15,7 @@ export default async function ShippingReturnsPage() {
   const { settings } = await getCatalog();
   return (
     <div className="mx-auto max-w-2xl px-5 sm:px-8 py-16">
-      <h1 className="font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">Shipping &amp; returns</h1>
+      <h1 className="font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-blue">Shipping &amp; returns</h1>
 
       <div className="mt-8 space-y-8 text-[1.08rem] leading-relaxed text-ink-soft">
         <section>

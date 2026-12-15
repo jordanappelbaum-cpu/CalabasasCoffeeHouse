@@ -35,7 +35,7 @@ export default function TrackPage() {
 
   return (
     <div className="mx-auto max-w-md px-5 sm:px-8 py-16">
-      <h1 className="font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">Track your order</h1>
+      <h1 className="font-display text-[clamp(2.4rem,5.5vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-blue">Track your order</h1>
       <p className="mt-2 text-sm text-ink-soft">
         Enter your order number and the email you used at checkout.
       </p>

@@ -14,8 +14,8 @@ export function MatchaEgg({ href }: { href: string }) {
     // eslint-disable-next-line no-console
     console.log(
       '%cCCH%c  Built on community, fueled by coffee. Type "matcha" on the page.',
-      'font:700 20px Georgia;color:#455766',
-      'font:14px Georgia;color:#4f5a65'
+      'font:600 18px sans-serif;letter-spacing:0.2em;color:#455766',
+      'font:14px sans-serif;color:#455766'
     );
     let buffer = '';
     const onKey = (e: KeyboardEvent) => {
@@ -38,8 +38,8 @@ export function MatchaEgg({ href }: { href: string }) {
   if (!open) return null;
   return (
     <div className="cch-toast" role="status">
-      <span className="font-display text-xl">You had me at matcha.</span>
-      <a href={href} className="underline underline-offset-4" data-cursor="Shop">
+      <span className="font-display text-[1.15rem]">You had me at matcha.</span>
+      <a href={href} className="kicker text-paper underline underline-offset-4" data-cursor="Shop">
         The tins
       </a>
     </div>

@@ -35,7 +35,13 @@ export function LineHeader({
       <div className="grid gap-6 border-b border-line pb-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           {line.tagline && <p className="kicker">{line.tagline}</p>}
-          <h1 className="mt-4 font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.95] tracking-[-0.02em] text-cch-night">
+          <h1
+            className={`mt-4 leading-[0.95] text-cch-blue ${
+              line.id === 'good_things_brewing'
+                ? 'accent text-[clamp(3.2rem,8vw,6.8rem)]'
+                : 'font-display text-[clamp(2.8rem,7vw,6rem)]'
+            }`}
+          >
             {line.name}
           </h1>
         </div>
@@ -100,7 +106,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 
 /**
  * A line teaser on the landing page: heading, a few products, and a link
- * through to the full line. The second line sits on an oat band so the two
+ * through to the full line. The second line sits on a tint band so the two
  * read as two places, not one long list.
  */
 export function LineTeaser({
@@ -120,18 +126,24 @@ export function LineTeaser({
     .slice(0, 4);
 
   return (
-    <section className={index % 2 === 1 ? 'bg-oat/70 py-16 sm:py-20' : 'py-16 sm:py-20'}>
+    <section className={index % 2 === 1 ? 'bg-cch-tint/70 py-16 sm:py-20' : 'py-16 sm:py-20'}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             {line.tagline && <p className="kicker">{line.tagline}</p>}
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] leading-none tracking-[-0.02em] text-cch-night">
+            <h2
+              className={`mt-3 leading-none text-cch-blue ${
+                line.id === 'good_things_brewing'
+                  ? 'accent text-[clamp(2.6rem,5.4vw,4.4rem)]'
+                  : 'font-display text-[clamp(2.2rem,4.6vw,3.8rem)]'
+              }`}
+            >
               {line.name}
             </h2>
           </div>
           <Link
             href={LINE_PATH[line.id]}
-            className="text-[1rem] font-semibold text-cch-night underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-cch-night"
+            className="nav-link text-cch-blue underline decoration-line decoration-1 underline-offset-[6px] hover:decoration-cch-blue"
             data-cursor="Open"
           >
             {products.length > preview.length
@@ -143,7 +155,7 @@ export function LineTeaser({
         <div className="mt-10">
           {preview.length === 0 ? (
             <div className="border border-dashed border-line bg-paper/60 px-6 py-12 text-center">
-              <p className="font-display text-2xl text-cch-night">Coming soon</p>
+              <p className="font-display text-2xl text-cch-blue">Coming soon</p>
               <p className="mt-2 text-ink-soft">
                 {line.description ?? 'This line is on its way.'}
               </p>

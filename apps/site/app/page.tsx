@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ReactDOM from 'react-dom';
-import { CCH, Parallax, Reveal } from '@cch/design';
+import { CCH, Parallax, Reveal, Wordmark } from '@cch/design';
 import { formatPrice } from '@cch/shared';
 import { OpenSign } from '@/components/OpenSign';
 import { HoursScrub } from '@/components/HoursScrub';
@@ -32,7 +32,7 @@ export default async function Home() {
       {/* 1. Hero: the thing, the city, whether it is open, and the two taps
              a phone visitor came for (order, directions). */}
       <Parallax className="relative overflow-hidden">
-        <section id="intro" className="relative h-[calc(100svh-4.3rem)] min-h-[600px] overflow-hidden bg-cch-night text-paper [perspective:1400px]">
+        <section id="intro" className="relative h-[calc(100svh-4.3rem)] min-h-[600px] overflow-hidden bg-cch-blue text-paper [perspective:1400px]">
           <HeroDepth target="#intro" />
           {/* First paint is already the shot: the film's first frame. */}
           <div className="depth-film absolute inset-x-0 top-0 bottom-[12.5rem] sm:inset-[-2.5%]">
@@ -50,47 +50,44 @@ export default async function Home() {
             />
           </picture>
           <HeroFilm />
-          {/* Phone: the film fades into the night band that carries the buttons. */}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cch-night to-transparent sm:hidden" />
+          {/* A flat wash of the brand blue over the film only (never over the
+              blue band below it), so the off-white logo and type carry their
+              own contrast without a gradient. */}
+          <div aria-hidden className="absolute inset-0 bg-cch-blue/45 mix-blend-multiply" />
           </div>
           </div>
           {/* The depth is in the plate now: the opening shot dives down through
               real falling beans into the hopper, so no cut-outs fly over it. */}
-          {/* Scrim so the white type always carries its own contrast. */}
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,41,51,0.86)_0%,rgba(31,41,51,0.5)_36%,rgba(31,41,51,0)_52%)] sm:bg-[linear-gradient(to_right,rgba(31,41,51,0.82)_0%,rgba(31,41,51,0.4)_45%,rgba(31,41,51,0)_70%)]" />
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-14 sm:pt-10">
-            <div className="flex flex-wrap items-center justify-between gap-3 [text-shadow:0_1px_12px_rgba(31,41,51,0.9)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 [text-shadow:0_1px_12px_rgba(69,87,102,0.9)]">
               <OpenSign hours={settings.store_hours} tone="dark" />
-              <a href={CCH.maps} className="text-[1rem] text-paper/85 hover:text-paper" data-cursor="Map">
+              <a href={CCH.maps} className="nav-link text-paper underline-offset-[6px] hover:underline" data-cursor="Map">
                 {CCH.street}, {CCH.city}
               </a>
             </div>
             <div aria-hidden className="hidden sm:block sm:flex-1" />
             <div className="depth-type hero-rise origin-left">
-            <KineticType
-                as="p"
-                hero
-                delay={250}
-                text="Calabasas Coffee House"
-                className="mt-6 max-w-[9ch] font-display text-[clamp(3.3rem,8.6vw,8rem)] leading-[0.9] tracking-[-0.02em] sm:mt-0"
-              />
+              {/* The official wordmark, drawn up line by line as the pour starts. */}
+              <div className="logo-in mt-8 sm:mt-0">
+                <Wordmark className="h-auto w-[min(78vw,21rem)] text-paper sm:w-[clamp(22rem,36vw,34rem)]" />
+              </div>
             </div>
             <div aria-hidden className="flex-1 sm:hidden" />
             <div>
               <KineticType
                 as="h1"
                 hero
-                delay={900}
+                delay={1000}
                 text="Specialty coffee & ceremonial matcha in Calabasas"
-                className="mt-5 max-w-[20ch] font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-[1.08]"
+                className="mt-7 max-w-[24ch] font-display text-[clamp(1.3rem,2vw,1.85rem)] leading-[1.15]"
               />
               <div className="intro-up btn-row mt-7 flex flex-wrap items-center gap-3" style={{ ['--t' as string]: '1.5s' }}>
-                <OrderButton href={order} className="btn-light min-h-13 px-7 text-[1.02rem]" />
+                <OrderButton href={order} className="btn-light min-h-13 px-7" />
                 <a href={CCH.maps} className="btn-outline-light min-h-13" data-cursor="Map">
                   Directions
                 </a>
-                <a href={CCH.tel} className="ml-1 px-2 py-2 text-[1.02rem] text-paper underline decoration-paper/40 decoration-2 underline-offset-[6px] hover:decoration-paper" data-cursor="Call">
+                <a href={CCH.tel} className="nav-link ml-1 px-2 py-2 text-paper underline decoration-paper/40 decoration-1 underline-offset-[6px] hover:decoration-paper" data-cursor="Call">
                   {settings.phone}
                 </a>
               </div>
@@ -149,13 +146,13 @@ export default async function Home() {
       <Parallax className="relative overflow-hidden">
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-32">
           <Reveal className="order-2 lg:order-1">
-            <p className="kicker" data-reveal>Calabasas, est. 2023</p>
+            <p className="kicker" data-reveal>Park Sorrento, Calabasas</p>
             <KineticType
               text="Built on community, fueled by coffee."
-              className="kt-ink mt-5 font-display text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.95] tracking-[-0.02em]"
+              className=" mt-5 font-display text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.95] tracking-[-0.02em]"
             />
             <blockquote className="mt-10 border-l-0 border-t border-line pt-6" data-reveal>
-              <p className="font-display text-[1.7rem] leading-snug text-cch-blue">
+              <p className="font-serif text-[clamp(1.8rem,2.6vw,2.3rem)] leading-[1.15] text-cch-blue">
                 &ldquo;Community will always be the heart of CCH.&rdquo;
               </p>
               <footer className="mt-3 text-ink-soft">Ian &amp; the CCH Family</footer>
@@ -191,14 +188,14 @@ export default async function Home() {
       <LazyInsideCCH orderUrl={order} />
 
       {/* 5. Take it home: live from the shop catalog. */}
-      <section className="bg-oat/70 py-24 lg:py-32">
+      <section className="bg-cch-tint/70 py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <div>
-              <p className="kicker">Good Things Brewing</p>
+              <p className="kicker">The cafe, at home</p>
               <KineticType
-                text="The cafe, at home"
-                className="kt-ink mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em]"
+                text="Good things brewing"
+                className="accent mt-5 text-[clamp(2.9rem,6vw,5.2rem)] leading-[0.95] text-cch-blue"
               />
               <p className="mt-6 max-w-md text-[1.12rem] leading-relaxed text-ink-soft">
                 Our coffee and matcha, bagged for your kitchen. Roasted and blended to our
@@ -222,7 +219,7 @@ export default async function Home() {
                   <span>The shop catalog was not reachable when this page was built.</span>
                 </div>
               ) : (
-                <Reveal as="ol" className="border-t border-cch-night/80">
+                <Reveal as="ol" className="border-t border-cch-blue/80">
                   {brewing.map((p) => {
                     const [name, kind] = splitTitle(p.title);
                     return (
@@ -232,7 +229,7 @@ export default async function Home() {
                           className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-6"
                           data-cursor="Shop"
                         >
-                          <span className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] leading-none text-cch-night group-hover:text-cch-blue">
+                          <span className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] leading-none text-cch-blue decoration-1 underline-offset-[0.12em] group-hover:underline">
                             {name}
                           </span>
                           <span className="text-[1.1rem] tabular-nums text-ink">
@@ -271,7 +268,7 @@ export default async function Home() {
           <p className="kicker" data-reveal>Visit</p>
           <KineticType
             text={CCH.street}
-            className="kt-ink mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em]"
+            className=" mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.02em]"
           />
           <p className="mt-3 text-[1.2rem] text-ink-soft" data-reveal>
             {CCH.city}, {CCH.region} {CCH.zip}

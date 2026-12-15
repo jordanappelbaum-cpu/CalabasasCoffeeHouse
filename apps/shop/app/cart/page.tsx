@@ -55,7 +55,7 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8">
-        <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-night">Your cart is empty</h1>
+        <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-blue">Your cart is empty</h1>
         <p className="mt-4 text-[1.1rem] text-ink-soft">Nothing in here yet.</p>
         <Link href="/" className="btn-primary mt-8">
           Browse the shop
@@ -68,7 +68,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
-      <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-night">Your cart</h1>
+      <h1 className="font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none tracking-[-0.02em] text-cch-blue">Your cart</h1>
 
       {issue && (
         <p role="alert" className="mt-6 border border-cch-blue/40 bg-paper p-4 text-ink">
@@ -84,14 +84,14 @@ export default function CartPage() {
                 You&apos;re {formatPrice(remaining)} away from free shipping.
               </p>
               <div
-                className="mt-3 h-1 overflow-hidden bg-oat"
+                className="mt-3 h-1 overflow-hidden bg-cch-tint"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={threshold!}
                 aria-valuenow={subtotalCents}
               >
                 <div
-                  className="h-full bg-cch-night transition-all"
+                  className="h-full bg-cch-blue transition-all"
                   style={{ width: `${Math.min(100, (subtotalCents / threshold!) * 100)}%` }}
                 />
               </div>
@@ -107,7 +107,7 @@ export default function CartPage() {
           <li key={item.variantId} className="flex gap-5 py-6">
             <Link
               href={`/products/${item.slug}`}
-              className="relative h-32 w-26 shrink-0 overflow-hidden bg-oat"
+              className="relative h-32 w-26 shrink-0 overflow-hidden bg-cch-tint"
               data-cursor="View"
             >
               {item.imageUrl && (
@@ -138,7 +138,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setQty(item.variantId, item.qty - 1)}
-                    className="min-h-10 px-3.5 text-ink-soft hover:text-cch-night"
+                    className="min-h-10 px-3.5 text-ink-soft hover:text-cch-blue"
                     aria-label={`Decrease quantity of ${item.title}`}
                   >
                     −
@@ -149,7 +149,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setQty(item.variantId, item.qty + 1)}
-                    className="min-h-10 px-3.5 text-ink-soft hover:text-cch-night"
+                    className="min-h-10 px-3.5 text-ink-soft hover:text-cch-blue"
                     aria-label={`Increase quantity of ${item.title}`}
                   >
                     +
@@ -159,7 +159,7 @@ export default function CartPage() {
                 <button
                   type="button"
                   onClick={() => remove(item.variantId)}
-                  className="text-[0.95rem] text-ink-soft underline underline-offset-4 hover:text-cch-night"
+                  className="text-[0.95rem] text-ink-soft underline underline-offset-4 hover:text-cch-blue"
                 >
                   Remove
                 </button>
@@ -183,7 +183,7 @@ export default function CartPage() {
             <span data-magnetic-label>Checkout</span>
           </Link>
         </Magnetic>
-        <Link href="/" className="mt-4 block text-center text-ink-soft hover:text-cch-night">
+        <Link href="/" className="mt-4 block text-center text-ink-soft hover:text-cch-blue">
           Continue shopping
         </Link>
       </div>

@@ -64,7 +64,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
       <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         {/* Gallery */}
         <div>
-          <div className="relative aspect-[4/5] overflow-hidden bg-oat">
+          <div className="relative aspect-[4/5] overflow-hidden bg-cch-tint">
             {image ? (
               <Image
                 key={image.id}
@@ -92,9 +92,9 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
                     aria-label={`View image ${i + 1} of ${product.images.length}`}
                     aria-current={i === imageIndex}
                     data-cursor="View"
-                    className={`relative h-20 w-16 overflow-hidden bg-oat transition-opacity ${
+                    className={`relative h-20 w-16 overflow-hidden bg-cch-tint transition-opacity ${
                       i === imageIndex
-                        ? 'outline outline-2 outline-offset-2 outline-cch-night'
+                        ? 'outline outline-2 outline-offset-2 outline-cch-blue'
                         : 'opacity-60 hover:opacity-100'
                     }`}
                   >
@@ -114,7 +114,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
 
         {/* Buy box */}
         <div className="lg:sticky lg:top-24 lg:self-start lg:pt-6">
-          <h1 className="font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-[0.98] tracking-[-0.02em] text-cch-night">
+          <h1 className="font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-[0.98] tracking-[-0.02em] text-cch-blue">
             {product.title}
           </h1>
 
@@ -137,7 +137,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
 
           {product.coming_soon ? (
             <div className="mt-8 border border-cch-blue/30 bg-paper p-5">
-              <p className="font-display text-xl text-cch-night">Coming soon</p>
+              <p className="font-display text-xl text-cch-blue">Coming soon</p>
               <p className="mt-1 text-ink-soft">
                 This one isn&apos;t ready to ship yet. Follow us on{' '}
                 <a
@@ -168,10 +168,10 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
                           aria-pressed={v.id === variantId}
                           className={`min-h-11 min-w-[3.5rem] border px-4 py-2.5 text-[0.98rem] font-semibold transition-colors ${
                             v.id === variantId
-                              ? 'border-cch-night bg-cch-night text-paper'
+                              ? 'border-cch-blue bg-cch-blue text-paper'
                               : gone
                                 ? 'cursor-not-allowed border-line bg-transparent text-ink-faint line-through'
-                                : 'border-line bg-paper text-ink hover:border-cch-night'
+                                : 'border-line bg-paper text-ink hover:border-cch-blue'
                           }`}
                         >
                           {v.title}

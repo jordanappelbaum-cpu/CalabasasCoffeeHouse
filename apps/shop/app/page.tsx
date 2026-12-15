@@ -38,7 +38,7 @@ export default async function ShopHome() {
   return (
     <>
       {settings?.announcement_banner && (
-        <div className="bg-cch-night px-4 py-2.5 text-center text-[0.95rem] text-paper">
+        <div className="bg-cch-blue px-4 py-2.5 text-center text-[0.95rem] text-paper">
           {settings.announcement_banner}
         </div>
       )}
@@ -46,13 +46,14 @@ export default async function ShopHome() {
       <Parallax className="relative overflow-hidden">
         <section className="mx-auto grid max-w-7xl items-end gap-10 px-5 pb-14 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
           <div className="relative z-10 lg:pb-10">
-            <p className="kicker">Shipped from Park Sorrento, Calabasas</p>
-            <h1 className="mt-5 font-display text-[clamp(3.1rem,8.4vw,7.4rem)] leading-[0.92] tracking-[-0.025em] text-cch-night">
-              Good things, boxed up
+            <p className="kicker">The CCH shop</p>
+            <h1 className="mt-5 font-display text-[clamp(2.7rem,5.6vw,5.4rem)] leading-[0.98] text-cch-blue">
+              CCH Merch
+              <span className="accent block lg:whitespace-nowrap">&amp; Good things brewing</span>
             </h1>
             <p className="mt-6 max-w-md text-[1.15rem] leading-relaxed text-ink-soft">
-              Everything we make, shipped from the shop on Park Sorrento in
-              Calabasas. Wear it or brew it.
+              Hats, hoodies, tees and drinkware, plus our coffee and matcha, shipped from
+              Calabasas, California.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -103,7 +104,7 @@ export default async function ShopHome() {
               />
             </div>
             <div
-              className="absolute bottom-[-6%] left-0 w-[46%] overflow-hidden border-[6px] border-cch-cream"
+              className="absolute bottom-[-6%] left-0 w-[46%] overflow-hidden border-[6px] border-cch-offwhite"
               style={{ aspectRatio: '1 / 1' }}
               data-depth="-0.18"
             >

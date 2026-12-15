@@ -1,22 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Gloock, Newsreader } from 'next/font/google';
 import './globals.css';
-import { ContextCursor, MatchaEgg, CCH } from '@cch/design';
+import { ContextCursor, MatchaEgg, CCH, BrandSprite } from '@cch/design';
+import { brandFontVariables, ADOBE_FONTS_KIT } from '@cch/design/fonts';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { getSettings } from '@/lib/data';
 import { cafeGraph, SITE_URL } from '@/lib/schema';
 import { CafeClock } from '@/components/CafeClock';
 import { KineticObserver } from '@/components/KineticObserver';
-
-const gloock = Gloock({ subsets: ['latin'], weight: '400', variable: '--font-gloock', display: 'optional' });
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-newsreader',
-  display: 'optional',
-  style: ['normal'],
-  axes: ['opsz'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,18 +26,25 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/og/og-home.jpg'] },
 };
 
-export const viewport: Viewport = { themeColor: '#f4ede3' };
+export const viewport: Viewport = { themeColor: '#f7f1ea' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
-    <html lang="en" className={`${gloock.variable} ${newsreader.variable}`}>
+    <html lang="en" className={brandFontVariables}>
+      {ADOBE_FONTS_KIT && (
+        <head>
+          {/* Adobe Fonts kit: Aktiv Grotesk + IvyPresto Display (see packages/design/src/fonts.ts). */}
+          <link rel="stylesheet" href={`https://use.typekit.net/${ADOBE_FONTS_KIT}.css`} />
+        </head>
+      )}
       <body className="flex min-h-screen flex-col">
-        {/* Before first paint: lets below-fold falling letters start lifted. */}
+        {/* Before first paint: lets below-fold headlines start lowered, ready to rise. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('kt-js')" }} />
+        <BrandSprite />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-cch-night focus:px-4 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-cch-blue focus:px-4 focus:py-2 focus:text-paper"
         >
           Skip to content
         </a>

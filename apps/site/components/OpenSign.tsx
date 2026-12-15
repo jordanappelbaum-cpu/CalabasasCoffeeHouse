@@ -12,7 +12,7 @@ import { useCafe } from './CafeClock';
 export function OpenSign({ hours, tone = 'light' }: { hours: StoreHours; tone?: 'light' | 'dark' }) {
   const { moment } = useCafe();
   const text = tone === 'dark' ? 'text-paper' : 'text-ink';
-  const on = tone === 'dark' ? 'bg-cch-sand' : 'bg-cch-blue';
+  const on = tone === 'dark' ? 'bg-paper' : 'bg-cch-blue';
   const dot = moment ? (moment.isOpen ? on : tone === 'dark' ? 'bg-paper/50' : 'bg-ink-faint') : 'bg-line';
 
   return (

@@ -77,11 +77,26 @@ export interface BrewProduct {
 function tastingNotes(description: string | null): string | null {
   if (!description) return null;
   const m = description.match(/Tasting notes:\s*(.+)/i);
-  return m ? m[1].trim() : null;
+  // Display fix for a typo in the catalog ("Cardamon"), same fix as the menu.
+  return m ? m[1].trim().replace(/\bCardamon\b/g, 'Cardamom') : null;
 }
 
+/**
+ * The Good Things Brewing line as the live shop lists it, read from the public
+ * pages of shop.calabasascoffeehouse.com on 2026-12-14 (titles, prices, and
+ * the "Tasting notes" line of each product page). Used only when the live
+ * catalog cannot be read, so the page never shows an empty list.
+ */
+export const FALLBACK_BREWING: BrewProduct[] = [
+  { slug: 'hidden-hills', title: 'Hidden Hills - Light Medium Roast', priceCents: 2400, notes: 'Blueberry, Honey, Cardamom', inStock: true, image: null },
+  { slug: 'mulholland', title: 'Mulholland - Espresso Roast', priceCents: 2400, notes: 'Brown sugar, Cocoa, Cherry', inStock: true, image: null },
+  { slug: 'topanga', title: 'Topanga - Mountain Water Decaf', priceCents: 2400, notes: 'Cinnamon, Graham Cracker, Orange Peel', inStock: true, image: null },
+  { slug: 'paseo-medium-roast', title: 'Paseo - Medium Roast', priceCents: 2400, notes: 'Dark Chocolate, Toffee, Vanilla', inStock: true, image: null },
+  { slug: 'cch-matcha-tins', title: 'CCH Matcha Tins', priceCents: 4200, notes: null, inStock: true, image: null },
+];
+
 export async function getBrewing(): Promise<BrewProduct[]> {
-  if (!URL_ || !KEY) return [];
+  if (!URL_ || !KEY) return FALLBACK_BREWING;
   try {
     const res = await fetch(`${URL_}/functions/v1/shop_get_products`, {
       method: 'POST',
@@ -89,7 +104,7 @@ export async function getBrewing(): Promise<BrewProduct[]> {
       body: JSON.stringify({ line: 'good_things_brewing' }),
       next: { revalidate: 300 },
     });
-    if (!res.ok) return [];
+    if (!res.ok) return FALLBACK_BREWING;
     const data = (await res.json()) as {
       products: Array<{
         slug: string;
@@ -112,7 +127,7 @@ export async function getBrewing(): Promise<BrewProduct[]> {
         image: p.images[0]?.image_url ?? null,
       }));
   } catch {
-    return [];
+    return FALLBACK_BREWING;
   }
 }
 

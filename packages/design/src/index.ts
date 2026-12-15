@@ -3,7 +3,7 @@ export { ContextCursor } from './Cursor';
 export { Reveal } from './Reveal';
 export { PageTransition } from './Transition';
 export { MatchaEgg } from './EasterEgg';
-export { Wordmark } from './Wordmark';
+export { Wordmark, Monogram, BrandSprite, WORDMARK_RATIO, MONOGRAM_RATIO } from './Logo';
 export { Parallax } from './Parallax';
 
 /** Real links, from site_settings in the shop's Supabase project. */

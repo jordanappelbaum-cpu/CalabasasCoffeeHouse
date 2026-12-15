@@ -11,10 +11,10 @@ export function PageHead({ kicker, title, children }: { kicker: string; title: R
           as="h1"
           hero
           text={title}
-          className="kt-ink mt-5 max-w-[16ch] font-display text-[clamp(2.8rem,7.6vw,6.8rem)] leading-[0.93] tracking-[-0.03em]"
+          className=" mt-5 max-w-[16ch] font-display text-[clamp(2.8rem,7.6vw,6.8rem)] leading-[0.93] tracking-[-0.03em]"
         />
       ) : (
-        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.8rem,7.6vw,6.8rem)] leading-[0.93] tracking-[-0.03em] text-cch-night">
+        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.8rem,7.6vw,6.8rem)] leading-[0.93] tracking-[-0.03em] text-cch-blue">
           {title}
         </h1>
       )}

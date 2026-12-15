@@ -1,5 +1,8 @@
 import path from 'node:path';
 
+/** Adobe Fonts kit (Aktiv Grotesk, IvyPresto Display): see packages/design/src/fonts.ts. */
+const TYPEKIT = process.env.NEXT_PUBLIC_ADOBE_FONTS_KIT ? ' https://use.typekit.net https://p.typekit.net' : '';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -25,9 +28,9 @@ const nextConfig = {
               "script-src 'self' 'unsafe-inline' https://js.stripe.com",
               "frame-src https://js.stripe.com https://hooks.stripe.com",
               "img-src 'self' data: https://qthptztogfcufabviyrx.supabase.co",
-              "style-src 'self' 'unsafe-inline'",
+              `style-src 'self' 'unsafe-inline'${TYPEKIT}`,
               "connect-src 'self' https://qthptztogfcufabviyrx.supabase.co https://api.stripe.com",
-              "font-src 'self' data:",
+              `font-src 'self' data:${TYPEKIT}`,
             ].join('; '),
           },
         ],

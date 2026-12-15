@@ -10,6 +10,9 @@ import path from 'node:path';
  */
 const SUPABASE = 'https://qthptztogfcufabviyrx.supabase.co';
 
+/** Adobe Fonts kit (Aktiv Grotesk, IvyPresto Display): see packages/design/src/fonts.ts. */
+const TYPEKIT = process.env.NEXT_PUBLIC_ADOBE_FONTS_KIT ? ' https://use.typekit.net https://p.typekit.net' : '';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -30,9 +33,9 @@ const nextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline'",
               `img-src 'self' data: ${SUPABASE}`,
-              "style-src 'self' 'unsafe-inline'",
+              `style-src 'self' 'unsafe-inline'${TYPEKIT}`,
               `connect-src 'self' ${SUPABASE}`,
-              "font-src 'self' data:",
+              `font-src 'self' data:${TYPEKIT}`,
             ].join('; '),
           },
         ],

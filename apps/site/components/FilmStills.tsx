@@ -26,7 +26,7 @@ export function FilmStills() {
       <p className="kicker">The coffee</p>
       <ol className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
         {STILLS.map((p, i) => (
-          <li key={p.src} className={`relative aspect-[4/5] overflow-hidden bg-oat ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
+          <li key={p.src} className={`relative aspect-[4/5] overflow-hidden bg-cch-tint ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
             <Image src={p.src} alt={p.alt} fill sizes="(max-width: 640px) 50vw, 20vw" className="object-cover" />
           </li>
         ))}

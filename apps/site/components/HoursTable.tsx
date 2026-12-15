@@ -14,19 +14,19 @@ export function HoursTable({ hours }: { hours: StoreHours }) {
   }, [hours.timezone]);
 
   return (
-    <table className="w-full table-fixed border-t border-cch-night/80 text-[1rem] sm:text-[1.08rem]">
+    <table className="w-full table-fixed border-t border-cch-blue/80 text-[1rem] sm:text-[1.08rem]">
       <caption className="sr-only">Opening hours</caption>
       <tbody>
         {[1, 2, 3, 4, 5, 6, 0].map((dow) => {
           const d = hours.weekly.find((x) => x.dow === dow);
           const isToday = dow === today;
           return (
-            <tr key={dow} className={`border-b border-line ${isToday ? 'bg-oat/70' : ''}`}>
-              <th scope="row" className={`py-3.5 pl-3 text-left font-normal ${isToday ? 'font-semibold text-cch-night' : 'text-ink'}`}>
+            <tr key={dow} className={`border-b border-line ${isToday ? 'bg-cch-tint/70' : ''}`}>
+              <th scope="row" className={`py-3.5 pl-3 text-left font-normal ${isToday ? 'font-semibold text-cch-blue' : 'text-ink'}`}>
                 {DAYS[dow]}
                 {isToday && <span className="ml-2 text-sm text-cch-blue">today</span>}
               </th>
-              <td className="py-3.5 pr-3 text-right tabular-nums text-ink-soft">
+              <td className="py-3.5 pr-3 text-right text-ink-soft">
                 {!d || d.closed ? 'Closed' : `${formatClock(d.open)} to ${formatClock(d.close)}`}
               </td>
             </tr>
