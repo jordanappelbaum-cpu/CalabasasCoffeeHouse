@@ -32,7 +32,7 @@ export function Header({ orderUrl }: { orderUrl: string }) {
             Shop
           </a>
           <span className="ml-3">
-            <OrderButton href={orderUrl} className="btn-primary min-h-11 py-2.5" />
+            <OrderButton href={orderUrl} className="btn-primary min-h-11 py-2.5" compact />
           </span>
         </nav>
 
